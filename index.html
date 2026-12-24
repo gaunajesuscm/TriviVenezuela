@@ -1,0 +1,975 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>TriviVenezuela - Juego Familiar Navideño</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    body {
+      font-family: 'Inter', sans-serif;
+      background: linear-gradient(135deg, #0b1938 0%, #162a5c 50%, #2a0a16 100%);
+      color: #f8fafc;
+      min-height: 100vh;
+    }
+    h1, h2, h3, .font-display {
+      font-family: 'Fredoka', sans-serif;
+    }
+    .ve-stripe {
+      height: 6px;
+      background: linear-gradient(90deg, #facc15 0%, #facc15 33.3%, #1d4ed8 33.3%, #1d4ed8 66.6%, #dc2626 66.6%, #dc2626 100%);
+    }
+    .glass {
+      background: rgba(15, 23, 42, 0.72);
+      backdrop-filter: blur(12px);
+      border: 1px solid rgba(255, 255, 255, 0.12);
+    }
+    .rosco-container {
+      position: relative;
+      width: 340px;
+      height: 340px;
+      margin: 0 auto;
+    }
+    @media (min-width: 640px) {
+      .rosco-container {
+        width: 420px;
+        height: 420px;
+      }
+    }
+    .rosco-letter {
+      position: absolute;
+      width: 34px;
+      height: 34px;
+      border-radius: 9999px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 700;
+      font-size: 0.85rem;
+      transform: translate(-50%, -50%);
+      transition: all 0.25s ease;
+      box-shadow: 0 2px 8px rgba(0,0,0,0.4);
+    }
+    @media (min-width: 640px) {
+      .rosco-letter {
+        width: 40px;
+        height: 40px;
+        font-size: 1rem;
+      }
+    }
+    .rosco-pending { background: #1d4ed8; border: 2px solid #93c5fd; color: white; }
+    .rosco-active { background: #facc15; border: 3px solid #ffffff; color: #0f172a; transform: translate(-50%, -50%) scale(1.22); z-index: 10; }
+    .rosco-correct { background: #16a34a; border: 2px solid #86efac; color: white; }
+    .rosco-wrong { background: #dc2626; border: 2px solid #fca5a5; color: white; }
+    .rosco-pass { background: #ea580c; border: 2px solid #fdba74; color: white; }
+
+    .word-cell {
+      user-select: none;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+    .word-cell.selected {
+      background-color: #facc15 !important;
+      color: #0f172a !important;
+      font-weight: 800;
+      transform: scale(1.06);
+    }
+    .word-cell.found {
+      background-color: #16a34a !important;
+      color: #ffffff !important;
+      font-weight: 800;
+    }
+  </style>
+</head>
+<body class="flex flex-col">
+  <div class="ve-stripe w-full fixed top-0 left-0 z-50"></div>
+
+  <!-- Header -->
+  <header class="w-full max-w-6xl mx-auto px-4 pt-6 pb-3 flex items-center justify-between">
+    <div class="flex items-center gap-3 cursor-pointer" onclick="goHome()">
+      <div class="w-11 h-11 rounded-2xl bg-gradient-to-br from-yellow-400 via-blue-600 to-red-600 flex items-center justify-center shadow-lg text-2xl">
+        🎄
+      </div>
+      <div>
+        <h1 class="text-2xl sm:text-3xl font-bold tracking-tight leading-none">
+          <span class="text-yellow-400">Trivi</span><span class="text-blue-400">Vene</span><span class="text-red-500">zuela</span>
+        </h1>
+        <p class="text-xs text-slate-300">Edición Especial de Navidad</p>
+      </div>
+    </div>
+
+    <div class="flex items-center gap-2">
+      <button onclick="toggleLeaderboard()" class="px-4 py-2 rounded-xl bg-yellow-400 hover:bg-yellow-300 text-slate-950 font-bold text-sm shadow-lg transition flex items-center gap-2">
+        🏆 <span class="hidden sm:inline">Posiciones</span>
+      </button>
+      <button onclick="goHome()" id="btn-home" class="hidden px-3 py-2 rounded-xl bg-white/10 hover:bg-white/20 text-white font-semibold text-sm transition">
+        🏠 Inicio
+      </button>
+    </div>
+  </header>
+
+  <!-- Main Content -->
+  <main class="flex-1 w-full max-w-6xl mx-auto px-4 py-4">
+
+    <!-- MOBILE PASAPALABRA VIEW (QR) -->
+    <section id="view-mobile-pasapalabra" class="hidden max-w-md mx-auto glass rounded-3xl p-6 shadow-2xl mt-4">
+      <div class="text-center mb-4">
+        <span class="inline-block px-3 py-1 rounded-full bg-yellow-400/20 text-yellow-300 text-xs font-bold mb-2">📱 Control Móvil • Pasapalabra</span>
+        <h2 class="text-2xl font-bold">Tu Rosco en el Teléfono</h2>
+        <p class="text-xs text-slate-300 mt-1">Responde desde aquí o presiona Pasapalabra</p>
+      </div>
+      <div class="flex items-center justify-center my-4">
+        <div id="mobile-letter" class="w-20 h-20 rounded-full bg-yellow-400 text-slate-950 flex items-center justify-center text-4xl font-display font-bold shadow-xl border-4 border-white">A</div>
+      </div>
+      <p id="mobile-type" class="text-center text-xs uppercase tracking-widest text-blue-300 font-bold mb-1">Empieza por A</p>
+      <p id="mobile-clue" class="text-center text-base font-medium bg-slate-900/60 p-4 rounded-2xl border border-white/10 mb-4 min-h-[84px] flex items-center justify-center"></p>
+      <input id="mobile-input" type="text" placeholder="Escribe tu respuesta..." class="w-full px-4 py-3 rounded-xl bg-slate-900 border border-white/20 text-white text-center text-lg font-semibold focus:outline-none focus:border-yellow-400 mb-3" />
+      <div class="grid grid-cols-2 gap-3">
+        <button onclick="mobileSubmitAnswer()" class="py-3 rounded-xl bg-green-600 hover:bg-green-500 font-bold text-white shadow-lg">✓ Responder</button>
+        <button onclick="mobilePass()" class="py-3 rounded-xl bg-orange-500 hover:bg-orange-400 font-bold text-white shadow-lg">↻ Pasapalabra</button>
+      </div>
+      <div id="mobile-feedback" class="mt-4 text-center text-sm font-bold min-h-[24px]"></div>
+      <div class="mt-4 pt-4 border-t border-white/10 flex justify-between text-xs text-slate-300">
+        <span>Aciertos: <strong id="mobile-score" class="text-green-400">0</strong></span>
+        <button onclick="mobileNextRestart()" class="underline text-yellow-300">Reiniciar Rosco</button>
+      </div>
+    </section>
+
+    <!-- SETUP / HOME VIEW -->
+    <section id="view-home" class="space-y-6">
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
+        <!-- Players Panel -->
+        <div class="lg:col-span-5 glass rounded-3xl p-6 shadow-2xl">
+          <div class="flex items-center justify-between mb-4">
+            <h2 class="text-xl font-bold flex items-center gap-2">👥 Jugadores <span id="player-count" class="text-xs px-2 py-0.5 rounded-full bg-blue-600">2/8</span></h2>
+            <span class="text-xs text-slate-300">Máx. 8 personas</span>
+          </div>
+          <div class="flex gap-2 mb-4">
+            <input id="player-name-input" type="text" maxlength="16" placeholder="Nombre del jugador..." class="flex-1 px-4 py-2.5 rounded-xl bg-slate-900/80 border border-white/15 text-white focus:outline-none focus:border-yellow-400" onkeypress="if(event.key==='Enter') addPlayer()" />
+            <button onclick="addPlayer()" class="px-4 py-2.5 rounded-xl bg-yellow-400 hover:bg-yellow-300 text-slate-950 font-bold transition">+ Agregar</button>
+          </div>
+          <div id="players-list" class="space-y-2 max-h-60 overflow-y-auto pr-1"></div>
+        </div>
+
+        <!-- Settings & Game Selector -->
+        <div class="lg:col-span-7 glass rounded-3xl p-6 shadow-2xl space-y-5">
+          <!-- Difficulty -->
+          <div>
+            <h3 class="text-sm font-bold uppercase tracking-wider text-slate-300 mb-2">1. Rango de dificultad</h3>
+            <div class="grid grid-cols-2 gap-3">
+              <button onclick="setDifficulty('familiar')" id="diff-familiar" class="p-3 rounded-2xl border-2 border-yellow-400 bg-yellow-400/20 text-left transition">
+                <div class="font-bold text-base">👨‍👩‍👧‍👦 Modo Familiar</div>
+                <div class="text-xs text-slate-300">Ideal para jugar con niños</div>
+              </button>
+              <button onclick="setDifficulty('adultos')" id="diff-adultos" class="p-3 rounded-2xl border-2 border-white/10 bg-slate-900/40 text-left transition">
+                <div class="font-bold text-base">🧠 Modo Adultos</div>
+                <div class="text-xs text-slate-300">Preguntas más retadoras</div>
+              </button>
+            </div>
+          </div>
+
+          <!-- Category -->
+          <div>
+            <h3 class="text-sm font-bold uppercase tracking-wider text-slate-300 mb-2">2. Categoría</h3>
+            <div class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 gap-2" id="categories-grid"></div>
+          </div>
+
+          <!-- Mini-game Selector -->
+          <div>
+            <h3 class="text-sm font-bold uppercase tracking-wider text-slate-300 mb-2">3. Elige el Minijuego</h3>
+            <div class="grid grid-cols-2 sm:grid-cols-3 gap-2.5">
+              <button onclick="startGame('ruleta')" class="p-3 rounded-2xl bg-gradient-to-br from-yellow-400 to-orange-500 text-slate-950 font-bold text-sm hover:scale-[1.02] transition shadow-lg">
+                🎰 ¡Todos / Ruleta!
+              </button>
+              <button onclick="startGame('trivia')" class="p-3 rounded-2xl bg-blue-600/80 hover:bg-blue-500 font-bold text-sm transition border border-blue-400/40">
+                ❓ Trivia Clásica
+              </button>
+              <button onclick="startGame('vf')" class="p-3 rounded-2xl bg-emerald-600/80 hover:bg-emerald-500 font-bold text-sm transition border border-emerald-400/40">
+                ✅ Verdadero / Falso
+              </button>
+              <button onclick="startGame('pasapalabra')" class="p-3 rounded-2xl bg-red-600/80 hover:bg-red-500 font-bold text-sm transition border border-red-400/40">
+                🔤 Pasapalabra
+              </button>
+              <button onclick="startGame('ahorcado')" class="p-3 rounded-2xl bg-purple-600/80 hover:bg-purple-500 font-bold text-sm transition border border-purple-400/40">
+                🪢 El Ahorcado
+              </button>
+              <button onclick="startGame('sopa')" class="p-3 rounded-2xl bg-cyan-600/80 hover:bg-cyan-500 font-bold text-sm transition border border-cyan-400/40">
+                🔍 Sopa de Letras
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ACTIVE GAME BAR -->
+    <div id="active-turn-bar" class="hidden glass rounded-2xl px-5 py-3 mb-4 flex flex-wrap items-center justify-between gap-3">
+      <div class="flex items-center gap-3">
+        <span class="text-xs uppercase tracking-wider text-slate-300">Turno de:</span>
+        <span id="current-player-badge" class="px-3 py-1 rounded-full bg-yellow-400 text-slate-950 font-bold text-sm"></span>
+        <span id="current-mode-badge" class="px-2.5 py-1 rounded-full bg-white/10 text-xs font-semibold"></span>
+      </div>
+      <div class="flex items-center gap-2">
+        <button onclick="nextTurn(true)" class="px-3 py-1.5 rounded-xl bg-white/10 hover:bg-white/20 text-xs font-bold transition">Siguiente Turno →</button>
+      </div>
+    </div>
+
+    <!-- TRIVIA VIEW -->
+    <section id="view-trivia" class="hidden max-w-3xl mx-auto glass rounded-3xl p-6 sm:p-8 shadow-2xl">
+      <div class="flex justify-between items-center mb-4">
+        <span id="trivia-cat" class="px-3 py-1 rounded-full bg-blue-600/40 border border-blue-400/40 text-xs font-bold"></span>
+        <span class="text-xs text-slate-300">+10 puntos</span>
+      </div>
+      <h2 id="trivia-question" class="text-xl sm:text-2xl font-bold mb-6 leading-snug"></h2>
+      <div id="trivia-options" class="grid grid-cols-1 sm:grid-cols-2 gap-3"></div>
+      <div id="trivia-feedback" class="mt-5 text-center font-bold text-lg min-h-[28px]"></div>
+      <div class="mt-4 flex justify-end">
+        <button id="trivia-next-btn" onclick="nextTurn()" class="hidden px-5 py-2.5 rounded-xl bg-yellow-400 hover:bg-yellow-300 text-slate-950 font-bold">Continuar →</button>
+      </div>
+    </section>
+
+    <!-- V/F VIEW -->
+    <section id="view-vf" class="hidden max-w-3xl mx-auto glass rounded-3xl p-6 sm:p-8 shadow-2xl text-center">
+      <span id="vf-cat" class="inline-block px-3 py-1 rounded-full bg-emerald-600/40 border border-emerald-400/40 text-xs font-bold mb-4"></span>
+      <h2 id="vf-question" class="text-xl sm:text-2xl font-bold mb-8 leading-snug"></h2>
+      <div class="grid grid-cols-2 gap-4 max-w-md mx-auto">
+        <button onclick="answerVF(true)" class="py-5 rounded-2xl bg-green-600 hover:bg-green-500 font-display text-2xl font-bold shadow-lg transition">VERDADERO</button>
+        <button onclick="answerVF(false)" class="py-5 rounded-2xl bg-red-600 hover:bg-red-500 font-display text-2xl font-bold shadow-lg transition">FALSO</button>
+      </div>
+      <div id="vf-feedback" class="mt-6 font-bold text-lg min-h-[28px]"></div>
+      <div class="mt-4 flex justify-center">
+        <button id="vf-next-btn" onclick="nextTurn()" class="hidden px-6 py-2.5 rounded-xl bg-yellow-400 hover:bg-yellow-300 text-slate-950 font-bold">Continuar →</button>
+      </div>
+    </section>
+
+    <!-- PASAPALABRA VIEW -->
+    <section id="view-pasapalabra" class="hidden max-w-5xl mx-auto glass rounded-3xl p-5 sm:p-7 shadow-2xl">
+      <div class="flex flex-wrap items-center justify-between gap-3 mb-4">
+        <div>
+          <h2 class="text-2xl font-bold">🔤 El Rosco de Pasapalabra</h2>
+          <p class="text-xs text-slate-300">Mezcla de "Empieza por" y "Contiene la" • +15 pts por acierto</p>
+        </div>
+        <div class="flex items-center gap-2">
+          <button onclick="openQRModal()" class="px-4 py-2 rounded-xl bg-blue-600 hover:bg-blue-500 text-white font-bold text-sm shadow-lg flex items-center gap-2">
+            📱 Jugar por QR
+          </button>
+          <span class="px-3 py-2 rounded-xl bg-slate-900 border border-white/15 font-mono font-bold text-yellow-400" id="rosco-timer">120s</span>
+        </div>
+      </div>
+
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-center">
+        <div class="lg:col-span-6">
+          <div class="rosco-container" id="rosco-circle"></div>
+        </div>
+        <div class="lg:col-span-6 space-y-4">
+          <div class="bg-slate-900/70 rounded-2xl p-5 border border-white/10">
+            <div class="flex items-center justify-between mb-2">
+              <span id="rosco-clue-type" class="text-xs font-bold uppercase tracking-wider text-yellow-400"></span>
+              <span id="rosco-progress" class="text-xs text-slate-400"></span>
+            </div>
+            <p id="rosco-clue-text" class="text-lg font-medium min-h-[72px]"></p>
+          </div>
+          <input id="rosco-answer-input" type="text" placeholder="Escribe la respuesta..." class="w-full px-4 py-3 rounded-xl bg-slate-900 border border-white/20 text-white text-lg font-semibold focus:outline-none focus:border-yellow-400" onkeypress="if(event.key==='Enter') checkRoscoAnswer()" />
+          <div class="grid grid-cols-3 gap-2">
+            <button onclick="checkRoscoAnswer()" class="py-3 rounded-xl bg-green-600 hover:bg-green-500 font-bold text-sm">✓ Responder</button>
+            <button onclick="passRoscoLetter()" class="py-3 rounded-xl bg-orange-500 hover:bg-orange-400 font-bold text-sm">↻ Pasapalabra</button>
+            <button onclick="revealRoscoAnswer()" class="py-3 rounded-xl bg-red-600/80 hover:bg-red-500 font-bold text-sm">👁 Ver</button>
+          </div>
+          <div id="rosco-feedback" class="text-center font-bold text-sm min-h-[24px]"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- AHORCADO VIEW -->
+    <section id="view-ahorcado" class="hidden max-w-3xl mx-auto glass rounded-3xl p-6 sm:p-8 shadow-2xl text-center">
+      <div class="flex justify-between items-center mb-3">
+        <span id="hangman-cat" class="px-3 py-1 rounded-full bg-purple-600/40 border border-purple-400/40 text-xs font-bold"></span>
+        <span class="text-sm font-bold text-red-400">Errores: <span id="hangman-wrong">0</span>/6</span>
+      </div>
+      <p id="hangman-hint" class="text-sm text-yellow-300 mb-3"></p>
+      <div class="flex justify-center mb-4">
+        <svg width="160" height="160" viewBox="0 0 160 160" class="stroke-white" stroke-width="4" fill="none">
+          <line x1="20" y1="150" x2="140" y2="150" />
+          <line x1="50" y1="150" x2="50" y2="20" />
+          <line x1="50" y1="20" x2="105" y2="20" />
+          <line x1="105" y1="20" x2="105" y2="38" />
+          <circle id="hm-1" cx="105" cy="52" r="14" class="hidden stroke-yellow-400" />
+          <line id="hm-2" x1="105" y1="66" x2="105" y2="104" class="hidden stroke-yellow-400" />
+          <line id="hm-3" x1="105" y1="76" x2="85" y2="92" class="hidden stroke-yellow-400" />
+          <line id="hm-4" x1="105" y1="76" x2="125" y2="92" class="hidden stroke-yellow-400" />
+          <line id="hm-5" x1="105" y1="104" x2="88" y2="128" class="hidden stroke-yellow-400" />
+          <line id="hm-6" x1="105" y1="104" x2="122" y2="128" class="hidden stroke-yellow-400" />
+        </svg>
+      </div>
+      <div id="hangman-word" class="flex flex-wrap justify-center gap-2 mb-6 text-2xl sm:text-3xl font-display font-bold tracking-widest"></div>
+      <div id="hangman-keyboard" class="flex flex-wrap justify-center gap-1.5 max-w-xl mx-auto"></div>
+      <div id="hangman-feedback" class="mt-4 font-bold text-lg min-h-[28px]"></div>
+      <button id="hangman-next-btn" onclick="nextTurn()" class="hidden mt-3 px-6 py-2.5 rounded-xl bg-yellow-400 text-slate-950 font-bold">Continuar →</button>
+    </section>
+
+    <!-- SOPA DE LETRAS VIEW -->
+    <section id="view-sopa" class="hidden max-w-4xl mx-auto glass rounded-3xl p-6 shadow-2xl">
+      <div class="flex flex-wrap justify-between items-center gap-2 mb-4">
+        <div>
+          <h2 class="text-2xl font-bold">🔍 Sopa de Letras</h2>
+          <p class="text-xs text-slate-300">Haz clic en las letras en orden para formar cada palabra (+10 pts c/u)</p>
+        </div>
+        <button onclick="clearSopaSelection()" class="px-3 py-1.5 rounded-xl bg-white/10 hover:bg-white/20 text-xs font-bold">Limpiar selección</button>
+      </div>
+      <div class="grid grid-cols-1 md:grid-cols-12 gap-6 items-start">
+        <div class="md:col-span-8 flex justify-center">
+          <div id="sopa-grid" class="grid grid-cols-10 gap-1 bg-slate-900/80 p-2 rounded-2xl border border-white/10"></div>
+        </div>
+        <div class="md:col-span-4 space-y-3">
+          <h3 class="font-bold text-sm uppercase tracking-wider text-yellow-400">Palabras a encontrar:</h3>
+          <div id="sopa-words-list" class="flex flex-wrap gap-2"></div>
+          <div id="sopa-feedback" class="text-sm font-bold text-green-400 min-h-[24px]"></div>
+          <button onclick="initSopa()" class="w-full py-2.5 rounded-xl bg-white/10 hover:bg-white/20 font-bold text-sm">🔄 Nueva Sopa</button>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- LEADERBOARD MODAL -->
+  <div id="modal-leaderboard" class="hidden fixed inset-0 bg-black/70 backdrop-blur-sm z-50 flex items-center justify-center p-4">
+    <div class="glass rounded-3xl max-w-md w-full p-6 shadow-2xl border border-yellow-400/40">
+      <div class="flex items-center justify-between mb-4">
+        <h2 class="text-2xl font-bold text-yellow-400">🏆 Tabla de Posiciones</h2>
+        <button onclick="toggleLeaderboard()" class="w-8 h-8 rounded-full bg-white/10 hover:bg-white/20 flex items-center justify-center font-bold">✕</button>
+      </div>
+      <div id="leaderboard-list" class="space-y-2.5 max-h-80 overflow-y-auto"></div>
+    </div>
+  </div>
+
+  <!-- QR MODAL -->
+  <div id="modal-qr" class="hidden fixed inset-0 bg-black/75 backdrop-blur-sm z-50 flex items-center justify-center p-4">
+    <div class="glass rounded-3xl max-w-sm w-full p-6 shadow-2xl text-center border border-blue-400/40">
+      <h3 class="text-xl font-bold mb-1">📱 Jugar Pasapalabra por QR</h3>
+      <p class="text-xs text-slate-300 mb-4">Escanea con la cámara del teléfono para abrir el control móvil:</p>
+      <div id="qr-code-box" class="bg-white p-3 rounded-2xl inline-block mb-4 shadow-lg"></div>
+      <div class="space-y-2">
+        <button onclick="openMobileSimulation()" class="w-full py-2.5 rounded-xl bg-yellow-400 hover:bg-yellow-300 text-slate-950 font-bold text-sm">Probar vista móvil aquí</button>
+        <button onclick="closeQRModal()" class="w-full py-2.5 rounded-xl bg-white/10 hover:bg-white/20 font-bold text-sm">Cerrar</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ROULETTE OVERLAY -->
+  <div id="modal-ruleta" class="hidden fixed inset-0 bg-black/80 backdrop-blur-sm z-50 flex items-center justify-center p-4">
+    <div class="glass rounded-3xl max-w-sm w-full p-8 text-center border-2 border-yellow-400 shadow-2xl">
+      <p class="text-xs uppercase tracking-widest text-yellow-300 font-bold mb-2">Ruleta de Minijuegos</p>
+      <div id="ruleta-display" class="text-3xl font-display font-bold py-6">🎰 Girando...</div>
+      <p id="ruleta-player" class="text-sm text-slate-300"></p>
+    </div>
+  </div>
+
+  <script>
+    // ---------- STATE ----------
+    let players = [
+      { name: 'Jugador 1', score: 0 },
+      { name: 'Jugador 2', score: 0 }
+    ];
+    let currentPlayerIdx = 0;
+    let difficulty = 'familiar';
+    let selectedCategory = 'Todas';
+    let activeGameMode = 'trivia';
+    let isRuletaMode = false;
+
+    const categories = [
+      { id: 'Todas', label: '🌟 Todas' },
+      { id: 'Navidad', label: '🎄 Navidad' },
+      { id: 'Deportes', label: '⚾ Deportes' },
+      { id: 'Música', label: '🎶 Música' },
+      { id: 'Cultura Venezuela', label: '🇻🇪 Cultura VE' },
+      { id: 'Historia y Geografía', label: '🏛️ Historia' },
+      { id: 'Cultura Mundial', label: '🌍 Mundial' }
+    ];
+
+    // ---------- SOUND ----------
+    function playTone(freq, duration = 0.15, type = 'sine') {
+      try {
+        const ctx = new (window.AudioContext || window.webkitAudioContext)();
+        const osc = ctx.createOscillator();
+        const gain = ctx.createGain();
+        osc.type = type;
+        osc.frequency.setValueAtTime(freq, ctx.currentTime);
+        gain.gain.setValueAtTime(0.08, ctx.currentTime);
+        gain.gain.exponentialRampToValueAtTime(0.001, ctx.currentTime + duration);
+        osc.connect(gain); gain.connect(ctx.destination);
+        osc.start(); osc.stop(ctx.currentTime + duration);
+      } catch (e) {}
+    }
+
+    // ---------- DATA BANKS ----------
+    const triviaBank = {
+      familiar: [
+        { cat: 'Navidad', q: '¿Cuál es el plato navideño venezolano envuelto en hojas de plátano?', opts: ['Hallaca', 'Arepa', 'Cachapa', 'Tequeño'], a: 0 },
+        { cat: 'Navidad', q: '¿Qué ingrediente dulce lleva tradicionalmente el pan de jamón?', opts: ['Fresa', 'Uvas pasas', 'Mango', 'Piña'], a: 1 },
+        { cat: 'Navidad', q: '¿Cómo se llama la música navideña típica del estado Zulia?', opts: ['Joropo', 'Gaita', 'Vallenato', 'Merengue'], a: 1 },
+        { cat: 'Deportes', q: '¿Cómo se llama la selección nacional de fútbol de Venezuela?', opts: ['La Vinotinto', 'La Verde', 'La Roja', 'La Celeste'], a: 0 },
+        { cat: 'Deportes', q: '¿Qué equipo de béisbol venezolano tiene como mascota un león?', opts: ['Magallanes', 'Leones del Caracas', 'Tiburones', 'Tigres'], a: 1 },
+        { cat: 'Música', q: '¿Qué instrumento de cuatro cuerdas es típico de Venezuela?', opts: ['Guitarra', 'Cuatro', 'Violín', 'Bajo'], a: 1 },
+        { cat: 'Cultura Venezuela', q: '¿Cuál es el árbol nacional de Venezuela?', opts: ['Araguaney', 'Pino', 'Palma', 'Cedro'], a: 0 },
+        { cat: 'Historia y Geografía', q: '¿Cuál es la catarata más alta del mundo ubicada en Venezuela?', opts: ['Salto Ángel', 'Niágara', 'Iguazú', 'Llovizna'], a: 0 },
+        { cat: 'Cultura Mundial', q: '¿En qué país se encuentra la Torre Eiffel?', opts: ['Italia', 'Francia', 'España', 'Japón'], a: 1 },
+        { cat: 'Cultura Mundial', q: '¿Cuál es el planeta más grande del sistema solar?', opts: ['Marte', 'Tierra', 'Júpiter', 'Venus'], a: 2 }
+      ],
+      adultos: [
+        { cat: 'Navidad', q: '¿En qué siglo se popularizó el término "Gaita Zuliana" en Maracaibo?', opts: ['Siglo XVII', 'Siglo XIX', 'Siglo XX', 'Siglo XVIII'], a: 1 },
+        { cat: 'Deportes', q: '¿En qué año ganó Miguel Cabrera la Triple Corona de la MLB?', opts: ['2010', '2012', '2014', '2015'], a: 1 },
+        { cat: 'Deportes', q: '¿Quién fue el primer venezolano en debutar en las Grandes Ligas (1939)?', opts: ['Chico Carrasquel', 'Luis Aparicio', 'Alejandro Carrasquel', 'Vitico Davalillo'], a: 2 },
+        { cat: 'Música', q: '¿Quién compuso el clásico "Caballo Viejo"?', opts: ['Simón Díaz', 'Aldemaro Romero', 'Reynaldo Armas', 'Gualberto Ibarreto'], a: 0 },
+        { cat: 'Cultura Venezuela', q: '¿Cuál es la flor nacional de Venezuela?', opts: ['Cayena', 'Orquídea', 'Girasol', 'Rosa'], a: 1 },
+        { cat: 'Historia y Geografía', q: '¿Qué estado de Venezuela es conocido como la "Cuna de la Aviación"?', opts: ['Aragua', 'Carabobo', 'Zulia', 'Lara'], a: 0 },
+        { cat: 'Cultura Mundial', q: '¿En qué año cayó el Muro de Berlín?', opts: ['1985', '1989', '1991', '1993'], a: 1 },
+        { cat: 'Cultura Mundial', q: '¿Qué elemento químico tiene el símbolo "Au"?', opts: ['Plata', 'Aluminio', 'Oro', 'Cobre'], a: 2 }
+      ]
+    };
+
+    const vfBank = {
+      familiar: [
+        { cat: 'Navidad', q: 'En Venezuela se acostumbra cenar hallacas en Nochebuena.', a: true },
+        { cat: 'Deportes', q: 'El béisbol es uno de los deportes más populares de Venezuela.', a: true },
+        { cat: 'Historia y Geografía', q: 'La capital de Venezuela es Maracaibo.', a: false },
+        { cat: 'Cultura Venezuela', q: 'El tequeño es un pasapalo típico venezolano relleno de queso.', a: true },
+        { cat: 'Cultura Mundial', q: 'El sol es una estrella.', a: true }
+      ],
+      adultos: [
+        { cat: 'Deportes', q: 'Luis Aparicio es el único venezolano en el Salón de la Fama de Cooperstown.', a: true },
+        { cat: 'Historia y Geografía', q: 'El Arco de Carabobo conmemora la Batalla de Carabobo de 1821.', a: true },
+        { cat: 'Música', q: 'Aldemaro Romero creó el género musical conocido como "Onda Nueva".', a: true },
+        { cat: 'Cultura Mundial', q: 'El río Nilo se encuentra en Sudamérica.', a: false }
+      ]
+    };
+
+    const hangmanBank = {
+      familiar: [
+        { cat: 'Navidad', word: 'HALLACA', hint: 'Plato navideño envuelto en hoja de plátano' },
+        { cat: 'Navidad', word: 'GAITA', hint: 'Música navideña típica del Zulia' },
+        { cat: 'Cultura Venezuela', word: 'TEQUENO', hint: 'Pasapalo infaltable en fiestas (sin ñ)' },
+        { cat: 'Deportes', word: 'VINOTINTO', hint: 'Apodo de la selección de fútbol' },
+        { cat: 'Cultura Mundial', word: 'PIRAMIDES', hint: 'Monumentos antiguos en Egipto' }
+      ],
+      adultos: [
+        { cat: 'Cultura Venezuela', word: 'ARAGUANEY', hint: 'Árbol nacional de Venezuela' },
+        { cat: 'Historia y Geografía', word: 'CARABOBO', hint: 'Estado donde se selló la independencia en 1821' },
+        { cat: 'Música', word: 'GUACO', hint: 'Famosa súper banda de Venezuela' },
+        { cat: 'Cultura Mundial', word: 'LEONARDO', hint: 'Apellido o nombre del pintor de la Mona Lisa' }
+      ]
+    };
+
+    // PASAPALABRA WITH MIX OF "EMPIEZA POR" AND "CONTIENE LA"
+    const roscoData = [
+      { l: 'A', type: 'Empieza por', clue: 'Alimento redondo de maíz precocido, rey del desayuno venezolano.', ans: 'arepa' },
+      { l: 'B', type: 'Empieza por', clue: 'Apodo del Libertador Simón _____ .', ans: 'bolivar' },
+      { l: 'C', type: 'Empieza por', clue: 'Instrumento musical venezolano de cuatro cuerdas.', ans: 'cuatro' },
+      { l: 'D', type: 'Contiene la', clue: 'Bebida navideña cremosa a base de huevo, leche y licor.', ans: 'ponche de crema' },
+      { l: 'E', type: 'Empieza por', clue: 'Pan tradicional alargado que se come con café en la merienda o desayuno.', ans: 'empanada' },
+      { l: 'F', type: 'Empieza por', clue: 'Color de la camiseta de la selección de fútbol de Venezuela (Vinotinto es un tono oscuro de...?).', ans: 'frambuesa' },
+      { l: 'G', type: 'Empieza por', clue: 'Género musical navideño tradicional del estado Zulia.', ans: 'gaita' },
+      { l: 'H', type: 'Empieza por', clue: 'Plato típico navideño envuelto en hojas de plátano.', ans: 'hallaca' },
+      { l: 'I', type: 'Contiene la', clue: 'Celebración venezolana con música en la madrugada en diciembre.', ans: 'aguinaldo' },
+      { l: 'J', type: 'Empieza por', clue: 'Baile y música tradicional de los llanos venezolanos.', ans: 'joropo' },
+      { l: 'L', type: 'Empieza por', clue: 'Equipo de béisbol de Caracas con mascota felina.', ans: 'leones' },
+      { l: 'M', type: 'Empieza por', clue: 'Ciudad capital del estado Zulia.', ans: 'maracaibo' },
+      { l: 'N', type: 'Empieza por', clue: 'Época del año celebrada el 25 de diciembre.', ans: 'navidad' },
+      { l: 'O', type: 'Empieza por', clue: 'Flor nacional de Venezuela.', ans: 'orquidea' },
+      { l: 'P', type: 'Empieza por', clue: 'Famoso pan relleno de jamón, tocineta, pasas y aceitunas.', ans: 'pan de jamon' },
+      { l: 'Q', type: 'Contiene la', clue: 'Pasapalo venezolano de queso envuelto en masa frita.', ans: 'tequeno' },
+      { l: 'R', type: 'Empieza por', clue: 'Región o llano venezolano donde nace el río Orinoco (plural? No, región de...?).', ans: 'roraima' },
+      { l: 'S', type: 'Empieza por', clue: 'Catarata más alta del mundo ubicada en Bolívar.', ans: 'salto angel' },
+      { l: 'T', type: 'Empieza por', clue: 'Ave nacional de Venezuela de colores naranja y negro.', ans: 'turpial' },
+      { l: 'U', type: 'Contiene la', clue: 'Estrella o figura que se coloca en la punta del árbol.', ans: 'estrella' },
+      { l: 'V', type: 'Empieza por', clue: 'Ciudad industrial y capital del estado Carabobo.', ans: 'valencia' },
+      { l: 'Y', type: 'Contiene la', clue: 'Árbol nacional de Venezuela de flores amarillas.', ans: 'araguaney' },
+      { l: 'Z', type: 'Empieza por', clue: 'Estado petrolero y cuna de la gaita.', ans: 'zulia' }
+    ];
+
+    const sopaWords = ['HALLACA', 'GAITA', 'AREPA', 'CUATRO', 'ZULIA', 'CARACAS', 'NAVIDAD'];
+
+    // ---------- INIT ----------
+    function initUI() {
+      const catGrid = document.getElementById('categories-grid');
+      catGrid.innerHTML = categories.map(c => `
+        <button onclick="setCategory('${c.id}')" id="cat-${c.id}" class="px-3 py-2 rounded-xl text-xs font-bold border transition ${c.id === selectedCategory ? 'border-yellow-400 bg-yellow-400/20 text-yellow-300' : 'border-white/10 bg-slate-900/50 text-slate-200'}">
+          ${c.label}
+        </button>
+      `).join('');
+      renderPlayers();
+
+      // Check QR mobile mode
+      const params = new URLSearchParams(window.location.search);
+      if (params.get('mode') === 'pasapalabra-mobile') {
+        openMobileSimulation();
+      }
+    }
+
+    function addPlayer() {
+      const input = document.getElementById('player-name-input');
+      const name = input.value.trim();
+      if (!name || players.length >= 8) return;
+      players.push({ name, score: 0 });
+      input.value = '';
+      renderPlayers();
+    }
+
+    function removePlayer(idx) {
+      if (players.length <= 1) return;
+      players.splice(idx, 1);
+      if (currentPlayerIdx >= players.length) currentPlayerIdx = 0;
+      renderPlayers();
+    }
+
+    function renderPlayers() {
+      document.getElementById('player-count').innerText = `${players.length}/8`;
+      const list = document.getElementById('players-list');
+      list.innerHTML = players.map((p, i) => `
+        <div class="flex items-center justify-between px-3 py-2 rounded-xl bg-slate-900/70 border border-white/10">
+          <div class="flex items-center gap-2">
+            <span class="w-6 h-6 rounded-full bg-yellow-400 text-slate-950 text-xs font-bold flex items-center justify-center">${i + 1}</span>
+            <span class="font-semibold text-sm">${p.name}</span>
+          </div>
+          <div class="flex items-center gap-2">
+            <span class="text-xs font-bold text-green-400">${p.score} pts</span>
+            <button onclick="removePlayer(${i})" class="text-slate-400 hover:text-red-400 text-xs">✕</button>
+          </div>
+        </div>
+      `).join('');
+    }
+
+    function setDifficulty(d) {
+      difficulty = d;
+      document.getElementById('diff-familiar').className = `p-3 rounded-2xl border-2 text-left transition ${d === 'familiar' ? 'border-yellow-400 bg-yellow-400/20' : 'border-white/10 bg-slate-900/40'}`;
+      document.getElementById('diff-adultos').className = `p-3 rounded-2xl border-2 text-left transition ${d === 'adultos' ? 'border-yellow-400 bg-yellow-400/20' : 'border-white/10 bg-slate-900/40'}`;
+    }
+
+    function setCategory(cat) {
+      selectedCategory = cat;
+      categories.forEach(c => {
+        const el = document.getElementById(`cat-${c.id}`);
+        if (el) el.className = `px-3 py-2 rounded-xl text-xs font-bold border transition ${c.id === cat ? 'border-yellow-400 bg-yellow-400/20 text-yellow-300' : 'border-white/10 bg-slate-900/50 text-slate-200'}`;
+      });
+    }
+
+    function hideAllViews() {
+      ['view-home', 'view-trivia', 'view-vf', 'view-pasapalabra', 'view-ahorcado', 'view-sopa', 'view-mobile-pasapalabra'].forEach(id => {
+        document.getElementById(id).classList.add('hidden');
+      });
+    }
+
+    function goHome() {
+      hideAllViews();
+      document.getElementById('view-home').classList.remove('hidden');
+      document.getElementById('active-turn-bar').classList.add('hidden');
+      document.getElementById('btn-home').classList.add('hidden');
+      renderPlayers();
+    }
+
+    function updateTurnBar(modeLabel) {
+      document.getElementById('active-turn-bar').classList.remove('hidden');
+      document.getElementById('btn-home').classList.remove('hidden');
+      document.getElementById('current-player-badge').innerText = players[currentPlayerIdx].name;
+      document.getElementById('current-mode-badge').innerText = modeLabel;
+    }
+
+    function startGame(mode) {
+      if (mode === 'ruleta') {
+        isRuletaMode = true;
+        spinRuleta();
+        return;
+      }
+      isRuletaMode = false;
+      activeGameMode = mode;
+      launchMode(mode);
+    }
+
+    function spinRuleta() {
+      const modes = [
+        { id: 'trivia', label: '❓ Trivia Clásica' },
+        { id: 'vf', label: '✅ Verdadero / Falso' },
+        { id: 'pasapalabra', label: '🔤 Pasapalabra' },
+        { id: 'ahorcado', label: '🪢 El Ahorcado' },
+        { id: 'sopa', label: '🔍 Sopa de Letras' }
+      ];
+      const modal = document.getElementById('modal-ruleta');
+      const disp = document.getElementById('ruleta-display');
+      document.getElementById('ruleta-player').innerText = `Turno de: ${players[currentPlayerIdx].name}`;
+      modal.classList.remove('hidden');
+      let ticks = 0;
+      const interval = setInterval(() => {
+        const pick = modes[Math.floor(Math.random() * modes.length)];
+        disp.innerText = pick.label;
+        playTone(300 + ticks * 30, 0.06);
+        ticks++;
+        if (ticks >= 12) {
+          clearInterval(interval);
+          setTimeout(() => {
+            modal.classList.add('hidden');
+            activeGameMode = pick.id;
+            launchMode(pick.id);
+          }, 500);
+        }
+      }, 90);
+    }
+
+    function launchMode(mode) {
+      hideAllViews();
+      if (mode === 'trivia') { updateTurnBar('Trivia Clásica'); initTrivia(); document.getElementById('view-trivia').classList.remove('hidden'); }
+      if (mode === 'vf') { updateTurnBar('Verdadero / Falso'); initVF(); document.getElementById('view-vf').classList.remove('hidden'); }
+      if (mode === 'pasapalabra') { updateTurnBar('Pasapalabra'); initRosco(); document.getElementById('view-pasapalabra').classList.remove('hidden'); }
+      if (mode === 'ahorcado') { updateTurnBar('El Ahorcado'); initHangman(); document.getElementById('view-ahorcado').classList.remove('hidden'); }
+      if (mode === 'sopa') { updateTurnBar('Sopa de Letras'); initSopa(); document.getElementById('view-sopa').classList.remove('hidden'); }
+    }
+
+    function nextTurn() {
+      currentPlayerIdx = (currentPlayerIdx + 1) % players.length;
+      if (isRuletaMode) spinRuleta();
+      else launchMode(activeGameMode);
+    }
+
+    function filterByCategory(list) {
+      if (selectedCategory === 'Todas') return list;
+      const filtered = list.filter(x => x.cat === selectedCategory);
+      return filtered.length ? filtered : list;
+    }
+
+    // ---------- TRIVIA ----------
+    let currentTrivia = null;
+    function initTrivia() {
+      const pool = filterByCategory(triviaBank[difficulty]);
+      currentTrivia = pool[Math.floor(Math.random() * pool.length)];
+      document.getElementById('trivia-cat').innerText = `${currentTrivia.cat} • ${difficulty.toUpperCase()}`;
+      document.getElementById('trivia-question').innerText = currentTrivia.q;
+      document.getElementById('trivia-feedback').innerText = '';
+      document.getElementById('trivia-next-btn').classList.add('hidden');
+      const opts = document.getElementById('trivia-options');
+      opts.innerHTML = currentTrivia.opts.map((o, i) => `
+        <button onclick="answerTrivia(${i})" id="t-opt-${i}" class="p-4 rounded-2xl bg-slate-900/70 hover:bg-blue-600/40 border border-white/15 font-semibold text-left transition">
+          ${String.fromCharCode(65 + i)}. ${o}
+        </button>
+      `).join('');
+    }
+    function answerTrivia(idx) {
+      document.getElementById('trivia-options').querySelectorAll('button').forEach(b => b.disabled = true);
+      const fb = document.getElementById('trivia-feedback');
+      if (idx === currentTrivia.a) {
+        document.getElementById(`t-opt-${idx}`).classList.add('bg-green-600');
+        fb.innerHTML = `<span class="text-green-400">¡Correcto! +10 puntos para ${players[currentPlayerIdx].name} 🎉</span>`;
+        players[currentPlayerIdx].score += 10;
+        playTone(620, 0.25);
+      } else {
+        document.getElementById(`t-opt-${idx}`).classList.add('bg-red-600');
+        document.getElementById(`t-opt-${currentTrivia.a}`).classList.add('bg-green-600');
+        fb.innerHTML = `<span class="text-red-400">Incorrecto. Era: ${currentTrivia.opts[currentTrivia.a]}</span>`;
+        playTone(220, 0.3, 'sawtooth');
+      }
+      document.getElementById('trivia-next-btn').classList.remove('hidden');
+    }
+
+    // ---------- V/F ----------
+    let currentVF = null;
+    function initVF() {
+      const pool = filterByCategory(vfBank[difficulty]);
+      currentVF = pool[Math.floor(Math.random() * pool.length)];
+      document.getElementById('vf-cat').innerText = `${currentVF.cat} • ${difficulty.toUpperCase()}`;
+      document.getElementById('vf-question').innerText = currentVF.q;
+      document.getElementById('vf-feedback').innerText = '';
+      document.getElementById('vf-next-btn').classList.add('hidden');
+    }
+    function answerVF(val) {
+      const fb = document.getElementById('vf-feedback');
+      if (val === currentVF.a) {
+        fb.innerHTML = `<span class="text-green-400">¡Correcto! +10 puntos para ${players[currentPlayerIdx].name} 🎉</span>`;
+        players[currentPlayerIdx].score += 10;
+        playTone(640, 0.2);
+      } else {
+        fb.innerHTML = `<span class="text-red-400">¡Oops! La respuesta correcta es ${currentVF.a ? 'VERDADERO' : 'FALSO'}.</span>`;
+        playTone(220, 0.25, 'sawtooth');
+      }
+      document.getElementById('vf-next-btn').classList.remove('hidden');
+    }
+
+    // ---------- PASAPALABRA ----------
+    let roscoState = [];
+    let roscoIdx = 0;
+    let roscoTimerInt = null;
+    let roscoSeconds = 120;
+
+    function normalize(str) {
+      return str.toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g, '').trim();
+    }
+
+    function initRosco() {
+      roscoState = roscoData.map(item => ({ ...item, status: 'pending' }));
+      roscoIdx = 0;
+      roscoSeconds = 120;
+      clearInterval(roscoTimerInt);
+      document.getElementById('rosco-timer').innerText = `${roscoSeconds}s`;
+      roscoTimerInt = setInterval(() => {
+        roscoSeconds--;
+        document.getElementById('rosco-timer').innerText = `${roscoSeconds}s`;
+        if (roscoSeconds <= 0) clearInterval(roscoTimerInt);
+      }, 1000);
+      renderRosco();
+    }
+
+    function renderRosco() {
+      const container = document.getElementById('rosco-circle');
+      const rect = container.offsetWidth || 380;
+      const radius = (rect / 2) - 26;
+      const center = rect / 2;
+      container.innerHTML = roscoState.map((item, i) => {
+        const angle = (i / roscoState.length) * (2 * Math.PI) - Math.PI / 2;
+        const x = center + radius * Math.cos(angle);
+        const y = center + radius * Math.sin(angle);
+        let cls = 'rosco-pending';
+        if (item.status === 'correct') cls = 'rosco-correct';
+        if (item.status === 'wrong') cls = 'rosco-wrong';
+        if (item.status === 'pass') cls = 'rosco-pass';
+        if (i === roscoIdx) cls = 'rosco-active';
+        return `<div class="rosco-letter ${cls}" style="left:${x}px; top:${y}px;">${item.l}</div>`;
+      }).join('');
+
+      const cur = roscoState[roscoIdx];
+      document.getElementById('rosco-clue-type').innerText = `${cur.type} "${cur.l}"`;
+      document.getElementById('rosco-clue-text').innerText = cur.clue;
+      const done = roscoState.filter(x => x.status === 'correct' || x.status === 'wrong').length;
+      document.getElementById('rosco-progress').innerText = `${done}/${roscoState.length}`;
+      document.getElementById('rosco-answer-input').value = '';
+    }
+
+    function advanceRosco() {
+      const remaining = roscoState.some(x => x.status === 'pending' || x.status === 'pass');
+      if (!remaining) {
+        clearInterval(roscoTimerInt);
+        document.getElementById('rosco-feedback').innerHTML = `<span class="text-yellow-300">¡Rosco completado! 🎉</span>`;
+        return;
+      }
+      do {
+        roscoIdx = (roscoIdx + 1) % roscoState.length;
+      } while (roscoState[roscoIdx].status === 'correct' || roscoState[roscoIdx].status === 'wrong');
+      renderRosco();
+    }
+
+    function checkRoscoAnswer() {
+      const val = normalize(document.getElementById('rosco-answer-input').value);
+      if (!val) return;
+      const cur = roscoState[roscoIdx];
+      if (val === normalize(cur.ans)) {
+        cur.status = 'correct';
+        players[currentPlayerIdx].score += 15;
+        document.getElementById('rosco-feedback').innerHTML = `<span class="text-green-400">¡Correcto! +15 pts 🎉</span>`;
+        playTone(680, 0.2);
+      } else {
+        cur.status = 'wrong';
+        document.getElementById('rosco-feedback').innerHTML = `<span class="text-red-400">Incorrecto. Era: ${cur.ans.toUpperCase()}</span>`;
+        playTone(210, 0.25, 'sawtooth');
+      }
+      advanceRosco();
+    }
+
+    function passRoscoLetter() {
+      roscoState[roscoIdx].status = 'pass';
+      document.getElementById('rosco-feedback').innerHTML = `<span class="text-orange-400">Pasapalabra ↻</span>`;
+      advanceRosco();
+    }
+
+    function revealRoscoAnswer() {
+      const cur = roscoState[roscoIdx];
+      cur.status = 'wrong';
+      document.getElementById('rosco-feedback').innerHTML = `<span class="text-red-300">Respuesta: ${cur.ans.toUpperCase()}</span>`;
+      advanceRosco();
+    }
+
+    // ---------- QR & MOBILE PASAPALABRA ----------
+    let qrInstance = null;
+    function openQRModal() {
+      document.getElementById('modal-qr').classList.remove('hidden');
+      const box = document.getElementById('qr-code-box');
+      box.innerHTML = '';
+      const baseUrl = window.location.href.split('?')[0];
+      const url = `${baseUrl}?mode=pasapalabra-mobile`;
+      qrInstance = new QRCode(box, { text: url, width: 180, height: 180 });
+    }
+    function closeQRModal() { document.getElementById('modal-qr').classList.add('hidden'); }
+
+    let mIdx = 0; let mScore = 0;
+    function openMobileSimulation() {
+      closeQRModal();
+      hideAllViews();
+      document.getElementById('active-turn-bar').classList.add('hidden');
+      document.getElementById('btn-home').classList.remove('hidden');
+      document.getElementById('view-mobile-pasapalabra').classList.remove('hidden');
+      renderMobileRosco();
+    }
+    function renderMobileRosco() {
+      const cur = roscoData[mIdx];
+      document.getElementById('mobile-letter').innerText = cur.l;
+      document.getElementById('mobile-type').innerText = `${cur.type} ${cur.l}`;
+      document.getElementById('mobile-clue').innerText = cur.clue;
+      document.getElementById('mobile-score').innerText = mScore;
+      document.getElementById('mobile-input').value = '';
+    }
+    function mobileSubmitAnswer() {
+      const val = normalize(document.getElementById('mobile-input').value);
+      const cur = roscoData[mIdx];
+      if (!val) return;
+      if (val === normalize(cur.ans)) {
+        mScore++;
+        document.getElementById('mobile-feedback').innerHTML = `<span class="text-green-400">✓ ¡Correcto!</span>`;
+        playTone(680, 0.2);
+      } else {
+        document.getElementById('mobile-feedback').innerHTML = `<span class="text-red-400">✕ Era: ${cur.ans.toUpperCase()}</span>`;
+        playTone(220, 0.25, 'sawtooth');
+      }
+      mIdx = (mIdx + 1) % roscoData.length;
+      renderMobileRosco();
+    }
+    function mobilePass() {
+      document.getElementById('mobile-feedback').innerHTML = `<span class="text-orange-400">↻ Pasapalabra</span>`;
+      mIdx = (mIdx + 1) % roscoData.length;
+      renderMobileRosco();
+    }
+    function mobileNextRestart() { mIdx = 0; mScore = 0; renderMobileRosco(); }
+
+    // ---------- AHORCADO ----------
+    let hmWord = ''; let hmGuessed = []; let hmWrong = 0;
+    function initHangman() {
+      const pool = filterByCategory(hangmanBank[difficulty]);
+      const pick = pool[Math.floor(Math.random() * pool.length)];
+      hmWord = pick.word.toUpperCase();
+      hmGuessed = []; hmWrong = 0;
+      document.getElementById('hangman-cat').innerText = pick.cat;
+      document.getElementById('hangman-hint').innerText = `Pista: ${pick.hint}`;
+      document.getElementById('hangman-wrong').innerText = 0;
+      document.getElementById('hangman-feedback').innerText = '';
+      document.getElementById('hangman-next-btn').classList.add('hidden');
+      for (let i = 1; i <= 6; i++) document.getElementById(`hm-${i}`).classList.add('hidden');
+      renderHangman();
+      const kb = document.getElementById('hangman-keyboard');
+      kb.innerHTML = 'ABCDEFGHIJKLMNÑOPQRSTUVWXYZ'.split('').map(l => `
+        <button onclick="guessLetter('${l}')" id="hm-btn-${l}" class="w-9 h-9 rounded-lg bg-slate-800 hover:bg-blue-600 font-bold text-sm transition">${l}</button>
+      `).join('');
+    }
+    function renderHangman() {
+      document.getElementById('hangman-word').innerHTML = hmWord.split('').map(l => `
+        <span class="w-8 sm:w-10 border-b-4 border-yellow-400 text-center">${hmGuessed.includes(l) ? l : ''}</span>
+      `).join('');
+    }
+    function guessLetter(l) {
+      const btn = document.getElementById(`hm-btn-${l}`);
+      if (btn) btn.disabled = true;
+      if (hmWord.includes(l)) {
+        hmGuessed.push(l);
+        if (btn) btn.classList.add('bg-green-600');
+        playTone(600, 0.12);
+      } else {
+        hmWrong++;
+        if (btn) btn.classList.add('bg-red-600/60');
+        document.getElementById('hangman-wrong').innerText = hmWrong;
+        if (hmWrong <= 6) document.getElementById(`hm-${hmWrong}`).classList.remove('hidden');
+        playTone(220, 0.18, 'sawtooth');
+      }
+      renderHangman();
+      const won = hmWord.split('').every(ch => hmGuessed.includes(ch));
+      if (won) {
+        players[currentPlayerIdx].score += 15;
+        document.getElementById('hangman-feedback').innerHTML = `<span class="text-green-400">¡Ganaste! +15 pts para ${players[currentPlayerIdx].name} 🎉</span>`;
+        document.getElementById('hangman-next-btn').classList.remove('hidden');
+      } else if (hmWrong >= 6) {
+        document.getElementById('hangman-feedback').innerHTML = `<span class="text-red-400">Perdiste. La palabra era: ${hmWord}</span>`;
+        document.getElementById('hangman-next-btn').classList.remove('hidden');
+      }
+    }
+
+    // ---------- SOPA DE LETRAS ----------
+    let sopaSelected = []; let sopaFound = [];
+    function initSopa() {
+      sopaSelected = []; sopaFound = [];
+      const size = 10;
+      const grid = Array.from({ length: size }, () => Array(size).fill(''));
+      const letters = 'ABCDEFGHIJKLMNOPQRSTUVWXYZ';
+      sopaWords.forEach((word, idx) => {
+        const row = idx;
+        for (let c = 0; c < word.length && c < size; c++) grid[row][c] = word[c];
+      });
+      for (let r = 0; r < size; r++) {
+        for (let c = 0; c < size; c++) {
+          if (!grid[r][c]) grid[r][c] = letters[Math.floor(Math.random() * letters.length)];
+        }
+      }
+      const gridEl = document.getElementById('sopa-grid');
+      gridEl.innerHTML = '';
+      for (let r = 0; r < size; r++) {
+        for (let c = 0; c < size; c++) {
+          const cell = document.createElement('div');
+          cell.className = 'word-cell w-8 h-8 sm:w-9 sm:h-9 rounded-lg bg-slate-800 flex items-center justify-center font-bold text-sm';
+          cell.innerText = grid[r][c];
+          cell.onclick = () => selectSopaCell(cell);
+          gridEl.appendChild(cell);
+        }
+      }
+      renderSopaWords();
+      document.getElementById('sopa-feedback').innerText = '';
+    }
+    function renderSopaWords() {
+      document.getElementById('sopa-words-list').innerHTML = sopaWords.map(w => `
+        <span class="px-3 py-1 rounded-full text-xs font-bold ${sopaFound.includes(w) ? 'bg-green-600 line-through text-white' : 'bg-slate-800 text-slate-200 border border-white/10'}">${w}</span>
+      `).join('');
+    }
+    function selectSopaCell(el) {
+      if (el.classList.contains('found') || el.classList.contains('selected')) return;
+      el.classList.add('selected');
+      sopaSelected.push(el);
+      const word = sopaSelected.map(c => c.innerText).join('');
+      if (sopaWords.includes(word) && !sopaFound.includes(word)) {
+        sopaFound.push(word);
+        sopaSelected.forEach(c => { c.classList.remove('selected'); c.classList.add('found'); });
+        sopaSelected = [];
+        players[currentPlayerIdx].score += 10;
+        document.getElementById('sopa-feedback').innerText = `¡Encontraste ${word}! +10 pts`;
+        playTone(700, 0.2);
+        renderSopaWords();
+      }
+    }
+    function clearSopaSelection() {
+      sopaSelected.forEach(c => c.classList.remove('selected'));
+      sopaSelected = [];
+    }
+
+    // ---------- LEADERBOARD ----------
+    function toggleLeaderboard() {
+      const m = document.getElementById('modal-leaderboard');
+      m.classList.toggle('hidden');
+      if (!m.classList.contains('hidden')) renderLeaderboard();
+    }
+    function renderLeaderboard() {
+      const sorted = players.map((p, i) => ({ ...p, origIdx: i })).sort((a, b) => b.score - a.score);
+      const medals = ['🥇', '🥈', '🥉'];
+      document.getElementById('leaderboard-list').innerHTML = sorted.map((p, rank) => `
+        <div class="flex items-center justify-between px-4 py-3 rounded-2xl bg-slate-900/80 border border-white/10">
+          <div class="flex items-center gap-3">
+            <span class="text-xl">${medals[rank] || `#${rank + 1}`}</span>
+            <span class="font-bold">${p.name}</span>
+          </div>
+          <div class="flex items-center gap-2">
+            <button onclick="adjustScore(${p.origIdx}, -1)" class="w-7 h-7 rounded-lg bg-red-600/40 hover:bg-red-600 text-xs font-bold">-1</button>
+            <span class="font-mono font-bold text-yellow-400 w-12 text-center">${p.score}</span>
+            <button onclick="adjustScore(${p.origIdx}, 1)" class="w-7 h-7 rounded-lg bg-green-600/40 hover:bg-green-600 text-xs font-bold">+1</button>
+          </div>
+        </div>
+      `).join('');
+    }
+    function adjustScore(idx, delta) {
+      players[idx].score = Math.max(0, players[idx].score + delta);
+      renderLeaderboard();
+      renderPlayers();
+    }
+
+    initUI();
+  </script>
+</body>
+</html>
