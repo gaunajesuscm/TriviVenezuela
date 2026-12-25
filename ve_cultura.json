@@ -1,0 +1,442 @@
+[
+  {
+    "cat": "Cultura",
+    "q": "¿Quién escribió la novela venezolana 'Doña Bárbara' (1929)?",
+    "opts": [
+      "Arturo Uslar Pietri",
+      "Rómulo Gallegos",
+      "Miguel Otero Silva",
+      "Teresa de la Parra"
+    ],
+    "a": 1
+  },
+  {
+    "cat": "Cultura",
+    "q": "¿Qué artista plástico venezolano diseñó el piso cromático del Aeropuerto de Maiquetía?",
+    "opts": [
+      "Jesús Soto",
+      "Carlos Cruz-Diez",
+      "Alejandro Otero",
+      "Armando Reverón"
+    ],
+    "a": 1
+  },
+  {
+    "cat": "Cultura",
+    "q": "¿Quién fue el pintor venezolano conocido como 'El pintor de la luz' que vivió en Macuto?",
+    "opts": [
+      "Tito Salas",
+      "Armando Reverón",
+      "Cristóbal Rojas",
+      "Arturo Michelena"
+    ],
+    "a": 1
+  },
+  {
+    "cat": "Cultura",
+    "q": "¿Cuál es el nombre científico del Araguaney, árbol nacional de Venezuela?",
+    "opts": [
+      "Handroanthus chrysanthus",
+      "Cattleya mossiae",
+      "Icterus icterus",
+      "Roystonea regia"
+    ],
+    "a": 0
+  },
+  {
+    "cat": "Cultura",
+    "q": "¿Qué diseñadora de modas venezolana es un ícono mundial de la alta costura?",
+    "opts": [
+      "Carolina Herrera",
+      "Ángel Sánchez",
+      "Giselle Reyes",
+      "Nidal Nouaihed"
+    ],
+    "a": 0
+  },
+  {
+    "cat": "Cultura",
+    "q": "¿Quién escribió 'Ifigenia' y 'Memorias de Mamá Blanca'?",
+    "opts": [
+      "Teresa de la Parra",
+      "Ana Enriqueta Terán",
+      "Antonia Palacios",
+      "Rómulo Gallegos"
+    ],
+    "a": 0
+  },
+  {
+    "cat": "Cultura",
+    "q": "¿Qué escultor venezolano creó las 'Nubes' acústicas del Aula Magna de la UCV?",
+    "opts": [
+      "Jesús Soto",
+      "Alexander Calder",
+      "Carlos Cruz-Diez",
+      "Alejandro Otero"
+    ],
+    "a": 1
+  },
+  {
+    "cat": "Cultura",
+    "q": "¿En qué año fue declarada la Ciudad Universitaria de Caracas Patrimonio de la Humanidad por la UNESCO?",
+    "opts": [
+      "1990",
+      "1995",
+      "2000",
+      "2005"
+    ],
+    "a": 2
+  },
+  {
+    "cat": "Cultura",
+    "q": "¿Quién fue el arquitecto principal de la Ciudad Universitaria de Caracas (UCV)?",
+    "opts": [
+      "Carlos Raúl Villanueva",
+      "Fruto Vivas",
+      "Tomás Sanabria",
+      "Cipriano Domínguez"
+    ],
+    "a": 0
+  },
+  {
+    "cat": "Cultura",
+    "q": "¿Cuántas veces ha ganado Venezuela el certamen Miss Universo hasta 2024?",
+    "opts": [
+      "5",
+      "6",
+      "7",
+      "8"
+    ],
+    "a": 2
+  },
+  {
+    "cat": "Cultura",
+    "q": "¿Qué venezolana ganó Miss Universo en 1979, la primera corona para el país?",
+    "opts": [
+      "Irene Sáez",
+      "Maritza Sayalero",
+      "Bárbara Palacios",
+      "Alicia Machado"
+    ],
+    "a": 1
+  },
+  {
+    "cat": "Cultura",
+    "q": "¿En qué años logró Venezuela el histórico 'Back-to-Back' en Miss Universo?",
+    "opts": [
+      "1981 y 1982",
+      "2008 y 2009",
+      "2012 y 2013",
+      "1996 y 1997"
+    ],
+    "a": 1
+  },
+  {
+    "cat": "Cultura",
+    "q": "¿Cuál es la comida típica de desayuno venezolano más famosa del mundo?",
+    "opts": [
+      "Arepas",
+      "Cachapas",
+      "Empanadas",
+      "Tequeños"
+    ],
+    "a": 0
+  },
+  {
+    "cat": "Cultura",
+    "q": "¿Qué lleva tradicionalmente una arepa 'Reina Pepiada'?",
+    "opts": [
+      "Carne mechada y queso",
+      "Pollo, aguacate y mayonesa",
+      "Caraotas y queso",
+      "Perico"
+    ],
+    "a": 1
+  },
+  {
+    "cat": "Cultura",
+    "q": "¿A qué se le llama 'Pabellón Criollo'?",
+    "opts": [
+      "Arroz, caraotas negras, carne mechada y tajadas",
+      "Hallaca y pan de jamón",
+      "Sopa de mondongo",
+      "Asado negro"
+    ],
+    "a": 0
+  },
+  {
+    "cat": "Cultura",
+    "q": "¿Qué plato llanero consiste en carne asada lentamente en varas?",
+    "opts": [
+      "Parrilla",
+      "Carne en vara",
+      "Palo a pique",
+      "Pisillo"
+    ],
+    "a": 1
+  },
+  {
+    "cat": "Cultura",
+    "q": "¿Cómo se llama el famoso queso suave blanco enrollado típico de Zulia y los Andes?",
+    "opts": [
+      "Queso de mano",
+      "Queso guayanés",
+      "Queso palmita",
+      "Queso telita"
+    ],
+    "a": 0
+  },
+  {
+    "cat": "Cultura",
+    "q": "¿Qué famosa novela de televisión venezolana de 1992 fue protagonizada por Coraima Torres y Osvaldo Ríos?",
+    "opts": [
+      "Kassandra",
+      "Por estas calles",
+      "Mi gorda bella",
+      "Cristal"
+    ],
+    "a": 0
+  },
+  {
+    "cat": "Cultura",
+    "q": "¿Qué comediante venezolano creó a personajes como 'La Sayona', 'El Pavo' y 'El Hermano Coco' en Radio Rochela?",
+    "opts": [
+      "Cayito Aponte",
+      "Emilio Lovera",
+      "Benjamín Rausseo",
+      "Joselo"
+    ],
+    "a": 1
+  },
+  {
+    "cat": "Cultura",
+    "q": "¿Qué humorista venezolano es conocido como 'El Conde del Guácharo'?",
+    "opts": [
+      "Benjamín Rausseo",
+      "Emilio Lovera",
+      "Laureano Márquez",
+      "Claudio Nazoa"
+    ],
+    "a": 0
+  },
+  {
+    "cat": "Cultura",
+    "q": "¿Qué científico venezolano ganó el Premio Príncipe de Asturias y descubrió la vacuna contra la lepra?",
+    "opts": [
+      "Jacinto Convit",
+      "Humberto Fernández-Morán",
+      "Baruj Benacerraf",
+      "José Gregorio Hernández"
+    ],
+    "a": 0
+  },
+  {
+    "cat": "Cultura",
+    "q": "¿Qué médico y científico venezolano nació en Isnotú, Trujillo, y es conocido como 'El Médico de los Pobres'?",
+    "opts": [
+      "Jacinto Convit",
+      "José Gregorio Hernández",
+      "Luis Razetti",
+      "Arnoldo Gabaldón"
+    ],
+    "a": 1
+  },
+  {
+    "cat": "Cultura",
+    "q": "¿Qué científico venezolano inventó el bisturí de punta de diamante?",
+    "opts": [
+      "Humberto Fernández-Morán",
+      "Jacinto Convit",
+      "Baruj Benacerraf",
+      "Tobías Lasser"
+    ],
+    "a": 0
+  },
+  {
+    "cat": "Cultura",
+    "q": "¿Qué venezolano ganó el Premio Nobel de Medicina en 1980?",
+    "opts": [
+      "Jacinto Convit",
+      "Baruj Benacerraf",
+      "Humberto Fernández-Morán",
+      "Luis Razetti"
+    ],
+    "a": 1
+  },
+  {
+    "cat": "Cultura",
+    "q": "¿Cómo se llama el dulce zuliano hecho con plátano maduro, harina, queso y papelón frito en forma de aro?",
+    "opts": [
+      "Mandoca",
+      "Tequeño",
+      "Golfeado",
+      "Cachito"
+    ],
+    "a": 0
+  },
+  {
+    "cat": "Cultura",
+    "q": "¿Qué pan dulce enrollado con papelón y anís es típico de Caracas y El Junquito?",
+    "opts": [
+      "Cachito",
+      "Golfeado",
+      "Acema",
+      "Catalina"
+    ],
+    "a": 1
+  },
+  {
+    "cat": "Cultura",
+    "q": "¿Qué significa la expresión venezolana 'estar limpio'?",
+    "opts": [
+      "Haberse bañado",
+      "No tener dinero",
+      "Estar contento",
+      "Estar cansado"
+    ],
+    "a": 1
+  },
+  {
+    "cat": "Cultura",
+    "q": "¿Qué es una 'cachapa'?",
+    "opts": [
+      "Tortilla gruesa de maíz tierno molido",
+      "Empanada de harina de trigo",
+      "Postre de chocolate",
+      "Sopa de pollo"
+    ],
+    "a": 0
+  },
+  {
+    "cat": "Cultura",
+    "q": "¿Qué ave nacional de Venezuela tiene plumaje naranja brillante y negro?",
+    "opts": [
+      "Guacamaya",
+      "Turpial",
+      "Tucán",
+      "Cardenalito"
+    ],
+    "a": 1
+  },
+  {
+    "cat": "Cultura",
+    "q": "¿Qué película venezolana ganó el León de Oro en el Festival de Cine de Venecia en 2015?",
+    "opts": [
+      "Azul y no tan rosa",
+      "Desde allá",
+      "La casa del fin de los tiempos",
+      "Secuestro Express"
+    ],
+    "a": 1
+  },
+  {
+    "cat": "Cultura",
+    "q": "¿Qué película venezolana dirigida por Miguel Ferrari ganó el Premio Goya a Mejor Película Iberoamericana en 2014?",
+    "opts": [
+      "Azul y no tan rosa",
+      "Desde allá",
+      "Pelo Malo",
+      "Hermano"
+    ],
+    "a": 0
+  },
+  {
+    "cat": "Cultura",
+    "q": "¿Qué animal emblemático habita los llanos venezolanos y es el roedor más grande del mundo?",
+    "opts": [
+      "Chigüire",
+      "Lapa",
+      "Danta",
+      "Cunaguaro"
+    ],
+    "a": 0
+  },
+  {
+    "cat": "Cultura",
+    "q": "¿Qué expresión venezolana se usa para referirse a un amigo muy cercano?",
+    "opts": [
+      "Pana",
+      "Chamo",
+      "Pavo",
+      "Chivo"
+    ],
+    "a": 0
+  },
+  {
+    "cat": "Cultura",
+    "q": "¿Qué bebida tradicional venezolana se prepara con arroz, leche, canela y leche condensada?",
+    "opts": [
+      "Papelón con limón",
+      "Chicha criolla",
+      "Tizana",
+      "Guarapita"
+    ],
+    "a": 1
+  },
+  {
+    "cat": "Cultura",
+    "q": "¿Qué juego tradicional venezolano se juega lanzando bolas de colores para acercarlas a un 'mingo'?",
+    "opts": [
+      "Bolas criollas",
+      "Metras",
+      "Trompo",
+      "Perinola"
+    ],
+    "a": 0
+  },
+  {
+    "cat": "Cultura",
+    "q": "¿Quién escribió el famoso cuento infantil venezolano 'La cucarachita Martínez' (versión popular)?",
+    "opts": [
+      "Rafael Rivero Oramas",
+      "Arturo Uslar Pietri",
+      "Rómulo Gallegos",
+      "Aquiles Nazoa"
+    ],
+    "a": 0
+  },
+  {
+    "cat": "Cultura",
+    "q": "¿Quién es el célebre escritor y humorista venezolano autor de 'El credo de Aquiles Nazoa'?",
+    "opts": [
+      "Aquiles Nazoa",
+      "Arturo Uslar Pietri",
+      "Miguel Otero Silva",
+      "Andrés Eloy Blanco"
+    ],
+    "a": 0
+  },
+  {
+    "cat": "Cultura",
+    "q": "¿Quién fue el poeta cumanés autor de 'Píntame angelitos negros'?",
+    "opts": [
+      "Andrés Eloy Blanco",
+      "Aquiles Nazoa",
+      "Vicente Gerbasi",
+      "Juan Antonio Pérez Bonalde"
+    ],
+    "a": 0
+  },
+  {
+    "cat": "Cultura",
+    "q": "¿Qué obra de arte gigante de Jesús Soto se encuentra en el Parque del Este / Autopista en Caracas?",
+    "opts": [
+      "Esfera Caracas",
+      "Fisicromía",
+      "Caballo de Madera",
+      "Torre Solar"
+    ],
+    "a": 0
+  },
+  {
+    "cat": "Cultura",
+    "q": "¿Qué famoso festival de belleza internacional ha sido ganado 6 veces por Venezuela hasta 2024?",
+    "opts": [
+      "Miss Mundo",
+      "Miss Tierra",
+      "Miss Supranational",
+      "Miss Grand"
+    ],
+    "a": 0
+  }
+]

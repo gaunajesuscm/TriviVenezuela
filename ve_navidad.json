@@ -1,0 +1,442 @@
+[
+  {
+    "cat": "Navidad",
+    "q": "¿En qué estado de Venezuela es tradición el baile de 'Los Locos de La Vela' cada 28 de diciembre?",
+    "opts": [
+      "Lara",
+      "Falcón",
+      "Zulia",
+      "Mérida"
+    ],
+    "a": 1
+  },
+  {
+    "cat": "Navidad",
+    "q": "¿En qué fecha se celebra la festividad de 'Las Zaragozas' en Sanare, estado Lara?",
+    "opts": [
+      "24 de diciembre",
+      "25 de diciembre",
+      "28 de diciembre",
+      "6 de enero"
+    ],
+    "a": 2
+  },
+  {
+    "cat": "Navidad",
+    "q": "¿Cuál es la ciudad de origen de 'Los Vasallos de la Candelaria'?",
+    "opts": [
+      "Mérida",
+      "Trujillo",
+      "Barinas",
+      "Caracas"
+    ],
+    "a": 0
+  },
+  {
+    "cat": "Navidad",
+    "q": "¿Qué conjunto gaitero es conocido como 'Los Reyes de la Gaita', fundado en 1957?",
+    "opts": [
+      "Cardenales del Éxito",
+      "Rincón Morales",
+      "Gran Coquivacoa",
+      "Barrio Obrero"
+    ],
+    "a": 1
+  },
+  {
+    "cat": "Navidad",
+    "q": "¿Qué famoso ingrediente da el color amarillo-rojizo a la masa de la hallaca?",
+    "opts": [
+      "Cúrcuma",
+      "Onoto",
+      "Azafrán",
+      "Pimentón"
+    ],
+    "a": 1
+  },
+  {
+    "cat": "Navidad",
+    "q": "¿Cuál es el nombre de la bebida navideña cremosa inventada en Venezuela por Eliodoro González P. en 1900?",
+    "opts": [
+      "Chicha",
+      "Ponche Crema",
+      "Anís Cartujo",
+      "Cocuy"
+    ],
+    "a": 1
+  },
+  {
+    "cat": "Navidad",
+    "q": "¿Cómo se llama el dulce navideño venezolano hecho con lechosa verde y papelón?",
+    "opts": [
+      "Quesillo",
+      "Dulce de lechosa",
+      "Majarete",
+      "Bienmesabe"
+    ],
+    "a": 1
+  },
+  {
+    "cat": "Navidad",
+    "q": "¿Qué instrumento de percusión es fundamental en la gaita zuliana para llevar el ritmo base?",
+    "opts": [
+      "Bongó",
+      "Furro",
+      "Timbal",
+      "Batería"
+    ],
+    "a": 1
+  },
+  {
+    "cat": "Navidad",
+    "q": "¿Qué gaita de Maracaibo 15 dice 'En mi tierra no hay navidad sin...'?",
+    "opts": [
+      "Amparito",
+      "Viejo Año",
+      "La Negra Fuló",
+      "Sin Rencor"
+    ],
+    "a": 1
+  },
+  {
+    "cat": "Navidad",
+    "q": "¿Quién compuso el clásico gaitero 'Aquel Zuliano'?",
+    "opts": [
+      "Ricardo Aguirre",
+      "Renato Aguirre",
+      "Astolfo Romero",
+      "Neguito Borjas"
+    ],
+    "a": 1
+  },
+  {
+    "cat": "Navidad",
+    "q": "¿Cómo se conoce popularmente a Ricardo Aguirre en el mundo de la gaita?",
+    "opts": [
+      "El Monumental",
+      "El Parrandero",
+      "El Rey",
+      "El Poeta"
+    ],
+    "a": 0
+  },
+  {
+    "cat": "Navidad",
+    "q": "¿Qué estado andino celebra tradicionalmente la 'Paradura del Niño' entre enero y febrero?",
+    "opts": [
+      "Carabobo",
+      "Zulia",
+      "Mérida",
+      "Anzoátegui"
+    ],
+    "a": 2
+  },
+  {
+    "cat": "Navidad",
+    "q": "¿Qué tradición navideña caraqueña consiste en salir a patinar temprano a las Misas de Aguinaldo?",
+    "opts": [
+      "Patinatas",
+      "Comparsas",
+      "Caravanas",
+      "Verbenas"
+    ],
+    "a": 0
+  },
+  {
+    "cat": "Navidad",
+    "q": "¿Cuál es el plato navideño que acompaña a la hallaca y lleva papas, zanahorias y pollo?",
+    "opts": [
+      "Ensalada de gallina",
+      "Ensalada César",
+      "Ensalada rusa",
+      "Ensalada verde"
+    ],
+    "a": 0
+  },
+  {
+    "cat": "Navidad",
+    "q": "¿Qué canción de Navidad dice 'Mi burrito sabanero va camino de Belén'?",
+    "opts": [
+      "Niño Lindo",
+      "El Burrito Sabanero",
+      "Fuego al Cañón",
+      "Cantemos"
+    ],
+    "a": 1
+  },
+  {
+    "cat": "Navidad",
+    "q": "¿Quién compuso 'El Burrito Sabanero' en 1972?",
+    "opts": [
+      "Simón Díaz",
+      "Hugo Blanco",
+      "Otilio Galíndez",
+      "Vicente Emilio Sojo"
+    ],
+    "a": 1
+  },
+  {
+    "cat": "Navidad",
+    "q": "¿Qué agrupación infantil venezolana popularizó 'El Burrito Sabanero'?",
+    "opts": [
+      "Los Tucusitos",
+      "La Rondallita",
+      "Salserín",
+      "Voces Blancas"
+    ],
+    "a": 1
+  },
+  {
+    "cat": "Navidad",
+    "q": "¿En qué estado venezolano es típica la 'Hallaca Angostureña' que lleva huevos sancochados en su interior?",
+    "opts": [
+      "Bolívar",
+      "Táchira",
+      "Zulia",
+      "Sucre"
+    ],
+    "a": 0
+  },
+  {
+    "cat": "Navidad",
+    "q": "¿Qué nombre recibe el conjunto de instrumentos que acompañan a una parranda navideña central?",
+    "opts": [
+      "Arpa y bandola",
+      "Cuatro, maracas, tambora y furro",
+      "Batería y bajo",
+      "Saxofón y piano"
+    ],
+    "a": 1
+  },
+  {
+    "cat": "Navidad",
+    "q": "¿Cómo se llama la gaita de Cardenales del Éxito que dice 'Gaita onomatopéyica, la que canta el furro'?",
+    "opts": [
+      "La Grey Zuliana",
+      "Sentir Zuliano",
+      "Gaita de las Locas",
+      "Son Mis Deseos"
+    ],
+    "a": 1
+  },
+  {
+    "cat": "Navidad",
+    "q": "¿Qué tradición decembrina consiste en preparar una fogata o cena en la calle con los vecinos el 24 o 31?",
+    "opts": [
+      "Parranda",
+      "Verbena",
+      "Sancocho",
+      "Hallacada"
+    ],
+    "a": 3
+  },
+  {
+    "cat": "Navidad",
+    "q": "¿Qué se acostumbra comer en Venezuela a las 12 de la noche del 31 de diciembre para pedir deseos?",
+    "opts": [
+      "12 hallacas",
+      "12 uvas",
+      "12 aceitunas",
+      "12 tequeños"
+    ],
+    "a": 1
+  },
+  {
+    "cat": "Navidad",
+    "q": "¿En qué fecha se celebra el Día de la Chinita en Maracaibo, antesala de la Navidad zuliana?",
+    "opts": [
+      "12 de octubre",
+      "18 de noviembre",
+      "8 de diciembre",
+      "24 de diciembre"
+    ],
+    "a": 1
+  },
+  {
+    "cat": "Navidad",
+    "q": "¿Qué panadería de Caracas es históricamente acreditada con la invención del pan de jamón en 1905?",
+    "opts": [
+      "Panadería de Gradillas (Lucas Ramella)",
+      "Panadería La Francesa",
+      "Panadería El Carmen",
+      "Panadería Central"
+    ],
+    "a": 0
+  },
+  {
+    "cat": "Navidad",
+    "q": "¿Cuál de estos ingredientes NO lleva el pan de jamón tradicional venezolano?",
+    "opts": [
+      "Aceitunas rellenas",
+      "Pasas",
+      "Tocineta",
+      "Queso amarillo"
+    ],
+    "a": 3
+  },
+  {
+    "cat": "Navidad",
+    "q": "¿Qué famoso aguinaldo venezolano fue escrito por Vicente Emilio Sojo?",
+    "opts": [
+      "Niño Lindo",
+      "Fuego al Cañón",
+      "Tucusito",
+      "Espléndida Noche"
+    ],
+    "a": 0
+  },
+  {
+    "cat": "Navidad",
+    "q": "¿Cómo se llama el instrumento de viento que acompaña a veces a la gaita y parrandas en Lara?",
+    "opts": [
+      "Clarinete",
+      "Flauta",
+      "Charrasca",
+      "Quena"
+    ],
+    "a": 2
+  },
+  {
+    "cat": "Navidad",
+    "q": "¿Qué región de Venezuela es famosa por la 'Gaita de Tambora'?",
+    "opts": [
+      "Los Llanos",
+      "Sur del Lago de Maracaibo",
+      "Oriente",
+      "Los Andes"
+    ],
+    "a": 1
+  },
+  {
+    "cat": "Navidad",
+    "q": "¿En qué mes suelen encender la Cruz del Ávila en Caracas?",
+    "opts": [
+      "Octubre",
+      "Noviembre",
+      "Diciembre",
+      "Enero"
+    ],
+    "a": 2
+  },
+  {
+    "cat": "Navidad",
+    "q": "¿Qué agrupación gaitera fue fundada por Neguito Borjas?",
+    "opts": [
+      "Gran Coquivacoa",
+      "Guaco",
+      "Cardenales del Éxito",
+      "VHG"
+    ],
+    "a": 0
+  },
+  {
+    "cat": "Navidad",
+    "q": "¿Qué fruta es indispensable para decorar y dar sabor al pernil navideño venezolano?",
+    "opts": [
+      "Naranja / limón",
+      "Fresa",
+      "Mango",
+      "Lechosa"
+    ],
+    "a": 0
+  },
+  {
+    "cat": "Navidad",
+    "q": "¿Cómo se le llama en el oriente venezolano a la hallaca hecha con pescado?",
+    "opts": [
+      "Hallaca margariteña / oriental",
+      "Hallaca llanera",
+      "Hallaca andina",
+      "Bollo navideño"
+    ],
+    "a": 0
+  },
+  {
+    "cat": "Navidad",
+    "q": "¿Qué se acostumbra hacer con las maletas en la medianoche del 31 de diciembre en Venezuela?",
+    "opts": [
+      "Esconderlas",
+      "Dar la vuelta a la cuadra con ellas",
+      "Quemarlas",
+      "Llenarlas de agua"
+    ],
+    "a": 1
+  },
+  {
+    "cat": "Navidad",
+    "q": "¿Qué color de ropa interior se usa tradicionalmente en Año Nuevo en Venezuela para atraer la buena suerte o el amor?",
+    "opts": [
+      "Amarillo (suerte) / Rojo (amor)",
+      "Azul / Verde",
+      "Blanco / Negro",
+      "Gris / Marrón"
+    ],
+    "a": 0
+  },
+  {
+    "cat": "Navidad",
+    "q": "¿En qué ciudad de Venezuela se celebra la 'Feria de la Chinita' en noviembre?",
+    "opts": [
+      "Valencia",
+      "Maracaibo",
+      "Barquisimeto",
+      "Mérida"
+    ],
+    "a": 1
+  },
+  {
+    "cat": "Navidad",
+    "q": "¿Qué cantante venezolano popularizó el tema navideño 'Faltan cinco pa' las doce'?",
+    "opts": [
+      "Néstor Zavarce",
+      "Simón Díaz",
+      "Billos Caracas Boys",
+      "José Luis Rodríguez"
+    ],
+    "a": 0
+  },
+  {
+    "cat": "Navidad",
+    "q": "¿En qué fecha se celebra el 'Día de los Reyes Magos' en Venezuela?",
+    "opts": [
+      "1 de enero",
+      "6 de enero",
+      "14 de enero",
+      "2 de febrero"
+    ],
+    "a": 1
+  },
+  {
+    "cat": "Navidad",
+    "q": "¿Qué ingrediente se le agrega al guiso de la hallaca andina que la diferencia de la caraqueña?",
+    "opts": [
+      "Garbanzos",
+      "Caraotas",
+      "Lentejas",
+      "Arvejas"
+    ],
+    "a": 0
+  },
+  {
+    "cat": "Navidad",
+    "q": "¿Cuál es la orquesta venezolana infaltable en los bailes de Año Nuevo con temas como 'Año Nuevo' y 'Ariel'?",
+    "opts": [
+      "La Billo's Caracas Boys",
+      "Guaco",
+      "Los Melódicos",
+      "Dimensión Latina"
+    ],
+    "a": 0
+  },
+  {
+    "cat": "Navidad",
+    "q": "¿Qué se prepara tradicionalmente con los restos de la masa y guiso de las hallacas?",
+    "opts": [
+      "Arepas",
+      "Bollos / Bollitos",
+      "Cachapas",
+      "Empanadas"
+    ],
+    "a": 1
+  }
+]

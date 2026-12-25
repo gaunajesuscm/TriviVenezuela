@@ -1,0 +1,442 @@
+[
+  {
+    "cat": "Música",
+    "q": "¿Quién compuso el tema 'Caballo Viejo'?",
+    "opts": [
+      "Simón Díaz",
+      "Aldemaro Romero",
+      "Reynaldo Armas",
+      "Gualberto Ibarreto"
+    ],
+    "a": 0
+  },
+  {
+    "cat": "Música",
+    "q": "¿Qué músico venezolano creó el género conocido como 'Onda Nueva'?",
+    "opts": [
+      "Aldemaro Romero",
+      "Vicente Emilio Sojo",
+      "Chelique Sarabia",
+      "Hugo Blanco"
+    ],
+    "a": 0
+  },
+  {
+    "cat": "Música",
+    "q": "¿En qué año compuso Hugo Blanco la canción 'Moliendo Café'?",
+    "opts": [
+      "1954",
+      "1958",
+      "1963",
+      "1969"
+    ],
+    "a": 1
+  },
+  {
+    "cat": "Música",
+    "q": "¿Cómo se llama el cantante conocido como 'El Sonero del Mundo'?",
+    "opts": [
+      "Oscar D'León",
+      "Canelita Medina",
+      "Trino Mora",
+      "Ilan Chester"
+    ],
+    "a": 0
+  },
+  {
+    "cat": "Música",
+    "q": "¿Cuál es el nombre real de 'El Puma'?",
+    "opts": [
+      "José Luis Rodríguez",
+      "Ricardo Montaner",
+      "Franco de Vita",
+      "Carlos Baute"
+    ],
+    "a": 0
+  },
+  {
+    "cat": "Música",
+    "q": "¿Qué banda de rock venezolano lanzó el álbum 'El Salmón' o 'Sera'? No — ¿quién cantó 'Los Amigos Invisibles'?",
+    "opts": [
+      "La Superbanda de Venezuela",
+      "Los Amigos Invisibles",
+      "Caramelos de Cianuro",
+      "Desorden Público"
+    ],
+    "a": 1
+  },
+  {
+    "cat": "Música",
+    "q": "¿De qué ciudad es originaria la agrupación 'Guaco'?",
+    "opts": [
+      "Caracas",
+      "Maracaibo",
+      "Valencia",
+      "Barquisimeto"
+    ],
+    "a": 1
+  },
+  {
+    "cat": "Música",
+    "q": "¿Qué banda de ska venezolano es famosa por temas como 'Tiembla' y 'Látex'?",
+    "opts": [
+      "Desorden Público",
+      "Caramelos de Cianuro",
+      "Zapato 3",
+      "Sentimiento Muerto"
+    ],
+    "a": 0
+  },
+  {
+    "cat": "Música",
+    "q": "¿Cuál es el nombre del líder y vocalista de 'Caramelos de Cianuro'?",
+    "opts": [
+      "Asier Cazalis",
+      "Horacio Blanco",
+      "Julio Briceño",
+      "Alberto Cabello"
+    ],
+    "a": 0
+  },
+  {
+    "cat": "Música",
+    "q": "¿Qué cantautor venezolano es conocido como 'El Tío Simón'?",
+    "opts": [
+      "Simón Díaz",
+      "Reynaldo Armas",
+      "Luis Silva",
+      "Jorge Guerrero"
+    ],
+    "a": 0
+  },
+  {
+    "cat": "Música",
+    "q": "¿Quién canta el clásico llanero 'Cómo no voy a decirlo'?",
+    "opts": [
+      "Luis Silva",
+      "Reynaldo Armas",
+      "Jorge Guerrero",
+      "Ignacio Rondón"
+    ],
+    "a": 0
+  },
+  {
+    "cat": "Música",
+    "q": "¿A qué agrupación venezolana se le conoce como 'La Superbanda de Venezuela'?",
+    "opts": [
+      "Billo's Caracas Boys",
+      "Guaco",
+      "Los Melódicos",
+      "Dimensión Latina"
+    ],
+    "a": 1
+  },
+  {
+    "cat": "Música",
+    "q": "¿Quién fundó la orquesta de salsa 'Dimensión Latina' en 1972 junto a Oscar D'León?",
+    "opts": [
+      "César Monge",
+      "Renato Capriles",
+      "Billo Frómeta",
+      "Porfi Baloa"
+    ],
+    "a": 0
+  },
+  {
+    "cat": "Música",
+    "q": "¿Qué cantante venezolana es conocida como 'La Reina de la Canción Llanera'?",
+    "opts": [
+      "Reyna Lucero",
+      "Scarlett Linares",
+      "Rummy Olivo",
+      "Cristina Maica"
+    ],
+    "a": 0
+  },
+  {
+    "cat": "Música",
+    "q": "¿Quién compuso el tema 'Ansiedad', grabado por Nat King Cole y muchos artistas mundiales?",
+    "opts": [
+      "Chelique Sarabia",
+      "Simón Díaz",
+      "Aldemaro Romero",
+      "Juan Vicente Torrealba"
+    ],
+    "a": 0
+  },
+  {
+    "cat": "Música",
+    "q": "¿Qué dúo musical venezolano alcanzó fama mundial con el éxito 'Mi Niña Bonita'?",
+    "opts": [
+      "Servando y Florentino",
+      "Chino y Nacho",
+      "Mau y Ricky",
+      "SanLuis"
+    ],
+    "a": 1
+  },
+  {
+    "cat": "Música",
+    "q": "¿Qué canción de Servando y Florentino se convirtió en un himno del pop-salsa en los 90?",
+    "opts": [
+      "Una Fan Enamorada",
+      "De Sol a Sol",
+      "Burbujas de Amor",
+      "Llorarás"
+    ],
+    "a": 0
+  },
+  {
+    "cat": "Música",
+    "q": "¿Quién canta el éxito 'Llorarás'?",
+    "opts": [
+      "Oscar D'León",
+      "Wladimir Lozano",
+      "Rodrigo Mendoza",
+      "Porfi Baloa"
+    ],
+    "a": 0
+  },
+  {
+    "cat": "Música",
+    "q": "¿Qué banda de pop-rock venezolana ganó popularidad en los 2000 con 'Verónica' y 'Rubia Sol Morena Luna'?",
+    "opts": [
+      "Los Mesoneros",
+      "Caramelos de Cianuro",
+      "Rawayana",
+      "La Vida Bohème"
+    ],
+    "a": 1
+  },
+  {
+    "cat": "Música",
+    "q": "¿Qué banda venezolana contemporánea fusiona reggae, funk y ritmos caribeños con temas como 'High' y 'Feriado'?",
+    "opts": [
+      "Rawayana",
+      "Los Amigos Invisibles",
+      "C4 Trío",
+      "Voz Veis"
+    ],
+    "a": 0
+  },
+  {
+    "cat": "Música",
+    "q": "¿Qué agrupación vocal zuliana ganó tres premios Latin Grammy con temas como 'Aunque sea poco'?",
+    "opts": [
+      "Voz Veis",
+      "Guaco",
+      "Tecupae",
+      "Caibo"
+    ],
+    "a": 0
+  },
+  {
+    "cat": "Música",
+    "q": "¿Cómo se llama el famoso maestro fundador de El Sistema Nacional de Orquestas de Venezuela?",
+    "opts": [
+      "Gustavo Dudamel",
+      "José Antonio Abreu",
+      "Aldemaro Romero",
+      "Inocente Carreño"
+    ],
+    "a": 1
+  },
+  {
+    "cat": "Música",
+    "q": "¿En qué ciudad nació el director de orquesta Gustavo Dudamel?",
+    "opts": [
+      "Caracas",
+      "Barquisimeto",
+      "Valencia",
+      "Mérida"
+    ],
+    "a": 1
+  },
+  {
+    "cat": "Música",
+    "q": "¿Quién cantó el éxito 'Te Amo' y 'No Basta'?",
+    "opts": [
+      "Ricardo Montaner",
+      "Franco de Vita",
+      "Ilan Chester",
+      "Yordano"
+    ],
+    "a": 1
+  },
+  {
+    "cat": "Música",
+    "q": "¿Qué cantautor venezolano es famoso por el tema 'Por Estas Calles'?",
+    "opts": [
+      "Yordano",
+      "Franco de Vita",
+      "Ilan Chester",
+      "Evio di Marzo"
+    ],
+    "a": 0
+  },
+  {
+    "cat": "Música",
+    "q": "¿Qué cantautor venezolano compuso 'Canto a Caracas' y 'Cerro Ávila'?",
+    "opts": [
+      "Ilan Chester",
+      "Simón Díaz",
+      "Billo Frómeta",
+      "Gualberto Ibarreto"
+    ],
+    "a": 0
+  },
+  {
+    "cat": "Música",
+    "q": "¿De qué estado es originario el cantautor Gualberto Ibarreto?",
+    "opts": [
+      "Sucre",
+      "Zulia",
+      "Bolívar",
+      "Falcón"
+    ],
+    "a": 0
+  },
+  {
+    "cat": "Música",
+    "q": "¿Qué cantante venezolana ganó fama internacional en los 80 y 90 con 'Qué Bello'?",
+    "opts": [
+      "Kiara",
+      "Karina",
+      "Melissa",
+      "Soledad Bravo"
+    ],
+    "a": 0
+  },
+  {
+    "cat": "Música",
+    "q": "¿Qué cantante venezolana interpretó el éxito de rock-pop 'Sé cómo duele'?",
+    "opts": [
+      "Karina",
+      "Kiara",
+      "Melissa",
+      "Diveana"
+    ],
+    "a": 0
+  },
+  {
+    "cat": "Música",
+    "q": "¿Qué cantante venezolana fue apodada 'La Reina del Merengue' en Venezuela?",
+    "opts": [
+      "Diveana",
+      "Liz",
+      "Mayré Martínez",
+      "Corina Smith"
+    ],
+    "a": 0
+  },
+  {
+    "cat": "Música",
+    "q": "¿Qué rapero venezolano de Maracay es considerado uno de los mayores exponentes del rap en español?",
+    "opts": [
+      "Apache",
+      "Canserbero",
+      "Akapellah",
+      "Lil Supa"
+    ],
+    "a": 1
+  },
+  {
+    "cat": "Música",
+    "q": "¿Qué dúo de productores/cantantes venezolanos lanzó 'Como Llora' y 'Carita Linda'?",
+    "opts": [
+      "Alleh y Yorghaki",
+      "Chino y Nacho",
+      "Mau y Ricky",
+      "Lagos"
+    ],
+    "a": 0
+  },
+  {
+    "cat": "Música",
+    "q": "¿Qué banda de rock de Caracas es famosa por el himno 'Pantaletas Negras'?",
+    "opts": [
+      "Zapato 3",
+      "Sentimiento Muerto",
+      "Desorden Público",
+      "King Changó"
+    ],
+    "a": 0
+  },
+  {
+    "cat": "Música",
+    "q": "¿Quién compuso el clásico 'Alma Llanera'?",
+    "opts": [
+      "Pedro Elías Gutiérrez",
+      "Simón Díaz",
+      "Rafael Bolívar Coronado",
+      "Vicente Emilio Sojo"
+    ],
+    "a": 0
+  },
+  {
+    "cat": "Música",
+    "q": "¿Quién escribió la letra del 'Alma Llanera'?",
+    "opts": [
+      "Rafael Bolívar Coronado",
+      "Pedro Elías Gutiérrez",
+      "Juan Vicente Torrealba",
+      "Rómulo Gallegos"
+    ],
+    "a": 0
+  },
+  {
+    "cat": "Música",
+    "q": "¿Qué trío de cuatristas venezolanos ha sido nominado múltiples veces al Grammy y tocado con artistas de todo el mundo?",
+    "opts": [
+      "C4 Trío",
+      "Ensamble Gurrufío",
+      "Los 3 Tristes Tigres",
+      "Huáscar Barradas"
+    ],
+    "a": 0
+  },
+  {
+    "cat": "Música",
+    "q": "¿Qué cantante venezolano compuso 'Colgando en tus manos' junto a Marta Sánchez?",
+    "opts": [
+      "Carlos Baute",
+      "Ricardo Montaner",
+      "Franco de Vita",
+      "Nacho"
+    ],
+    "a": 0
+  },
+  {
+    "cat": "Música",
+    "q": "¿Quién es el fundador de la orquesta 'Los Melódicos'?",
+    "opts": [
+      "Billo Frómeta",
+      "Renato Capriles",
+      "Porfi Baloa",
+      "Chucho Sanoja"
+    ],
+    "a": 1
+  },
+  {
+    "cat": "Música",
+    "q": "¿Qué banda venezolana ganó un Grammy Latino por el álbum 'Será' en 2013?",
+    "opts": [
+      "La Vida Bohème",
+      "Los Amigos Invisibles",
+      "Rawayana",
+      "Caramelos de Cianuro"
+    ],
+    "a": 0
+  },
+  {
+    "cat": "Música",
+    "q": "¿Qué compositor venezolano es el autor del Himno Nacional 'Gloria al Bravo Pueblo'?",
+    "opts": [
+      "Juan José Landaeta",
+      "Vicente Salias",
+      "Simón Bolívar",
+      "Andrés Bello"
+    ],
+    "a": 0
+  }
+]

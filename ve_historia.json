@@ -1,0 +1,442 @@
+[
+  {
+    "cat": "Historia",
+    "q": "¿En qué fecha exacta se libró la Batalla de Carabobo?",
+    "opts": [
+      "5 de julio de 1811",
+      "24 de junio de 1821",
+      "19 de abril de 1810",
+      "24 de julio de 1823"
+    ],
+    "a": 1
+  },
+  {
+    "cat": "Historia",
+    "q": "¿Qué tratado de 1899 despojó a Venezuela de gran parte del territorio Esequibo?",
+    "opts": [
+      "Laudo Arbitral de París",
+      "Tratado de Tordesillas",
+      "Acuerdo de Ginebra",
+      "Pacto de San José"
+    ],
+    "a": 0
+  },
+  {
+    "cat": "Historia",
+    "q": "¿Cuál es la altura aproximada del Pico Bolívar en el estado Mérida?",
+    "opts": [
+      "4.978 m",
+      "5.310 m",
+      "4.450 m",
+      "5.007 m"
+    ],
+    "a": 0
+  },
+  {
+    "cat": "Historia",
+    "q": "¿En qué estado se encuentra la ciudad de Coro, primera capital de la Provincia de Venezuela?",
+    "opts": [
+      "Zulia",
+      "Falcón",
+      "Lara",
+      "Yaracuy"
+    ],
+    "a": 1
+  },
+  {
+    "cat": "Historia",
+    "q": "¿Qué puente venezolano fue inaugurado en 1962 sobre el Lago de Maracaibo?",
+    "opts": [
+      "Puente Angostura",
+      "Puente General Rafael Urdaneta",
+      "Puente Orinoquia",
+      "Puente María Nieves"
+    ],
+    "a": 1
+  },
+  {
+    "cat": "Historia",
+    "q": "¿Cuál fue el nombre del primer periódico impreso en Venezuela (1808)?",
+    "opts": [
+      "El Nacional",
+      "Gazeta de Caracas",
+      "Correo del Orinoco",
+      "El Universal"
+    ],
+    "a": 1
+  },
+  {
+    "cat": "Historia",
+    "q": "¿En qué año se firmó el Acuerdo de Ginebra sobre la reclamación del Esequibo?",
+    "opts": [
+      "1958",
+      "1966",
+      "1974",
+      "1981"
+    ],
+    "a": 1
+  },
+  {
+    "cat": "Historia",
+    "q": "¿Cuál es el estado más extenso de Venezuela en superficie?",
+    "opts": [
+      "Amazonas",
+      "Bolívar",
+      "Apure",
+      "Zulia"
+    ],
+    "a": 1
+  },
+  {
+    "cat": "Historia",
+    "q": "¿Cuál es el río más largo e importante de Venezuela?",
+    "opts": [
+      "Río Orinoco",
+      "Río Apure",
+      "Río Caroní",
+      "Río Caura"
+    ],
+    "a": 0
+  },
+  {
+    "cat": "Historia",
+    "q": "¿En qué estado se encuentra el Parque Nacional Canaima?",
+    "opts": [
+      "Amazonas",
+      "Bolívar",
+      "Delta Amacuro",
+      "Monagas"
+    ],
+    "a": 1
+  },
+  {
+    "cat": "Historia",
+    "q": "¿Cuál es el nombre indígena pemón del Salto Ángel?",
+    "opts": [
+      "Kerepakupai Vená",
+      "Tepuy Roraima",
+      "Auyantepuy",
+      "Churún Merú"
+    ],
+    "a": 0
+  },
+  {
+    "cat": "Historia",
+    "q": "¿Cuántos estados y un Distrito Capital conforman Venezuela?",
+    "opts": [
+      "22 estados",
+      "23 estados",
+      "24 estados",
+      "25 estados"
+    ],
+    "a": 1
+  },
+  {
+    "cat": "Historia",
+    "q": "¿Qué prócer venezolano fue el precursor de la independencia y diseñó la bandera tricolor?",
+    "opts": [
+      "Simón Bolívar",
+      "Francisco de Miranda",
+      "Antonio José de Sucre",
+      "José Antonio Páez"
+    ],
+    "a": 1
+  },
+  {
+    "cat": "Historia",
+    "q": "¿En qué fecha se declaró la Independencia de Venezuela?",
+    "opts": [
+      "19 de abril de 1810",
+      "5 de julio de 1811",
+      "24 de junio de 1821",
+      "17 de diciembre de 1830"
+    ],
+    "a": 1
+  },
+  {
+    "cat": "Historia",
+    "q": "¿Qué batalla naval de 1823 selló definitivamente la independencia de Venezuela?",
+    "opts": [
+      "Batalla de Carabobo",
+      "Batalla Naval del Lago de Maracaibo",
+      "Batalla de Boyacá",
+      "Batalla de Ayacucho"
+    ],
+    "a": 1
+  },
+  {
+    "cat": "Historia",
+    "q": "¿Cuál es la capital del estado Lara?",
+    "opts": [
+      "Barquisimeto",
+      "Cabudare",
+      "Carora",
+      "El Tocuyo"
+    ],
+    "a": 0
+  },
+  {
+    "cat": "Historia",
+    "q": "¿Cuál es la capital del estado Anzoátegui?",
+    "opts": [
+      "Puerto La Cruz",
+      "Barcelona",
+      "El Tigre",
+      "Anaco"
+    ],
+    "a": 1
+  },
+  {
+    "cat": "Historia",
+    "q": "¿Cuál es la capital del estado Nueva Esparta?",
+    "opts": [
+      "Porlamar",
+      "Pampatar",
+      "La Asunción",
+      "Juan Griego"
+    ],
+    "a": 2
+  },
+  {
+    "cat": "Historia",
+    "q": "¿Cuál es la capital del estado Miranda?",
+    "opts": [
+      "Guarenas",
+      "Los Teques",
+      "Petare",
+      "Charallave"
+    ],
+    "a": 1
+  },
+  {
+    "cat": "Historia",
+    "q": "¿En qué ciudad murió Simón Bolívar el 17 de diciembre de 1830?",
+    "opts": [
+      "Caracas",
+      "Santa Marta (Colombia)",
+      "Bogotá",
+      "Cartagena"
+    ],
+    "a": 1
+  },
+  {
+    "cat": "Historia",
+    "q": "¿Qué ciudad de Venezuela fue fundada con el nombre de 'Nueva Valencia del Rey' en 1555?",
+    "opts": [
+      "Maracay",
+      "Valencia",
+      "Barquisimeto",
+      "Cumaná"
+    ],
+    "a": 1
+  },
+  {
+    "cat": "Historia",
+    "q": "¿Cuál es la ciudad más antigua fundada por españoles en tierra firme americana, ubicada en el oriente de Venezuela?",
+    "opts": [
+      "Coro",
+      "Cumaná",
+      "Caracas",
+      "El Tocuyo"
+    ],
+    "a": 1
+  },
+  {
+    "cat": "Historia",
+    "q": "¿En qué estado se encuentra la Cueva del Guácharo?",
+    "opts": [
+      "Sucre",
+      "Monagas",
+      "Anzoátegui",
+      "Guárico"
+    ],
+    "a": 1
+  },
+  {
+    "cat": "Historia",
+    "q": "¿Cuál es la capital del estado Trujillo?",
+    "opts": [
+      "Valera",
+      "Trujillo",
+      "Boconó",
+      "Isnotú"
+    ],
+    "a": 1
+  },
+  {
+    "cat": "Historia",
+    "q": "¿Con qué países tiene Venezuela fronteras terrestres?",
+    "opts": [
+      "Colombia, Brasil y Guyana",
+      "Colombia, Perú y Brasil",
+      "Colombia, Ecuador y Guyana",
+      "Brasil, Surinam y Guyana"
+    ],
+    "a": 0
+  },
+  {
+    "cat": "Historia",
+    "q": "¿Qué lago de Venezuela es considerado el más grande de Sudamérica?",
+    "opts": [
+      "Lago de Valencia",
+      "Lago de Maracaibo",
+      "Embalse de Guri",
+      "Laguna de Tacarigua"
+    ],
+    "a": 1
+  },
+  {
+    "cat": "Historia",
+    "q": "¿Qué fenómeno atmosférico ocurre casi todo el año en el sur del Lago de Maracaibo?",
+    "opts": [
+      "Tornados",
+      "Relámpago del Catatumbo",
+      "Auroras boreales",
+      "Monzones"
+    ],
+    "a": 1
+  },
+  {
+    "cat": "Historia",
+    "q": "¿Cuál es la isla más grande de Venezuela?",
+    "opts": [
+      "Isla de Margarita",
+      "Isla de Coche",
+      "Isla La Tortuga",
+      "Archipiélago Los Roques"
+    ],
+    "a": 0
+  },
+  {
+    "cat": "Historia",
+    "q": "¿Quién fue el primer presidente de Venezuela tras la disolución de la Gran Colombia en 1830?",
+    "opts": [
+      "Simón Bolívar",
+      "José Antonio Páez",
+      "José María Vargas",
+      "Carlos Soublette"
+    ],
+    "a": 1
+  },
+  {
+    "cat": "Historia",
+    "q": "¿Cuál es la represa hidroeléctrica más grande de Venezuela ubicada en el río Caroní?",
+    "opts": [
+      "Represa de Guri (Simón Bolívar)",
+      "Represa Uribante-Caparo",
+      "Represa de Macagua",
+      "Represa de Caruachi"
+    ],
+    "a": 0
+  },
+  {
+    "cat": "Historia",
+    "q": "¿En qué año se inauguró el Metro de Caracas?",
+    "opts": [
+      "1978",
+      "1983",
+      "1988",
+      "1992"
+    ],
+    "a": 1
+  },
+  {
+    "cat": "Historia",
+    "q": "¿Qué estado de Venezuela es conocido como 'La Cuna de la Aviación'?",
+    "opts": [
+      "Carabobo",
+      "Aragua",
+      "Miranda",
+      "Zulia"
+    ],
+    "a": 1
+  },
+  {
+    "cat": "Historia",
+    "q": "¿Qué ciudad se conoce como 'La Ciudad de los Crepúsculos'?",
+    "opts": [
+      "Mérida",
+      "Barquisimeto",
+      "Coro",
+      "Maracaibo"
+    ],
+    "a": 1
+  },
+  {
+    "cat": "Historia",
+    "q": "¿Qué ciudad venezolana es llamada 'La Ciudad de los Caballeros'?",
+    "opts": [
+      "Mérida",
+      "San Cristóbal",
+      "Trujillo",
+      "Caracas"
+    ],
+    "a": 0
+  },
+  {
+    "cat": "Historia",
+    "q": "¿Cómo se le conoce a Valencia en el estado Carabobo por su desarrollo industrial?",
+    "opts": [
+      "La Ciudad de la Eterna Primavera",
+      "La Capital Industrial de Venezuela",
+      "La Sultana del Ávila",
+      "La Perla del Caribe"
+    ],
+    "a": 1
+  },
+  {
+    "cat": "Historia",
+    "q": "¿En qué estado se ubica el Parque Nacional Morrocoy?",
+    "opts": [
+      "Carabobo",
+      "Falcón",
+      "Aragua",
+      "Vargas"
+    ],
+    "a": 1
+  },
+  {
+    "cat": "Historia",
+    "q": "¿Qué ciudad del estado Falcón fue declarada Patrimonio de la Humanidad en 1993 por su arquitectura colonial?",
+    "opts": [
+      "Punto Fijo",
+      "Santa Ana de Coro",
+      "Tucacas",
+      "Chichiriviche"
+    ],
+    "a": 1
+  },
+  {
+    "cat": "Historia",
+    "q": "¿Quién fue conocido como el 'Gran Mariscal de Ayacucho'?",
+    "opts": [
+      "Simón Bolívar",
+      "Antonio José de Sucre",
+      "José Félix Ribas",
+      "Rafael Urdaneta"
+    ],
+    "a": 1
+  },
+  {
+    "cat": "Historia",
+    "q": "¿En qué estado nació el prócer José Félix Ribas, héroe de la Batalla de La Victoria?",
+    "opts": [
+      "Caracas",
+      "Aragua",
+      "Carabobo",
+      "Miranda"
+    ],
+    "a": 0
+  },
+  {
+    "cat": "Historia",
+    "q": "¿En qué año ocurrió el terremoto de Caracas que destruyó gran parte de la ciudad?",
+    "opts": [
+      "1812",
+      "1830",
+      "1854",
+      "1870"
+    ],
+    "a": 0
+  }
+]
