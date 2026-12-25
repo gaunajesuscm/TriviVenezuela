@@ -530,6 +530,9 @@
         <span id="mc-mode-badge" class="inline-block px-3 py-1 rounded-full bg-cyan-500/20 text-cyan-300 text-xs font-bold mb-1">📱 Control en Vivo</span>
         <h2 id="mc-player-title" class="text-2xl font-bold">Conectando...</h2>
         <p id="mc-status" class="text-xs text-yellow-300 mt-0.5">⏳ Vinculando con la pantalla...</p>
+        <div class="mt-2 inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-slate-900/90 border border-yellow-400/40">
+          <span id="mc-timer" class="font-mono font-bold text-sm text-yellow-400">⏱ --s</span>
+        </div>
       </div>
 
       <div class="bg-slate-900/70 rounded-2xl p-4 border border-white/10 text-center space-y-3">
@@ -1306,10 +1309,16 @@
       const sopaTimerEl = document.getElementById('sopa-timer-display');
       el.innerText = `⏱ ${timerSeconds}s`;
       if (sopaTimerEl) { sopaTimerEl.innerText = `⏱ ${timerSeconds}s`; sopaTimerEl.classList.remove('timer-urgent'); }
+      if (hostConn && hostConn.open) {
+        hostConn.send({ type: 'TIMER_TICK', seconds: timerSeconds, paused: false });
+      }
       timerInterval = setInterval(() => {
         timerSeconds--;
         el.innerText = `⏱ ${timerSeconds}s`;
         if (sopaTimerEl) sopaTimerEl.innerText = `⏱ ${timerSeconds}s`;
+        if (hostConn && hostConn.open) {
+          hostConn.send({ type: 'TIMER_TICK', seconds: timerSeconds, paused: false });
+        }
         if (timerSeconds <= 5) {
           el.classList.add('timer-urgent');
           if (sopaTimerEl) sopaTimerEl.classList.add('timer-urgent');
@@ -2276,6 +2285,14 @@
             if (gate) gate.classList.remove('hidden');
           });
           mobileConn.on('data', (msg) => {
+            if (msg && msg.type === 'TIMER_TICK') {
+              const tEl = document.getElementById('mc-timer');
+              if (tEl) {
+                tEl.innerText = `⏱ ${msg.seconds}s`;
+                tEl.classList.toggle('timer-urgent', msg.seconds <= 5);
+              }
+              return;
+            }
             if (msg && msg.type === 'GAME_STATE' && msg.state) {
               renderMobileControllerState(msg.state);
             } else if (msg && msg.type === 'SYNC_STATE') {
@@ -2334,9 +2351,14 @@
         const word = (snap.hmWord || '').toUpperCase();
         const guessed = snap.hmGuessed || [];
         document.getElementById('mc-hm-word').innerText = word.split('').map(c => guessed.includes(c) ? c : '_').join(' ');
-        document.getElementById('mc-hm-keys').innerHTML = 'ABCDEFGHIJKLMNÑOPQRSTUVWXYZ'.split('').map(l => `
-          <button ${guessed.includes(l) ? 'disabled' : ''} onclick="mobileSendAction('HANGMAN', '${l}')" class="w-9 h-9 rounded-lg ${guessed.includes(l) ? 'bg-slate-900 text-slate-600' : 'bg-slate-800 hover:bg-blue-600'} font-bold text-xs">${l}</button>
-        `).join('');
+        document.getElementById('mc-hm-keys').innerHTML = 'ABCDEFGHIJKLMNÑOPQRSTUVWXYZ'.split('').map(l => {
+          const isGuessed = guessed.includes(l);
+          const isWrong = isGuessed && !word.includes(l);
+          const cls = isWrong
+            ? 'bg-red-600 text-white border border-red-300'
+            : (isGuessed ? 'bg-green-600/70 text-white' : 'bg-slate-800 hover:bg-blue-600 text-slate-100');
+          return `<button ${isGuessed ? 'disabled' : ''} onclick="mobileSendAction('HANGMAN', '${l}')" class="w-9 h-9 rounded-lg ${cls} font-bold text-xs transition">${l}</button>`;
+        }).join('');
       } else if (snap.mode === 'sopa') {
         const box = document.getElementById('mc-sopa-box');
         box.classList.remove('hidden');
