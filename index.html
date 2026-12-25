@@ -215,14 +215,80 @@
           <button onclick="toggleAllGames()" class="text-xs text-yellow-300 underline font-semibold">Marcar todos</button>
         </div>
         <div class="grid grid-cols-2 sm:grid-cols-3 gap-2.5" id="games-grid"></div>
-        <div class="mt-3 flex flex-wrap items-center justify-between gap-2 bg-slate-900/60 px-4 py-2.5 rounded-2xl border border-white/10">
-          <span class="text-xs font-bold text-slate-200">⏱ Tiempo para Sopa de Letras:</span>
-          <div class="flex gap-1.5">
-            <button type="button" onclick="setSopaTime(60)" id="st-60" class="px-3 py-1 rounded-lg text-xs font-bold border border-white/15 bg-slate-800">1 min</button>
-            <button type="button" onclick="setSopaTime(120)" id="st-120" class="px-3 py-1 rounded-lg text-xs font-bold border-2 border-yellow-400 bg-yellow-400/20">2 min</button>
-            <button type="button" onclick="setSopaTime(180)" id="st-180" class="px-3 py-1 rounded-lg text-xs font-bold border border-white/15 bg-slate-800">3 min</button>
-            <button type="button" onclick="setSopaTime(240)" id="st-240" class="px-3 py-1 rounded-lg text-xs font-bold border border-white/15 bg-slate-800">4 min</button>
+        <!-- Configurador de tiempos para TODAS las modalidades -->
+        <div class="mt-4 bg-slate-900/60 p-4 rounded-2xl border border-white/10 space-y-3">
+          <div class="text-xs font-bold uppercase tracking-wider text-slate-300">⏱ Tiempo por modalidad</div>
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5 text-xs">
+            <div class="flex items-center justify-between bg-slate-950/50 px-3 py-2 rounded-xl border border-white/10">
+              <span class="font-bold">❓ Trivia</span>
+              <select onchange="setGameTime('trivia', Number(this.value))" class="bg-slate-800 border border-white/15 rounded-lg px-2 py-1 font-bold text-yellow-300 focus:outline-none">
+                <option value="10">10s</option>
+                <option value="15">15s</option>
+                <option value="20" selected>20s</option>
+                <option value="30">30s</option>
+                <option value="45">45s</option>
+                <option value="60">60s</option>
+              </select>
+            </div>
+            <div class="flex items-center justify-between bg-slate-950/50 px-3 py-2 rounded-xl border border-white/10">
+              <span class="font-bold">✅ Verdadero / Falso</span>
+              <select onchange="setGameTime('vf', Number(this.value))" class="bg-slate-800 border border-white/15 rounded-lg px-2 py-1 font-bold text-yellow-300 focus:outline-none">
+                <option value="10">10s</option>
+                <option value="15" selected>15s</option>
+                <option value="20">20s</option>
+                <option value="30">30s</option>
+                <option value="45">45s</option>
+              </select>
+            </div>
+            <div class="flex items-center justify-between bg-slate-950/50 px-3 py-2 rounded-xl border border-white/10">
+              <span class="font-bold">🔤 Pasapalabra</span>
+              <select onchange="setGameTime('pasapalabra', Number(this.value))" class="bg-slate-800 border border-white/15 rounded-lg px-2 py-1 font-bold text-yellow-300 focus:outline-none">
+                <option value="60">1 min</option>
+                <option value="90">1.5 min</option>
+                <option value="120" selected>2 min</option>
+                <option value="180">3 min</option>
+                <option value="240">4 min</option>
+                <option value="300">5 min</option>
+              </select>
+            </div>
+            <div class="flex items-center justify-between bg-slate-950/50 px-3 py-2 rounded-xl border border-white/10">
+              <span class="font-bold">🪢 El Ahorcado</span>
+              <select onchange="setGameTime('ahorcado', Number(this.value))" class="bg-slate-800 border border-white/15 rounded-lg px-2 py-1 font-bold text-yellow-300 focus:outline-none">
+                <option value="30">30s</option>
+                <option value="45" selected>45s</option>
+                <option value="60">1 min</option>
+                <option value="90">1.5 min</option>
+                <option value="120">2 min</option>
+              </select>
+            </div>
+            <div class="flex items-center justify-between bg-slate-950/50 px-3 py-2 rounded-xl border border-white/10 sm:col-span-2">
+              <span class="font-bold">🔍 Sopa de Letras</span>
+              <select onchange="setGameTime('sopa', Number(this.value))" class="bg-slate-800 border border-white/15 rounded-lg px-2 py-1 font-bold text-yellow-300 focus:outline-none">
+                <option value="60">1 min</option>
+                <option value="120" selected>2 min</option>
+                <option value="180">3 min</option>
+                <option value="240">4 min</option>
+                <option value="300">5 min</option>
+              </select>
+            </div>
           </div>
+        </div>
+
+        <!-- Límite de puntos para ganar -->
+        <div class="mt-3 bg-slate-900/60 p-4 rounded-2xl border border-white/10">
+          <div class="flex flex-wrap items-center justify-between gap-2 mb-2">
+            <span class="text-xs font-bold uppercase tracking-wider text-slate-300">🎯 Meta de puntos para ganar (opcional):</span>
+            <span id="target-score-badge" class="px-2.5 py-0.5 rounded-full bg-yellow-400/20 text-yellow-300 font-bold text-[11px]">Solo por rondas</span>
+          </div>
+          <div class="flex flex-wrap gap-1.5">
+            <button type="button" onclick="setTargetScore(0)" id="ts-0" class="px-3 py-1.5 rounded-xl text-xs font-bold border-2 border-yellow-400 bg-yellow-400/20">Sin límite</button>
+            <button type="button" onclick="setTargetScore(50)" id="ts-50" class="px-3 py-1.5 rounded-xl text-xs font-bold border border-white/15 bg-slate-800">50 pts</button>
+            <button type="button" onclick="setTargetScore(100)" id="ts-100" class="px-3 py-1.5 rounded-xl text-xs font-bold border border-white/15 bg-slate-800">100 pts</button>
+            <button type="button" onclick="setTargetScore(150)" id="ts-150" class="px-3 py-1.5 rounded-xl text-xs font-bold border border-white/15 bg-slate-800">150 pts</button>
+            <button type="button" onclick="setTargetScore(200)" id="ts-200" class="px-3 py-1.5 rounded-xl text-xs font-bold border border-white/15 bg-slate-800">200 pts</button>
+            <button type="button" onclick="setTargetScore(300)" id="ts-300" class="px-3 py-1.5 rounded-xl text-xs font-bold border border-white/15 bg-slate-800">300 pts</button>
+          </div>
+          <p class="text-[11px] text-slate-400 mt-2">Referencia: Trivia (+10 pts) • V/F (+10 pts) • Pasapalabra (+15 c/u) • Ahorcado (+15 pts) • Sopa (+10 por palabra)</p>
         </div>
       </div>
 
@@ -239,7 +305,7 @@
     </section>
 
     <!-- PAUSE / READY SCREEN BETWEEN TURNS -->
-    <section id="view-pause" class="hidden max-w-xl mx-auto glass rounded-3xl p-8 sm:p-10 shadow-2xl text-center mt-6 border-2 border-yellow-400/50 space-y-5">
+    <section id="view-pause" class="hidden max-w-2xl mx-auto glass rounded-3xl p-8 sm:p-10 shadow-2xl text-center mt-6 border-2 border-yellow-400/50 space-y-5">
       <div class="inline-block px-4 py-1 rounded-full bg-yellow-400/20 text-yellow-300 text-xs font-bold uppercase tracking-widest" id="pause-round-badge">Ronda 1 de 10</div>
       <div class="text-5xl">🎯</div>
       <h2 class="text-2xl sm:text-3xl font-bold">Turno de:</h2>
@@ -511,7 +577,14 @@
 
     let timerInterval = null;
     let timerSeconds = 0;
-    let sopaTimeSeconds = 120; // 2 min por defecto
+    let targetScore = 0; // 0 = por rondas (sin límite), o 50 / 100 / 150 / 200 / 300 pts
+    let gameTimes = {
+      trivia: 20,
+      vf: 15,
+      pasapalabra: 120,
+      ahorcado: 45,
+      sopa: 120
+    };
 
     // Persistent Anti-repetition system (localStorage)
     const USED_STORAGE_KEY = 'trivi_used_history_v2';
@@ -1038,14 +1111,27 @@
       renderParticipants();
     }
 
-    function setSopaTime(sec) {
-      sopaTimeSeconds = sec;
-      modeLabels.sopa = `🔍 Sopa de Letras (${sec}s)`;
-      [60, 120, 180, 240].forEach(k => {
-        const el = document.getElementById(`st-${k}`);
-        if (el) el.className = `px-3 py-1 rounded-lg text-xs font-bold ${k === sec ? 'border-2 border-yellow-400 bg-yellow-400/20' : 'border border-white/15 bg-slate-800'}`;
-      });
+    function setGameTime(mode, sec) {
+      gameTimes[mode] = sec;
+      const names = {
+        trivia: '❓ Trivia Clásica',
+        vf: '✅ Verdadero / Falso',
+        pasapalabra: '🔤 Pasapalabra',
+        ahorcado: '🪢 El Ahorcado',
+        sopa: '🔍 Sopa de Letras'
+      };
+      modeLabels[mode] = `${names[mode]} (${sec}s)`;
       renderGamesGrid();
+    }
+
+    function setTargetScore(pts) {
+      targetScore = pts;
+      const badge = document.getElementById('target-score-badge');
+      if (badge) badge.innerText = pts > 0 ? `Gana quien llegue a ${pts} pts` : 'Solo por rondas';
+      [0, 50, 100, 150, 200, 300].forEach(k => {
+        const el = document.getElementById(`ts-${k}`);
+        if (el) el.className = `px-3 py-1.5 rounded-xl text-xs font-bold ${k === pts ? 'border-2 border-yellow-400 bg-yellow-400/20' : 'border border-white/15 bg-slate-800'}`;
+      });
     }
 
     function setRounds(n) {
@@ -1266,16 +1352,16 @@
           const start = bi * 5 + 1;
           const end = Math.min(totalRoundsPerPlayer, (bi + 1) * 5);
           const isNow = bi === blockIdx;
-          return `<div class="px-3 py-2 rounded-xl text-xs font-bold border ${isNow ? 'border-yellow-400 bg-yellow-400/20 text-yellow-200' : 'border-white/10 bg-slate-900/60 text-slate-300'}">
-            ${isNow ? '👉 ' : ''}👤 ${m} <span class="opacity-80">(Rondas ${start}-${end})</span>
+          return `<div class="px-5 py-3.5 rounded-2xl text-base sm:text-xl font-bold border-2 transition ${isNow ? 'border-yellow-400 bg-yellow-400/25 text-yellow-200 shadow-lg scale-105' : 'border-white/15 bg-slate-900/70 text-slate-200'}">
+            ${isNow ? '👉 ' : ''}👤 ${m} <span class="block sm:inline text-xs sm:text-sm font-semibold opacity-80 sm:ml-1">(Rondas ${start}-${end})</span>
           </div>`;
         }).join('');
         document.getElementById('pause-round-badge').innerText = p.turns === 0 ? `Orden del turno • ${totalRoundsPerPlayer} rondas` : `¡Cambio de integrante! Ronda ${p.turns + 1} de ${totalRoundsPerPlayer}`;
         document.getElementById('pause-player-name').innerText = `${p.name}`;
         document.getElementById('pause-game-label').innerHTML = `
-          <div class="text-sm font-bold text-cyan-300 mb-2">Pasa ahora: 👤 ${p.currentMember}</div>
-          <div class="flex flex-wrap justify-center gap-2 mb-3">${cards}</div>
-          <div class="text-xs text-slate-300">Próximo reto: <strong>${modeLabels[pendingGameMode]}</strong></div>
+          <div class="text-xl sm:text-3xl font-display font-bold text-cyan-300 mb-4">Pasa ahora: 👤 ${p.currentMember}</div>
+          <div class="flex flex-wrap justify-center gap-3 mb-5">${cards}</div>
+          <div class="text-sm text-slate-300">Próximo reto: <strong>${modeLabels[pendingGameMode]}</strong></div>
         `;
       } else {
         document.getElementById('pause-round-badge').innerText = `Rondas seguidas: ${totalRoundsPerPlayer} turnos`;
@@ -1302,9 +1388,14 @@
 
     function advanceTurn() {
       stopTimer();
+      // Check if someone reached the target score limit
+      if (targetScore > 0 && participants.some(p => p.score >= targetScore)) {
+        showGameOver(`¡Se alcanzó la meta de ${targetScore} puntos!`);
+        return;
+      }
       // Check if all finished
       const allDone = participants.every(p => p.turns >= totalRoundsPerPlayer);
-      if (allDone) { showGameOver(); return; }
+      if (allDone) { showGameOver('Se completaron todas las rondas configuradas'); return; }
 
       // Keep same player/team until they finish all their consecutive rounds
       const curP = participants[currentIdx];
@@ -1333,9 +1424,11 @@
       launchMode(activeGameMode);
     }
 
-    function showGameOver() {
+    function showGameOver(reasonMsg) {
       hideAll();
       document.getElementById('active-turn-bar').classList.add('hidden');
+      const subtitle = document.querySelector('#view-gameover p');
+      if (subtitle && reasonMsg) subtitle.innerText = reasonMsg;
       const sorted = participants.slice().sort((a, b) => b.score - a.score);
       const medals = ['🥇', '🥈', '🥉'];
       document.getElementById('final-podium').innerHTML = sorted.map((p, i) => `
@@ -1424,7 +1517,7 @@
       document.getElementById('trivia-options').innerHTML = curTrivia.opts.map((o, i) => `
         <button onclick="answerTrivia(${i})" id="t-opt-${i}" class="p-4 rounded-2xl bg-slate-900/70 hover:bg-blue-600/40 border border-white/15 font-semibold text-left transition">${String.fromCharCode(65 + i)}. ${o}</button>
       `).join('');
-      startTimer(20, () => {
+      startTimer(gameTimes.trivia, () => {
         document.getElementById('trivia-options').querySelectorAll('button').forEach(b => b.disabled = true);
         document.getElementById(`t-opt-${curTrivia.a}`).classList.add('bg-green-600');
         document.getElementById('trivia-feedback').innerHTML = `<span class="text-red-400">⏰ ¡Se acabó el tiempo! Era: ${curTrivia.opts[curTrivia.a]}</span>`;
@@ -1473,7 +1566,7 @@
       document.getElementById('vf-next-btn').classList.add('hidden');
       document.getElementById('vf-btn-true').disabled = false;
       document.getElementById('vf-btn-false').disabled = false;
-      startTimer(15, () => {
+      startTimer(gameTimes.vf, () => {
         document.getElementById('vf-btn-true').disabled = true;
         document.getElementById('vf-btn-false').disabled = true;
         document.getElementById('vf-feedback').innerHTML = `<span class="text-red-400">⏰ ¡Tiempo agotado! Era ${curVF.a ? 'VERDADERO' : 'FALSO'}.</span>`;
@@ -1526,7 +1619,7 @@
       roscoIdx = 0;
       document.getElementById('rosco-feedback').innerText = '';
       renderRosco();
-      startTimer(120, () => {
+      startTimer(gameTimes.pasapalabra, () => {
         document.getElementById('rosco-feedback').innerHTML = `<span class="text-red-400">⏰ ¡Se acabó el tiempo del Rosco!</span>`;
       });
     }
@@ -1651,7 +1744,7 @@
       document.getElementById('hangman-keyboard').innerHTML = 'ABCDEFGHIJKLMNÑOPQRSTUVWXYZ'.split('').map(l => `
         <button onclick="guessLetter('${l}')" id="hm-btn-${l}" class="w-9 h-9 rounded-lg bg-slate-800 hover:bg-blue-600 font-bold text-sm transition">${l}</button>
       `).join('');
-      startTimer(45, () => {
+      startTimer(gameTimes.ahorcado, () => {
         document.getElementById('hangman-keyboard').querySelectorAll('button').forEach(b => b.disabled = true);
         document.getElementById('hangman-feedback').innerHTML = `<span class="text-red-400">⏰ ¡Se acabó el tiempo! Era: ${hmWord}</span>`;
         document.getElementById('hangman-next-btn').classList.remove('hidden');
@@ -1740,7 +1833,7 @@
       }
       renderSopaWords();
       document.getElementById('sopa-feedback').innerText = '';
-      startTimer(sopaTimeSeconds, () => {
+      startTimer(gameTimes.sopa, () => {
         document.getElementById('sopa-feedback').innerHTML = `<span class="text-red-400">⏰ ¡Se acabó el tiempo!</span>`;
       });
     }
