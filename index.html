@@ -7,6 +7,7 @@
   <script src="https://cdn.tailwindcss.com"></script>
   <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
   <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.9.3/dist/confetti.browser.min.js"></script>
+  <script src="https://unpkg.com/peerjs@1.5.4/dist/peerjs.min.js"></script>
   <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
   <style>
     body {
@@ -341,6 +342,7 @@
       </div>
       <div class="flex items-center gap-2 sm:gap-3">
         <span id="global-timer" class="font-mono font-bold text-xl text-yellow-400">⏱ --s</span>
+        <button onclick="togglePauseGame()" id="btn-pause-game" class="px-3 py-1.5 rounded-xl bg-orange-500/90 hover:bg-orange-400 text-slate-950 text-xs font-bold transition">⏸ Pausa</button>
         <button onclick="goToStep(3)" class="px-3 py-1.5 rounded-xl bg-blue-600/80 hover:bg-blue-500 text-xs font-bold transition">↩ Menú</button>
         <button onclick="advanceTurn()" class="px-3 py-1.5 rounded-xl bg-white/10 hover:bg-white/20 text-xs font-bold transition">Saltar →</button>
       </div>
@@ -454,6 +456,7 @@
           </div>
           <div class="flex items-center gap-2">
             <span id="sopa-timer-display" class="px-3 py-1.5 rounded-xl bg-slate-900 border border-yellow-400/40 font-mono font-bold text-sm sm:text-base text-yellow-400">⏱ 120s</span>
+            <button onclick="togglePauseGame()" class="px-3.5 py-2 rounded-xl bg-orange-500/90 hover:bg-orange-400 text-slate-950 text-xs sm:text-sm font-bold">⏸ Pausa</button>
             <button onclick="goToStep(3)" class="px-4 py-2 rounded-xl bg-blue-600/80 hover:bg-blue-500 text-xs sm:text-sm font-bold">↩ Menú</button>
             <button onclick="clearSopaSelection()" class="px-4 py-2 rounded-xl bg-white/10 hover:bg-white/20 text-xs sm:text-sm font-bold">Limpiar selección</button>
             <button onclick="advanceTurn()" class="px-4 py-2 rounded-xl bg-yellow-400 hover:bg-yellow-300 text-slate-950 font-bold text-xs sm:text-sm">Terminar turno →</button>
@@ -497,6 +500,23 @@
 
   </main>
 
+  <!-- GAME PAUSE OVERLAY MODAL -->
+  <div id="modal-game-pause" class="hidden fixed inset-0 bg-black/80 backdrop-blur-md z-50 flex items-center justify-center p-4">
+    <div class="glass rounded-3xl max-w-sm w-full p-8 text-center border-2 border-orange-400 shadow-2xl space-y-5">
+      <div class="text-6xl">⏸️</div>
+      <h2 class="text-3xl font-display font-bold text-orange-400">Juego en Pausa</h2>
+      <p class="text-sm text-slate-300">El reloj está detenido. Tómate un respiro y continúa cuando estés listo.</p>
+      <div class="space-y-2.5 pt-2">
+        <button onclick="togglePauseGame()" class="w-full py-3.5 rounded-2xl bg-gradient-to-r from-green-500 to-emerald-600 hover:from-green-400 hover:to-emerald-500 text-white font-display text-lg font-bold shadow-lg transition">
+          ▶ Reanudar Juego
+        </button>
+        <button onclick="document.getElementById('modal-game-pause').classList.add('hidden'); isGamePaused=false; goToStep(3);" class="w-full py-2.5 rounded-xl bg-white/10 hover:bg-white/20 text-slate-200 font-bold text-sm transition">
+          ↩ Volver al Menú
+        </button>
+      </div>
+    </div>
+  </div>
+
   <!-- ROSCO COMPLETE CELEBRATION MODAL -->
   <div id="modal-rosco-complete" class="hidden fixed inset-0 bg-black/80 backdrop-blur-md z-50 flex items-center justify-center p-4">
     <div class="glass rounded-3xl max-w-md w-full p-8 text-center border-2 border-yellow-400 shadow-2xl space-y-5 animate-bounce-once">
@@ -539,7 +559,8 @@
     <div class="glass rounded-3xl max-w-sm w-full p-6 shadow-2xl text-center border border-blue-400/40">
       <h3 class="text-xl font-bold mb-1">📱 Jugar Pasapalabra por QR</h3>
       <p class="text-xs text-slate-300 mb-4">Escanea con la cámara del teléfono para abrir el control móvil:</p>
-      <div id="qr-code-box" class="bg-white p-3 rounded-2xl inline-block mb-4 shadow-lg"></div>
+      <div id="qr-code-box" class="bg-white p-3 rounded-2xl inline-block mb-2 shadow-lg"></div>
+      <div id="qr-sync-status" class="text-xs font-bold text-yellow-300 mb-3">⏳ Generando enlace en vivo...</div>
       <div class="space-y-2">
         <button onclick="openMobileSimulation()" class="w-full py-2.5 rounded-xl bg-yellow-400 hover:bg-yellow-300 text-slate-950 font-bold text-sm">Probar vista móvil aquí</button>
         <button onclick="closeQRModal()" class="w-full py-2.5 rounded-xl bg-white/10 hover:bg-white/20 font-bold text-sm">Cerrar</button>
@@ -577,6 +598,25 @@
 
     let timerInterval = null;
     let timerSeconds = 0;
+    let isGamePaused = false;
+    let lastTimerTimeoutCb = null;
+
+    function togglePauseGame() {
+      const modal = document.getElementById('modal-game-pause');
+      if (!isGamePaused) {
+        if (!timerInterval) return; // only pause if a timer is running
+        isGamePaused = true;
+        clearInterval(timerInterval);
+        timerInterval = null;
+        if (modal) modal.classList.remove('hidden');
+      } else {
+        isGamePaused = false;
+        if (modal) modal.classList.add('hidden');
+        if (timerSeconds > 0 && lastTimerTimeoutCb) {
+          startTimer(timerSeconds, lastTimerTimeoutCb);
+        }
+      }
+    }
     let targetScore = 0; // 0 = por rondas (sin límite), o 50 / 100 / 150 / 200 / 300 pts
     let gameTimes = {
       trivia: 20,
@@ -1039,6 +1079,10 @@
 
     function startTimer(seconds, onTimeout) {
       stopTimer();
+      isGamePaused = false;
+      const pm = document.getElementById('modal-game-pause');
+      if (pm) pm.classList.add('hidden');
+      lastTimerTimeoutCb = onTimeout;
       timerSeconds = seconds;
       const el = document.getElementById('global-timer');
       const sopaTimerEl = document.getElementById('sopa-timer-display');
@@ -1647,6 +1691,7 @@
         document.getElementById('rosco-clue-text').innerText = '¡Excelente partida! Has respondido todas las letras del rosco.';
       }
       document.getElementById('rosco-answer-input').value = '';
+      broadcastRoscoStateToMobile();
     }
     function closeRoscoCompleteAndNext() {
       document.getElementById('modal-rosco-complete').classList.add('hidden');
@@ -1695,37 +1740,148 @@
     function passRoscoLetter() { roscoState[roscoIdx].status = 'pass'; document.getElementById('rosco-feedback').innerHTML = `<span class="text-orange-400">Pasapalabra ↻</span>`; advanceRosco(); }
     function revealRoscoAnswer() { const cur = roscoState[roscoIdx]; cur.status = 'wrong'; document.getElementById('rosco-feedback').innerHTML = `<span class="text-red-300">Era: ${cur.ans.toUpperCase()}</span>`; advanceRosco(); }
 
-    // ---------- QR & MOBILE ----------
+    // ---------- QR & MOBILE (LIVE SYNC WITH HOST ROSCO) ----------
+    let hostPeer = null;
+    let hostConn = null;
+    let hostRoomId = null;
+    let mobilePeer = null;
+    let mobileConn = null;
+
+    function broadcastRoscoStateToMobile() {
+      if (hostConn && hostConn.open && roscoState.length > 0) {
+        hostConn.send({
+          type: 'SYNC_STATE',
+          roscoState: roscoState,
+          roscoIdx: roscoIdx,
+          score: participants[currentIdx] ? participants[currentIdx].score : 0,
+          playerName: participants[currentIdx] ? getActiveMemberLabel(participants[currentIdx]) : ''
+        });
+      }
+    }
+
     function openQRModal() {
       document.getElementById('modal-qr').classList.remove('hidden');
-      const box = document.getElementById('qr-code-box'); box.innerHTML = '';
-      const url = `${window.location.href.split('?')[0]}?mode=pasapalabra-mobile&region=${region}`;
+      const box = document.getElementById('qr-code-box');
+      const statusEl = document.getElementById('qr-sync-status');
+      box.innerHTML = '';
+
+      if (!hostRoomId) {
+        hostRoomId = 'trivi-' + Math.random().toString(36).substring(2, 8);
+      }
+
+      if (typeof Peer === 'function' && !hostPeer) {
+        try {
+          hostPeer = new Peer(hostRoomId);
+          hostPeer.on('open', (id) => {
+            if (statusEl) statusEl.innerHTML = '<span class="text-cyan-300">📱 Escanea para vincular tu teléfono al rosco</span>';
+          });
+          hostPeer.on('connection', (conn) => {
+            hostConn = conn;
+            if (statusEl) statusEl.innerHTML = '<span class="text-green-400">✅ ¡Teléfono conectado en vivo!</span>';
+            conn.on('open', () => {
+              broadcastRoscoStateToMobile();
+            });
+            conn.on('data', (msg) => {
+              if (msg && msg.type === 'ANSWER' && roscoIdx >= 0 && roscoState[roscoIdx]) {
+                const inp = document.getElementById('rosco-answer-input');
+                if (inp) inp.value = msg.value;
+                checkRoscoAnswer();
+                broadcastRoscoStateToMobile();
+              } else if (msg && msg.type === 'PASS' && roscoIdx >= 0) {
+                passRoscoLetter();
+                broadcastRoscoStateToMobile();
+              } else if (msg && msg.type === 'REVEAL' && roscoIdx >= 0) {
+                revealRoscoAnswer();
+                broadcastRoscoStateToMobile();
+              }
+            });
+          });
+        } catch (e) {
+          if (statusEl) statusEl.innerHTML = '<span class="text-orange-300">Modo local (sin conexión P2P)</span>';
+        }
+      }
+
+      const url = `${window.location.href.split('?')[0]}?mode=pasapalabra-mobile&region=${region}&room=${hostRoomId}`;
       new QRCode(box, { text: url, width: 180, height: 180 });
     }
+
     function closeQRModal() { document.getElementById('modal-qr').classList.add('hidden'); }
+
     let mIdx = 0; let mScore = 0;
-    function openMobileSimulation() {
+    let mRemoteState = null;
+
+    function openMobileSimulation(remoteRoom) {
       closeQRModal(); hideAll();
       document.getElementById('active-turn-bar').classList.add('hidden');
       document.getElementById('view-mobile-pasapalabra').classList.remove('hidden');
-      renderMobileRosco();
+
+      const fb = document.getElementById('mobile-feedback');
+      if (remoteRoom && typeof Peer === 'function') {
+        if (fb) fb.innerHTML = '<span class="text-yellow-300">⏳ Conectando con la pantalla principal...</span>';
+        mobilePeer = new Peer();
+        mobilePeer.on('open', () => {
+          mobileConn = mobilePeer.connect(remoteRoom);
+          mobileConn.on('open', () => {
+            if (fb) fb.innerHTML = '<span class="text-green-400">✅ ¡Conectado al rosco de la pantalla!</span>';
+          });
+          mobileConn.on('data', (msg) => {
+            if (msg && msg.type === 'SYNC_STATE') {
+              mRemoteState = msg.roscoState;
+              mIdx = msg.roscoIdx;
+              mScore = msg.score;
+              renderMobileRosco();
+            }
+          });
+        });
+      } else {
+        renderMobileRosco();
+      }
     }
+
     function renderMobileRosco() {
-      const cur = roscoBank[region][mIdx];
+      const list = mRemoteState || roscoBank[region];
+      if (!list || list.length === 0) return;
+      if (mIdx < 0) {
+        document.getElementById('mobile-letter').innerText = '🏆';
+        document.getElementById('mobile-type').innerText = 'ROSCO COMPLETADO';
+        document.getElementById('mobile-clue').innerText = '¡Excelente! Mira la pantalla principal.';
+        document.getElementById('mobile-score').innerText = mScore;
+        document.getElementById('mobile-input').value = '';
+        return;
+      }
+      const cur = list[mIdx] || list[0];
       document.getElementById('mobile-letter').innerText = cur.l;
       document.getElementById('mobile-type').innerText = `${cur.type} ${cur.l}`;
       document.getElementById('mobile-clue').innerText = cur.clue;
       document.getElementById('mobile-score').innerText = mScore;
       document.getElementById('mobile-input').value = '';
     }
+
     function mobileSubmitAnswer() {
-      const val = normalize(document.getElementById('mobile-input').value); if (!val) return;
+      const raw = document.getElementById('mobile-input').value.trim();
+      if (!raw) return;
+      if (mobileConn && mobileConn.open) {
+        mobileConn.send({ type: 'ANSWER', value: raw });
+        document.getElementById('mobile-input').value = '';
+        document.getElementById('mobile-feedback').innerHTML = '<span class="text-cyan-300">📤 Respuesta enviada a la pantalla...</span>';
+        return;
+      }
+      const val = normalize(raw);
       const cur = roscoBank[region][mIdx];
       if (val === normalize(cur.ans)) { mScore++; document.getElementById('mobile-feedback').innerHTML = `<span class="text-green-400">✓ ¡Correcto!</span>`; playTone(680, 0.2); }
       else { document.getElementById('mobile-feedback').innerHTML = `<span class="text-red-400">✕ Era: ${cur.ans.toUpperCase()}</span>`; playTone(220, 0.25, 'sawtooth'); }
       mIdx = (mIdx + 1) % roscoBank[region].length; renderMobileRosco();
     }
-    function mobilePass() { mIdx = (mIdx + 1) % roscoBank[region].length; renderMobileRosco(); }
+
+    function mobilePass() {
+      if (mobileConn && mobileConn.open) {
+        mobileConn.send({ type: 'PASS' });
+        document.getElementById('mobile-feedback').innerHTML = '<span class="text-orange-400">↻ Pasapalabra enviado</span>';
+        return;
+      }
+      mIdx = (mIdx + 1) % roscoBank[region].length; renderMobileRosco();
+    }
+
     function mobileNextRestart() { mIdx = 0; mScore = 0; renderMobileRosco(); }
 
     // ---------- AHORCADO (45s) ----------
@@ -2048,7 +2204,7 @@
     // ---------- INIT ----------
     const params = new URLSearchParams(window.location.search);
     if (params.get('region') === 'intl') selectRegion('intl');
-    if (params.get('mode') === 'pasapalabra-mobile') openMobileSimulation();
+    if (params.get('mode') === 'pasapalabra-mobile') openMobileSimulation(params.get('room'));
     else goToStep(1);
   </script>
 </body>
