@@ -352,24 +352,28 @@
       <button id="hangman-next-btn" onclick="advanceTurn()" class="hidden mt-3 px-6 py-2.5 rounded-xl bg-yellow-400 text-slate-950 font-bold">Siguiente Turno →</button>
     </section>
 
-    <!-- SOPA VIEW -->
-    <section id="view-sopa" class="hidden max-w-4xl mx-auto glass rounded-3xl p-6 shadow-2xl">
-      <div class="flex flex-wrap justify-between items-center gap-2 mb-4">
-        <div>
-          <h2 class="text-2xl font-bold">🔍 Sopa de Letras</h2>
-          <p class="text-xs text-slate-300">Haz clic en las letras en orden para formar cada palabra (+10 pts c/u)</p>
+    <!-- SOPA VIEW (FULLSCREEN) -->
+    <section id="view-sopa" class="hidden fixed inset-0 z-40 overflow-y-auto bg-slate-950/95 backdrop-blur-md p-4 sm:p-8 flex flex-col justify-center">
+      <div class="w-full max-w-7xl mx-auto glass rounded-3xl p-5 sm:p-8 shadow-2xl border border-white/15">
+        <div class="flex flex-wrap justify-between items-center gap-3 mb-5">
+          <div>
+            <h2 class="text-2xl sm:text-4xl font-bold">🔍 Sopa de Letras</h2>
+            <p class="text-xs sm:text-sm text-slate-300">Palabras en horizontal, vertical y diagonal • Haz clic en las letras en orden (+10 pts c/u)</p>
+          </div>
+          <div class="flex items-center gap-2">
+            <button onclick="clearSopaSelection()" class="px-4 py-2 rounded-xl bg-white/10 hover:bg-white/20 text-xs sm:text-sm font-bold">Limpiar selección</button>
+            <button onclick="advanceTurn()" class="px-4 py-2 rounded-xl bg-yellow-400 hover:bg-yellow-300 text-slate-950 font-bold text-xs sm:text-sm">Terminar turno →</button>
+          </div>
         </div>
-        <button onclick="clearSopaSelection()" class="px-3 py-1.5 rounded-xl bg-white/10 hover:bg-white/20 text-xs font-bold">Limpiar selección</button>
-      </div>
-      <div class="grid grid-cols-1 md:grid-cols-12 gap-6 items-start">
-        <div class="md:col-span-8 flex justify-center">
-          <div id="sopa-grid" class="grid grid-cols-10 gap-1 bg-slate-900/80 p-2 rounded-2xl border border-white/10"></div>
-        </div>
-        <div class="md:col-span-4 space-y-3">
-          <h3 class="font-bold text-sm uppercase tracking-wider text-yellow-400">Palabras a encontrar:</h3>
-          <div id="sopa-words-list" class="flex flex-wrap gap-2"></div>
-          <div id="sopa-feedback" class="text-sm font-bold text-green-400 min-h-[24px]"></div>
-          <button onclick="advanceTurn()" class="w-full py-2.5 rounded-xl bg-yellow-400 text-slate-950 font-bold text-sm">Terminar turno →</button>
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-center">
+          <div class="lg:col-span-8 flex justify-center">
+            <div id="sopa-grid" class="grid grid-cols-12 gap-1 sm:gap-1.5 bg-slate-900/90 p-2 sm:p-4 rounded-2xl border border-white/15 shadow-inner"></div>
+          </div>
+          <div class="lg:col-span-4 space-y-4">
+            <h3 class="font-bold text-base uppercase tracking-wider text-yellow-400">Palabras a encontrar:</h3>
+            <div id="sopa-words-list" class="flex flex-wrap gap-2.5"></div>
+            <div id="sopa-feedback" class="text-base font-bold text-green-400 min-h-[28px]"></div>
+          </div>
         </div>
       </div>
     </section>
@@ -1199,25 +1203,68 @@
       }
     }
 
-    // ---------- SOPA (60s) ----------
+    // ---------- SOPA (60s) - RANDOM SCATTERED 12x12 ----------
     let sopaSel = []; let sopaFound = []; let curSopaWords = [];
     function initSopa() {
       sopaSel = []; sopaFound = [];
       curSopaWords = nextFromQueue('sopa', sopaSets[region]);
-      const sz = 10;
+      const sz = 12;
       const grid = Array.from({ length: sz }, () => Array(sz).fill(''));
       const letters = 'ABCDEFGHIJKLMNOPQRSTUVWXYZ';
-      curSopaWords.forEach((w, idx) => { for (let c = 0; c < w.length && c < sz; c++) grid[idx][c] = w[c]; });
-      for (let r = 0; r < sz; r++) for (let c = 0; c < sz; c++) if (!grid[r][c]) grid[r][c] = letters[Math.floor(Math.random() * letters.length)];
-      const el = document.getElementById('sopa-grid'); el.innerHTML = '';
-      for (let r = 0; r < sz; r++) for (let c = 0; c < sz; c++) {
-        const d = document.createElement('div');
-        d.className = 'word-cell w-8 h-8 sm:w-9 sm:h-9 rounded-lg bg-slate-800 flex items-center justify-center font-bold text-sm';
-        d.innerText = grid[r][c];
-        d.onclick = () => selectSopaCell(d);
-        el.appendChild(d);
+      const dirs = [
+        [0, 1],   // horizontal ->
+        [0, -1],  // horizontal <-
+        [1, 0],   // vertical ↓
+        [-1, 0],  // vertical ↑
+        [1, 1],   // diagonal ↘
+        [1, -1],  // diagonal ↙
+        [-1, 1],  // diagonal ↗
+        [-1, -1]  // diagonal ↖
+      ];
+
+      // Place each word randomly in any valid direction without conflicting letters
+      const shuffledWords = shuffle(curSopaWords);
+      shuffledWords.forEach(w => {
+        let placed = false;
+        for (let attempt = 0; attempt < 200 && !placed; attempt++) {
+          const [dr, dc] = dirs[Math.floor(Math.random() * dirs.length)];
+          const startR = Math.floor(Math.random() * sz);
+          const startC = Math.floor(Math.random() * sz);
+          const endR = startR + dr * (w.length - 1);
+          const endC = startC + dc * (w.length - 1);
+          if (endR < 0 || endR >= sz || endC < 0 || endC >= sz) continue;
+          let fits = true;
+          for (let i = 0; i < w.length; i++) {
+            const cell = grid[startR + dr * i][startC + dc * i];
+            if (cell !== '' && cell !== w[i]) { fits = false; break; }
+          }
+          if (fits) {
+            for (let i = 0; i < w.length; i++) {
+              grid[startR + dr * i][startC + dc * i] = w[i];
+            }
+            placed = true;
+          }
+        }
+      });
+
+      for (let r = 0; r < sz; r++) {
+        for (let c = 0; c < sz; c++) {
+          if (!grid[r][c]) grid[r][c] = letters[Math.floor(Math.random() * letters.length)];
+        }
       }
-      renderSopaWords(); document.getElementById('sopa-feedback').innerText = '';
+
+      const el = document.getElementById('sopa-grid'); el.innerHTML = '';
+      for (let r = 0; r < sz; r++) {
+        for (let c = 0; c < sz; c++) {
+          const d = document.createElement('div');
+          d.className = 'word-cell w-7 h-7 sm:w-11 sm:h-11 rounded-lg bg-slate-800 hover:bg-slate-700 flex items-center justify-center font-bold text-sm sm:text-lg';
+          d.innerText = grid[r][c];
+          d.onclick = () => selectSopaCell(d);
+          el.appendChild(d);
+        }
+      }
+      renderSopaWords();
+      document.getElementById('sopa-feedback').innerText = '';
       startTimer(60, () => {
         document.getElementById('sopa-feedback').innerHTML = `<span class="text-red-400">⏰ ¡Se acabó el tiempo!</span>`;
       });
