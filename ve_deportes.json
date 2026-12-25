@@ -1,0 +1,662 @@
+[
+  {
+    "cat": "Deportes",
+    "q": "¿En qué año ganó Miguel Cabrera la Triple Corona de la MLB?",
+    "opts": [
+      "2010",
+      "2012",
+      "2014",
+      "2015"
+    ],
+    "a": 1
+  },
+  {
+    "cat": "Deportes",
+    "q": "¿Quién fue el primer venezolano en debutar en las Grandes Ligas en 1939?",
+    "opts": [
+      "Chico Carrasquel",
+      "Luis Aparicio",
+      "Alejandro Carrasquel",
+      "Vitico Davalillo"
+    ],
+    "a": 2
+  },
+  {
+    "cat": "Deportes",
+    "q": "¿En qué año fue exaltado Luis Aparicio al Salón de la Fama de Cooperstown?",
+    "opts": [
+      "1979",
+      "1984",
+      "1988",
+      "1991"
+    ],
+    "a": 1
+  },
+  {
+    "cat": "Deportes",
+    "q": "¿Cuántos premios Cy Young ganó Johan Santana en su carrera en la MLB?",
+    "opts": [
+      "1",
+      "2",
+      "3",
+      "Ninguno"
+    ],
+    "a": 1
+  },
+  {
+    "cat": "Deportes",
+    "q": "¿Qué boxeador venezolano ganó medalla de oro en los Juegos Olímpicos de México 1968?",
+    "opts": [
+      "Francisco 'Morochito' Rodríguez",
+      "Betulio González",
+      "Antonio Cermeño",
+      "Edwin Valero"
+    ],
+    "a": 0
+  },
+  {
+    "cat": "Deportes",
+    "q": "¿En qué año se coronaron los Navegantes del Magallanes campeones de la Serie del Caribe por primera vez?",
+    "opts": [
+      "1970",
+      "1979",
+      "1982",
+      "1994"
+    ],
+    "a": 0
+  },
+  {
+    "cat": "Deportes",
+    "q": "¿Quién posee el récord de más goles históricos con la selección Vinotinto masculina?",
+    "opts": [
+      "Juan Arango",
+      "Salomón Rondón",
+      "Giancarlo Maldonado",
+      "Josef Martínez"
+    ],
+    "a": 1
+  },
+  {
+    "cat": "Deportes",
+    "q": "¿Qué venezolana ganó medalla de oro y récord mundial en salto triple en Tokio 2020?",
+    "opts": [
+      "Yulimar Rojas",
+      "Robeilys Peinado",
+      "Deyna Castellanos",
+      "Stefany Hernández"
+    ],
+    "a": 0
+  },
+  {
+    "cat": "Deportes",
+    "q": "¿Qué piloto venezolano ganó el Gran Premio de España de Fórmula 1 en 2012?",
+    "opts": [
+      "Johnny Cecotto",
+      "Pastor Maldonado",
+      "Milka Duno",
+      "Ernesto Viso"
+    ],
+    "a": 1
+  },
+  {
+    "cat": "Deportes",
+    "q": "¿Qué equipo de la LVBP tiene su sede en el estadio José Bernardo Pérez de Valencia?",
+    "opts": [
+      "Tigres de Aragua",
+      "Navegantes del Magallanes",
+      "Cardenales de Lara",
+      "Bravos de Margarita"
+    ],
+    "a": 1
+  },
+  {
+    "cat": "Deportes",
+    "q": "¿En qué año debutó Omar Vizquel en las Grandes Ligas?",
+    "opts": [
+      "1986",
+      "1989",
+      "1992",
+      "1994"
+    ],
+    "a": 1
+  },
+  {
+    "cat": "Deportes",
+    "q": "¿Cuántos Guantes de Oro ganó Omar Vizquel como campocorto en la MLB?",
+    "opts": [
+      "9",
+      "10",
+      "11",
+      "12"
+    ],
+    "a": 2
+  },
+  {
+    "cat": "Deportes",
+    "q": "¿Quién fue el primer venezolano en conectar 500 cuadrangulares en Grandes Ligas?",
+    "opts": [
+      "Andrés Galarraga",
+      "Miguel Cabrera",
+      "Bob Abreu",
+      "David Concepción"
+    ],
+    "a": 1
+  },
+  {
+    "cat": "Deportes",
+    "q": "¿Qué equipo ganó la Serie del Caribe de 2024 celebrada en Miami?",
+    "opts": [
+      "Leones del Caracas",
+      "Tiburones de La Guaira",
+      "Navegantes del Magallanes",
+      "Cardenales de Lara"
+    ],
+    "a": 1
+  },
+  {
+    "cat": "Deportes",
+    "q": "¿Cuál es el nombre del estadio de béisbol en Caracas inaugurado para la Serie del Caribe 2023?",
+    "opts": [
+      "Estadio Universitario",
+      "Estadio Monumental Simón Bolívar",
+      "Estadio Jorge Luis García Carneiro",
+      "Estadio José Pérez Colmenares"
+    ],
+    "a": 1
+  },
+  {
+    "cat": "Deportes",
+    "q": "¿Qué futbolista venezolano fue apodado 'El Huracán del Caribe' y jugó en el Borussia Mönchengladbach?",
+    "opts": [
+      "Tomás Rincón",
+      "Juan Arango",
+      "Salomón Rondón",
+      "Gabriel Cichero"
+    ],
+    "a": 1
+  },
+  {
+    "cat": "Deportes",
+    "q": "¿Quién fue el primer venezolano en jugar en la NBA (1990)?",
+    "opts": [
+      "Greivis Vásquez",
+      "Carl Herrera",
+      "Óscar Torres",
+      "Donta Smith"
+    ],
+    "a": 1
+  },
+  {
+    "cat": "Deportes",
+    "q": "¿Cuántos campeonatos de la NBA ganó Carl Herrera con los Houston Rockets?",
+    "opts": [
+      "1",
+      "2",
+      "3",
+      "Ninguno"
+    ],
+    "a": 1
+  },
+  {
+    "cat": "Deportes",
+    "q": "¿Qué esgrimista venezolano ganó medalla de oro en Londres 2012?",
+    "opts": [
+      "Rubén Limardo",
+      "Silvio Fernández",
+      "Francisco Limardo",
+      "Antonio Leal"
+    ],
+    "a": 0
+  },
+  {
+    "cat": "Deportes",
+    "q": "¿Qué equipo venezolano de baloncesto juega en el Fórum de Valencia?",
+    "opts": [
+      "Cocodrilos de Caracas",
+      "Trotamundos de Carabobo",
+      "Marinos de Anzoátegui",
+      "Guaros de Lara"
+    ],
+    "a": 1
+  },
+  {
+    "cat": "Deportes",
+    "q": "¿En qué año ganó José Altuve el premio MVP de la Liga Americana?",
+    "opts": [
+      "2015",
+      "2016",
+      "2017",
+      "2019"
+    ],
+    "a": 2
+  },
+  {
+    "cat": "Deportes",
+    "q": "¿Quién fue el primer venezolano en ganar un juego de Serie Mundial como lanzador?",
+    "opts": [
+      "Johan Santana",
+      "Félix Hernández",
+      "Freddy García",
+      "Aníbal Sánchez"
+    ],
+    "a": 2
+  },
+  {
+    "cat": "Deportes",
+    "q": "¿Qué lanzador venezolano tiró un juego perfecto con los Marineros de Seattle en 2012?",
+    "opts": [
+      "Carlos Zambrano",
+      "Félix Hernández",
+      "Eduardo Rodríguez",
+      "Pablo López"
+    ],
+    "a": 1
+  },
+  {
+    "cat": "Deportes",
+    "q": "¿En qué año ganó Ronald Acuña Jr. el premio MVP de la Liga Nacional de forma unánime?",
+    "opts": [
+      "2021",
+      "2022",
+      "2023",
+      "2024"
+    ],
+    "a": 2
+  },
+  {
+    "cat": "Deportes",
+    "q": "¿Qué hazaña histórica logró Ronald Acuña Jr. en la temporada 2023 de la MLB?",
+    "opts": [
+      "30-30",
+      "40-40",
+      "40-70",
+      "50-50"
+    ],
+    "a": 2
+  },
+  {
+    "cat": "Deportes",
+    "q": "¿Quién fue el primer venezolano en conectar un cuadrangular en un Juego de Estrellas de la MLB?",
+    "opts": [
+      "Chico Carrasquel",
+      "David Concepción",
+      "Andrés Galarraga",
+      "Miguel Cabrera"
+    ],
+    "a": 1
+  },
+  {
+    "cat": "Deportes",
+    "q": "¿Qué ciclista de BMX venezolano ganó medalla de plata en los Juegos Olímpicos de Tokio 2020?",
+    "opts": [
+      "Daniel Dhers",
+      "Stefany Hernández",
+      "José Rujano",
+      "Orluis Aular"
+    ],
+    "a": 0
+  },
+  {
+    "cat": "Deportes",
+    "q": "¿Qué levantador de pesas venezolano ganó medalla de plata en Tokio 2020 en los 96 kg?",
+    "opts": [
+      "Julio Mayora",
+      "Keydomar Vallenilla",
+      "Israel Rubio",
+      "Génesis Rodríguez"
+    ],
+    "a": 1
+  },
+  {
+    "cat": "Deportes",
+    "q": "¿En qué ciudad se encuentra el estadio de béisbol Antonio Herrera Gutiérrez?",
+    "opts": [
+      "Maracaibo",
+      "Barquisimeto",
+      "Puerto La Cruz",
+      "Cumaná"
+    ],
+    "a": 1
+  },
+  {
+    "cat": "Deportes",
+    "q": "¿Cuál es el apodo clásico del beisbolista Andrés Galarraga?",
+    "opts": [
+      "El Kid",
+      "El Gato",
+      "El Come Dulce",
+      "El Rey"
+    ],
+    "a": 1
+  },
+  {
+    "cat": "Deportes",
+    "q": "¿Qué equipo de fútbol venezolano tiene más títulos de Primera División en la historia?",
+    "opts": [
+      "Deportivo Táchira",
+      "Caracas FC",
+      "Zamora FC",
+      "Estudiantes de Mérida"
+    ],
+    "a": 1
+  },
+  {
+    "cat": "Deportes",
+    "q": "¿Cómo se le llama al clásico del fútbol venezolano?",
+    "opts": [
+      "Caracas vs. Táchira",
+      "Caracas vs. Magallanes",
+      "Táchira vs. Mérida",
+      "Caracas vs. Lara"
+    ],
+    "a": 0
+  },
+  {
+    "cat": "Deportes",
+    "q": "¿Qué jugador venezolano ganó el premio Novato del Año de la Liga Nacional en 1978?",
+    "opts": [
+      "David Concepción",
+      "Oswaldo Guillén",
+      "Luis Aparicio",
+      "Andrés Galarraga"
+    ],
+    "a": 0
+  },
+  {
+    "cat": "Deportes",
+    "q": "¿Quién fue el primer mánager venezolano en ganar una Serie Mundial de la MLB?",
+    "opts": [
+      "Alfredo Pedrique",
+      "Oswaldo Guillén",
+      "Carlos Mendoza",
+      "Miguel Cairo"
+    ],
+    "a": 1
+  },
+  {
+    "cat": "Deportes",
+    "q": "¿Con qué equipo ganó Oswaldo Guillén la Serie Mundial de 2005?",
+    "opts": [
+      "Medias Blancas de Chicago",
+      "Marlins de Florida",
+      "Tigres de Detroit",
+      "Astros de Houston"
+    ],
+    "a": 0
+  },
+  {
+    "cat": "Deportes",
+    "q": "¿En qué año la selección de Venezuela ganó el Campeonato Sudamericano de Baloncesto en Río de Janeiro?",
+    "opts": [
+      "1992",
+      "2014",
+      "2015",
+      "2016"
+    ],
+    "a": 2
+  },
+  {
+    "cat": "Deportes",
+    "q": "¿Qué nadador venezolano fue medallista olímpico en Moscú 1980?",
+    "opts": [
+      "Rafael Vidal",
+      "Alberto Mestre",
+      "Francisco Sánchez",
+      "Albert Subirats"
+    ],
+    "a": 0
+  },
+  {
+    "cat": "Deportes",
+    "q": "¿En qué año ganó Rafael Vidal su medalla de bronce olímpica en los 200m mariposa?",
+    "opts": [
+      "1980",
+      "1984",
+      "1988",
+      "1992"
+    ],
+    "a": 1
+  },
+  {
+    "cat": "Deportes",
+    "q": "¿Qué equipo de la LVBP rompió una sequía de 38 años sin título al coronarse campeón en la temporada 2023-2024?",
+    "opts": [
+      "Leones del Caracas",
+      "Tiburones de La Guaira",
+      "Águilas del Zulia",
+      "Bravos de Margarita"
+    ],
+    "a": 1
+  },
+  {
+    "cat": "Deportes",
+    "q": "¿Quién fue el primer venezolano en llegar a los 3.000 hits en Grandes Ligas?",
+    "opts": [
+      "Luis Aparicio",
+      "Omar Vizquel",
+      "Miguel Cabrera",
+      "Bob Abreu"
+    ],
+    "a": 2
+  },
+  {
+    "cat": "Deportes",
+    "q": "¿Cuál fue el equipo en el que Miguel Cabrera alcanzó los 3.000 hits y 500 jonrones?",
+    "opts": [
+      "Marlins de Florida",
+      "Tigres de Detroit",
+      "Mets de Nueva York",
+      "Rojos de Cincinnati"
+    ],
+    "a": 1
+  },
+  {
+    "cat": "Deportes",
+    "q": "¿Qué venezolano ganó el título de bateo de la Liga Americana en 2022 y de la Nacional en 2023 y 2024?",
+    "opts": [
+      "José Altuve",
+      "Luis Arráez",
+      "Ronald Acuña Jr.",
+      "Gleyber Torres"
+    ],
+    "a": 1
+  },
+  {
+    "cat": "Deportes",
+    "q": "¿Qué selección femenina venezolana fue subcampeona del mundo Sub-17 en 2016?",
+    "opts": [
+      "Baloncesto",
+      "Voleibol",
+      "Fútbol",
+      "Softbol"
+    ],
+    "a": 2
+  },
+  {
+    "cat": "Deportes",
+    "q": "¿Quién es la máxima goleadora histórica de la selección Vinotinto femenina Sub-17?",
+    "opts": [
+      "Deyna Castellanos",
+      "Gabriela García",
+      "Oriana Altuve",
+      "Sonia O'Neill"
+    ],
+    "a": 0
+  },
+  {
+    "cat": "Deportes",
+    "q": "¿En qué ciudad nació el legendario campocorto David Concepción?",
+    "opts": [
+      "Ocumare de la Costa",
+      "Maracaibo",
+      "Caracas",
+      "Barquisimeto"
+    ],
+    "a": 0
+  },
+  {
+    "cat": "Deportes",
+    "q": "¿Con qué equipo de la MLB ganó David Concepción la 'Gran Maquinaria Roja'?",
+    "opts": [
+      "Yankees de Nueva York",
+      "Rojos de Cincinnati",
+      "Dodgers de Los Ángeles",
+      "Cardenales de San Luis"
+    ],
+    "a": 1
+  },
+  {
+    "cat": "Deportes",
+    "q": "¿Cuál es el nombre del estadio de fútbol de la selección en Maturín?",
+    "opts": [
+      "Estadio Monumental de Maturín",
+      "Polideportivo Cachamay",
+      "Estadio Pachencho Romero",
+      "Estadio Metropolitano de Mérida"
+    ],
+    "a": 0
+  },
+  {
+    "cat": "Deportes",
+    "q": "¿Qué equipo de la LVBP es conocido como 'La Tribu'?",
+    "opts": [
+      "Águilas del Zulia",
+      "Caribes de Anzoátegui",
+      "Bravos de Margarita",
+      "Tigres de Aragua"
+    ],
+    "a": 1
+  },
+  {
+    "cat": "Deportes",
+    "q": "¿Qué pelotero venezolano conectó el primer hit de la historia de los Rockies de Colorado?",
+    "opts": [
+      "Andrés Galarraga",
+      "Vinny Castilla",
+      "Carlos González",
+      "Ugueth Urbina"
+    ],
+    "a": 0
+  },
+  {
+    "cat": "Deportes",
+    "q": "¿Quién fue el primer venezolano en jugar un partido oficial en la Premier League inglesa?",
+    "opts": [
+      "Salomón Rondón",
+      "Fernando Amorebieta",
+      "Juan Arango",
+      "Tomás Rincón"
+    ],
+    "a": 1
+  },
+  {
+    "cat": "Deportes",
+    "q": "¿En qué año fue campeón el equipo masculino de Venezuela en el Campeonato FIBA Américas?",
+    "opts": [
+      "2012",
+      "2015",
+      "2018",
+      "2020"
+    ],
+    "a": 1
+  },
+  {
+    "cat": "Deportes",
+    "q": "¿Qué ciudad alberga el estadio de béisbol Alfonso 'Chico' Carrasquel?",
+    "opts": [
+      "Cumaná",
+      "Puerto La Cruz",
+      "Porlamar",
+      "Maracay"
+    ],
+    "a": 1
+  },
+  {
+    "cat": "Deportes",
+    "q": "¿Qué atleta venezolano ganó bronce olímpico en atletismo (salto triple) en 1952?",
+    "opts": [
+      "Asnoldo Devonish",
+      "Yulimar Rojas",
+      "Rafael Vidal",
+      "Pedro Gamarro"
+    ],
+    "a": 0
+  },
+  {
+    "cat": "Deportes",
+    "q": "¿Qué boxeador venezolano ganó medalla de plata en los Juegos Olímpicos de Montreal 1976?",
+    "opts": [
+      "Pedro Gamarro",
+      "Bernardo Piñango",
+      "Marcelino Bolívar",
+      "Omar Catarí"
+    ],
+    "a": 0
+  },
+  {
+    "cat": "Deportes",
+    "q": "¿Cuál es el nombre del premio anual al mejor beisbolista venezolano en Grandes Ligas?",
+    "opts": [
+      "Premio Luis Aparicio",
+      "Premio Miguel Cabrera",
+      "Premio Chico Carrasquel",
+      "Premio Vitico Davalillo"
+    ],
+    "a": 0
+  },
+  {
+    "cat": "Deportes",
+    "q": "¿Qué lanzador venezolano ganó el título de salvados de la MLB en 2008 con 62 rescates?",
+    "opts": [
+      "Francisco Rodríguez (K-Rod)",
+      "Ugueth Urbina",
+      "Felipe Vázquez",
+      "Robert Suárez"
+    ],
+    "a": 0
+  },
+  {
+    "cat": "Deportes",
+    "q": "¿Qué equipo de fútbol venezolano se llama 'El Carrusel Aurinegro'?",
+    "opts": [
+      "Caracas FC",
+      "Deportivo Táchira",
+      "Deportivo La Guaira",
+      "Monagas SC"
+    ],
+    "a": 1
+  },
+  {
+    "cat": "Deportes",
+    "q": "¿Cuántas veces se ha coronado Venezuela campeona de la Serie del Caribe (contando hasta 2024)?",
+    "opts": [
+      "6",
+      "7",
+      "8",
+      "9"
+    ],
+    "a": 2
+  },
+  {
+    "cat": "Deportes",
+    "q": "¿Qué motociclista venezolano fue campeón mundial de 350cc en 1978 y Fórmula 750 en 1979?",
+    "opts": [
+      "Carlos Lavado",
+      "Johnny Cecotto",
+      "Iván Palazzese",
+      "Pastor Maldonado"
+    ],
+    "a": 1
+  },
+  {
+    "cat": "Deportes",
+    "q": "¿En qué año ganó Carlos Lavado su primer campeonato mundial de motociclismo 250cc?",
+    "opts": [
+      "1980",
+      "1983",
+      "1986",
+      "1989"
+    ],
+    "a": 1
+  }
+]
