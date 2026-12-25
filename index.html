@@ -294,6 +294,10 @@
         <span id="vf-cat" class="inline-block px-3 py-1 rounded-full bg-emerald-600/40 border border-emerald-400/40 text-xs font-bold"></span>
         <span id="vf-remaining" class="px-2.5 py-0.5 rounded-full bg-white/10 text-[11px] font-semibold text-yellow-300"></span>
       </div>
+      <div id="vf-flag-box" class="hidden flex justify-center mb-5">
+        <img id="vf-flag-img" src="" alt="Bandera" class="h-32 sm:h-40 rounded-xl shadow-2xl border-2 border-white/20 object-contain bg-slate-900/50" onerror="this.style.display='none'; document.getElementById('vf-flag-emoji').classList.remove('hidden');" />
+        <span id="vf-flag-emoji" class="hidden text-8xl sm:text-9xl leading-none"></span>
+      </div>
       <h2 id="vf-question" class="text-xl sm:text-2xl font-bold mb-8 leading-snug"></h2>
       <div class="grid grid-cols-2 gap-4 max-w-md mx-auto">
         <button id="vf-btn-true" onclick="answerVF(true)" class="py-5 rounded-2xl bg-green-600 hover:bg-green-500 font-display text-2xl font-bold shadow-lg transition">VERDADERO</button>
@@ -1281,6 +1285,18 @@
       document.getElementById('vf-cat').innerText = `${curVF.cat} • ${difficulty.toUpperCase()}`;
       const vfRem = document.getElementById('vf-remaining');
       if (vfRem) vfRem.innerText = `Quedan ${getRemainingCount('vf', pool)} sin usar`;
+      const vfFlagBox = document.getElementById('vf-flag-box');
+      const vfFlagImg = document.getElementById('vf-flag-img');
+      const vfFlagEmoji = document.getElementById('vf-flag-emoji');
+      if (curVF.flag) {
+        vfFlagBox.classList.remove('hidden');
+        vfFlagImg.style.display = 'block';
+        vfFlagImg.src = `https://flagcdn.com/w320/${curVF.flag.toLowerCase()}.png`;
+        vfFlagEmoji.innerText = curVF.emoji || '🏳️';
+        vfFlagEmoji.classList.add('hidden');
+      } else {
+        vfFlagBox.classList.add('hidden');
+      }
       document.getElementById('vf-question').innerText = curVF.q;
       document.getElementById('vf-feedback').innerText = '';
       document.getElementById('vf-next-btn').classList.add('hidden');
@@ -1582,6 +1598,45 @@
                 existing.add(sig);
               }
             });
+
+            // Auto-generate Verdadero/Falso questions for Capitales & Banderas
+            if (f.url === 'intl_capitales.json' || f.url === 'intl_banderas.json') {
+              const existingVF = new Set(vfBank[f.region][diff].map(item => getItemSignature(item)));
+              data.forEach((item, idx) => {
+                if (!item || !Array.isArray(item.opts)) return;
+                const isTrue = (idx % 2 === 0);
+                const correctAns = item.opts[item.a];
+                const wrongOpts = item.opts.filter((_, i) => i !== item.a);
+                const shownAns = isTrue ? correctAns : wrongOpts[0];
+
+                let vfItem = null;
+                if (f.url === 'intl_capitales.json') {
+                  // "¿Cuál es la capital de X?" -> "La capital de X es Y."
+                  const country = item.q.replace('¿Cuál es la capital de ', '').replace('?', '').trim();
+                  vfItem = {
+                    cat: 'Capitales',
+                    q: `La capital de ${country} es ${shownAns}.`,
+                    a: isTrue
+                  };
+                } else if (f.url === 'intl_banderas.json') {
+                  vfItem = {
+                    cat: 'Banderas',
+                    q: `¿Esta bandera pertenece a ${shownAns}?`,
+                    flag: item.flag,
+                    emoji: item.emoji,
+                    a: isTrue
+                  };
+                }
+
+                if (vfItem) {
+                  const vfSig = getItemSignature(vfItem);
+                  if (!existingVF.has(vfSig)) {
+                    vfBank[f.region][diff].push(vfItem);
+                    existingVF.add(vfSig);
+                  }
+                }
+              });
+            }
           });
         } catch (e) {
           // Silently fallback to built-in bank if file not present or offline
