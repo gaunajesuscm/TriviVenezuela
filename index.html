@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>TriviVenezuela / TriviMundo - Juego Familiar</title>
+  <title>TriviVenezuela / TriviMundo - Edición Pro</title>
   <script src="https://cdn.tailwindcss.com"></script>
   <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
   <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
@@ -21,10 +21,7 @@
       background: linear-gradient(135deg, #0f172a 0%, #1e1b4b 35%, #064e3b 70%, #4c1d95 100%);
     }
     h1, h2, h3, .font-display { font-family: 'Fredoka', sans-serif; }
-    .top-stripe {
-      height: 6px;
-      transition: background 0.5s ease;
-    }
+    .top-stripe { height: 6px; transition: background 0.5s ease; }
     body.theme-ve .top-stripe {
       background: linear-gradient(90deg, #facc15 0%, #facc15 33.3%, #1d4ed8 33.3%, #1d4ed8 66.6%, #dc2626 66.6%, #dc2626 100%);
     }
@@ -32,32 +29,19 @@
       background: linear-gradient(90deg, #06b6d4, #10b981, #facc15, #f97316, #ec4899, #8b5cf6);
     }
     .glass {
-      background: rgba(15, 23, 42, 0.72);
+      background: rgba(15, 23, 42, 0.78);
       backdrop-filter: blur(12px);
       border: 1px solid rgba(255, 255, 255, 0.14);
     }
-    .rosco-container {
-      position: relative;
-      width: 340px;
-      height: 340px;
-      margin: 0 auto;
-    }
-    @media (min-width: 640px) {
-      .rosco-container { width: 420px; height: 420px; }
-    }
+    .rosco-container { position: relative; width: 340px; height: 340px; margin: 0 auto; }
+    @media (min-width: 640px) { .rosco-container { width: 420px; height: 420px; } }
     .rosco-letter {
-      position: absolute;
-      width: 34px; height: 34px;
-      border-radius: 9999px;
+      position: absolute; width: 34px; height: 34px; border-radius: 9999px;
       display: flex; align-items: center; justify-content: center;
-      font-weight: 700; font-size: 0.85rem;
-      transform: translate(-50%, -50%);
-      transition: all 0.25s ease;
-      box-shadow: 0 2px 8px rgba(0,0,0,0.4);
+      font-weight: 700; font-size: 0.85rem; transform: translate(-50%, -50%);
+      transition: all 0.25s ease; box-shadow: 0 2px 8px rgba(0,0,0,0.4);
     }
-    @media (min-width: 640px) {
-      .rosco-letter { width: 40px; height: 40px; font-size: 1rem; }
-    }
+    @media (min-width: 640px) { .rosco-letter { width: 40px; height: 40px; font-size: 1rem; } }
     .rosco-pending { background: #1d4ed8; border: 2px solid #93c5fd; color: white; }
     .rosco-active { background: #facc15; border: 3px solid #ffffff; color: #0f172a; transform: translate(-50%, -50%) scale(1.22); z-index: 10; }
     .rosco-correct { background: #16a34a; border: 2px solid #86efac; color: white; }
@@ -66,6 +50,8 @@
     .word-cell { user-select: none; cursor: pointer; transition: all 0.15s ease; }
     .word-cell.selected { background-color: #facc15 !important; color: #0f172a !important; font-weight: 800; transform: scale(1.06); }
     .word-cell.found { background-color: #16a34a !important; color: #ffffff !important; font-weight: 800; }
+    .timer-urgent { color: #ef4444 !important; animation: pulse 0.8s infinite; }
+    @keyframes pulse { 0%, 100% { transform: scale(1); } 50% { transform: scale(1.1); } }
   </style>
 </head>
 <body class="theme-ve flex flex-col">
@@ -74,9 +60,7 @@
   <!-- Header -->
   <header class="w-full max-w-6xl mx-auto px-4 pt-6 pb-3 flex items-center justify-between">
     <div class="flex items-center gap-3 cursor-pointer" onclick="goToStep(1)">
-      <div id="brand-icon" class="w-11 h-11 rounded-2xl bg-gradient-to-br from-yellow-400 via-blue-600 to-red-600 flex items-center justify-center shadow-lg text-2xl">
-        🎄
-      </div>
+      <div id="brand-icon" class="w-11 h-11 rounded-2xl bg-gradient-to-br from-yellow-400 via-blue-600 to-red-600 flex items-center justify-center shadow-lg text-2xl">🎄</div>
       <div>
         <h1 id="brand-title" class="text-2xl sm:text-3xl font-bold tracking-tight leading-none">
           <span class="text-yellow-400">Trivi</span><span class="text-blue-400">Vene</span><span class="text-red-500">zuela</span>
@@ -89,32 +73,28 @@
       <button onclick="toggleLeaderboard()" class="px-4 py-2 rounded-xl bg-yellow-400 hover:bg-yellow-300 text-slate-950 font-bold text-sm shadow-lg transition flex items-center gap-2">
         🏆 <span class="hidden sm:inline">Posiciones</span>
       </button>
-      <button onclick="goToStep(3)" id="btn-menu" class="hidden px-3 py-2 rounded-xl bg-white/10 hover:bg-white/20 text-white font-semibold text-sm transition">
-        🎮 Juegos
-      </button>
-      <button onclick="goToStep(1)" id="btn-restart" class="hidden px-3 py-2 rounded-xl bg-white/10 hover:bg-white/20 text-white font-semibold text-sm transition">
-        ⚙️ Config
-      </button>
+      <button onclick="goToStep(3)" id="btn-menu" class="hidden px-3 py-2 rounded-xl bg-white/10 hover:bg-white/20 text-white font-semibold text-sm transition">🎮 Juegos</button>
+      <button onclick="goToStep(1)" id="btn-restart" class="hidden px-3 py-2 rounded-xl bg-white/10 hover:bg-white/20 text-white font-semibold text-sm transition">⚙️ Config</button>
     </div>
   </header>
 
   <main class="flex-1 w-full max-w-6xl mx-auto px-4 py-4">
 
-    <!-- STEP 1: PLAYERS & MODE (INDIVIDUAL / TEAM) -->
+    <!-- STEP 1: PLAYERS, MODE & ROUNDS -->
     <section id="view-step1" class="max-w-3xl mx-auto glass rounded-3xl p-6 sm:p-8 shadow-2xl mt-2 space-y-6">
       <div class="text-center">
         <span class="inline-block px-3 py-1 rounded-full bg-white/10 text-yellow-300 text-xs font-bold mb-2">Paso 1 de 3</span>
         <h2 class="text-3xl font-bold">¿Cómo van a jugar hoy?</h2>
-        <p class="text-sm text-slate-300 mt-1">Elige modalidad individual o arma tus equipos (de 2 a 4 equipos)</p>
+        <p class="text-sm text-slate-300 mt-1">Individual o en equipo • Configura cuántas rondas juega cada uno</p>
       </div>
 
       <div class="grid grid-cols-2 gap-4">
-        <button onclick="setPlayMode('individual')" id="mode-btn-individual" class="p-4 rounded-2xl border-2 border-yellow-400 bg-yellow-400/20 text-center transition hover:scale-[1.01]">
+        <button onclick="setPlayMode('individual')" id="mode-btn-individual" class="p-4 rounded-2xl border-2 border-yellow-400 bg-yellow-400/20 text-center transition">
           <div class="text-3xl mb-1">🙋</div>
           <div class="font-bold text-lg">Individual</div>
           <div class="text-xs text-slate-300">2 a 8 jugadores</div>
         </button>
-        <button onclick="setPlayMode('equipo')" id="mode-btn-equipo" class="p-4 rounded-2xl border-2 border-white/15 bg-slate-900/50 text-center transition hover:scale-[1.01]">
+        <button onclick="setPlayMode('equipo')" id="mode-btn-equipo" class="p-4 rounded-2xl border-2 border-white/15 bg-slate-900/50 text-center transition">
           <div class="text-3xl mb-1">👥</div>
           <div class="font-bold text-lg">En Equipo</div>
           <div class="text-xs text-slate-300">De 2 a 4 equipos</div>
@@ -139,6 +119,21 @@
 
       <div id="participants-list" class="grid grid-cols-1 sm:grid-cols-2 gap-2.5"></div>
 
+      <!-- Rounds Selector -->
+      <div class="bg-slate-900/60 p-4 rounded-2xl border border-white/10">
+        <div class="flex flex-wrap items-center justify-between gap-2 mb-2">
+          <span class="text-sm font-bold text-slate-200">🔁 Rondas por jugador / equipo:</span>
+          <span id="rounds-badge" class="px-3 py-1 rounded-full bg-yellow-400 text-slate-950 font-bold text-xs">10 rondas c/u</span>
+        </div>
+        <div class="flex flex-wrap gap-2">
+          <button onclick="setRounds(3)" id="rd-3" class="px-4 py-2 rounded-xl text-xs font-bold border border-white/15 bg-slate-800">3</button>
+          <button onclick="setRounds(5)" id="rd-5" class="px-4 py-2 rounded-xl text-xs font-bold border border-white/15 bg-slate-800">5</button>
+          <button onclick="setRounds(10)" id="rd-10" class="px-4 py-2 rounded-xl text-xs font-bold border-2 border-yellow-400 bg-yellow-400/20">10</button>
+          <button onclick="setRounds(15)" id="rd-15" class="px-4 py-2 rounded-xl text-xs font-bold border border-white/15 bg-slate-800">15</button>
+          <button onclick="setRounds(20)" id="rd-20" class="px-4 py-2 rounded-xl text-xs font-bold border border-white/15 bg-slate-800">20</button>
+        </div>
+      </div>
+
       <div class="pt-2 flex justify-end">
         <button onclick="goToStep(2)" class="px-8 py-3.5 rounded-2xl bg-gradient-to-r from-yellow-400 to-orange-500 text-slate-950 font-display text-lg font-bold shadow-lg hover:scale-[1.02] transition">
           Continuar →
@@ -146,33 +141,31 @@
       </div>
     </section>
 
-    <!-- STEP 2: REGION SELECTOR (VENEZUELA VS INTERNACIONAL) -->
+    <!-- STEP 2: REGION SELECTOR -->
     <section id="view-step2" class="hidden max-w-4xl mx-auto mt-4 space-y-6">
       <div class="text-center">
         <span class="inline-block px-3 py-1 rounded-full bg-white/10 text-yellow-300 text-xs font-bold mb-2">Paso 2 de 3</span>
         <h2 class="text-3xl sm:text-4xl font-bold">¿Qué edición quieren jugar?</h2>
-        <p class="text-sm text-slate-300 mt-1">El tema visual y todas las preguntas cambiarán automáticamente</p>
+        <p class="text-sm text-slate-300 mt-1">Tema visual y preguntas cambian automáticamente</p>
       </div>
 
       <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
-        <!-- Venezuela Card -->
         <button onclick="selectRegion('ve')" class="group relative overflow-hidden rounded-3xl p-8 text-left border-2 border-yellow-400/60 hover:border-yellow-400 transition shadow-2xl hover:scale-[1.02]" style="background: linear-gradient(135deg, #facc15 0%, #1d4ed8 50%, #dc2626 100%);">
           <div class="absolute inset-0 bg-slate-950/60 group-hover:bg-slate-950/45 transition"></div>
           <div class="relative z-10 space-y-3">
             <div class="text-5xl">🇻🇪</div>
             <h3 class="text-3xl font-bold text-yellow-300">Venezuela</h3>
-            <p class="text-sm text-slate-100">Gaitas, hallacas, béisbol, cultura criolla, historia, geografía y curiosidades 100% venezolanas.</p>
+            <p class="text-sm text-slate-100">Gaitas, hallacas, béisbol, historia, geografía y cultura venezolana con preguntas retadoras.</p>
             <span class="inline-block mt-2 px-4 py-1.5 rounded-full bg-yellow-400 text-slate-950 font-bold text-xs">Colores Tricolor →</span>
           </div>
         </button>
 
-        <!-- International Card -->
         <button onclick="selectRegion('intl')" class="group relative overflow-hidden rounded-3xl p-8 text-left border-2 border-cyan-400/60 hover:border-pink-400 transition shadow-2xl hover:scale-[1.02]" style="background: linear-gradient(135deg, #06b6d4 0%, #10b981 30%, #facc15 60%, #ec4899 100%);">
           <div class="absolute inset-0 bg-slate-950/60 group-hover:bg-slate-950/45 transition"></div>
           <div class="relative z-10 space-y-3">
             <div class="text-5xl">🌍</div>
             <h3 class="text-3xl font-bold text-cyan-300">Internacional</h3>
-            <p class="text-sm text-slate-100">Cultura general mundial, deportes globales, música internacional, historia universal y navidad en el mundo.</p>
+            <p class="text-sm text-slate-100">Ciencia, historia universal, geografía, música y deportes del mundo entero.</p>
             <span class="inline-block mt-2 px-4 py-1.5 rounded-full bg-gradient-to-r from-cyan-400 to-pink-400 text-slate-950 font-bold text-xs">Colores del Mundo →</span>
           </div>
         </button>
@@ -194,15 +187,15 @@
       </div>
 
       <div>
-        <h3 class="text-xs font-bold uppercase tracking-wider text-slate-300 mb-2">1. Rango de dificultad</h3>
+        <h3 class="text-xs font-bold uppercase tracking-wider text-slate-300 mb-2">1. Dificultad</h3>
         <div class="grid grid-cols-2 gap-3">
-          <button onclick="setDifficulty('familiar')" id="diff-familiar" class="p-3 rounded-2xl border-2 border-yellow-400 bg-yellow-400/20 text-left transition">
+          <button onclick="setDifficulty('familiar')" id="diff-familiar" class="p-3 rounded-2xl border-2 border-white/10 bg-slate-900/40 text-left transition">
             <div class="font-bold text-base">👨‍👩‍👧‍👦 Modo Familiar</div>
-            <div class="text-xs text-slate-300">Ideal para jugar con niños</div>
+            <div class="text-xs text-slate-300">Para jugar con niños</div>
           </button>
-          <button onclick="setDifficulty('adultos')" id="diff-adultos" class="p-3 rounded-2xl border-2 border-white/10 bg-slate-900/40 text-left transition">
-            <div class="font-bold text-base">🧠 Modo Adultos</div>
-            <div class="text-xs text-slate-300">Preguntas más retadoras</div>
+          <button onclick="setDifficulty('adultos')" id="diff-adultos" class="p-3 rounded-2xl border-2 border-yellow-400 bg-yellow-400/20 text-left transition">
+            <div class="font-bold text-base">🧠 Modo Adultos (Difícil)</div>
+            <div class="text-xs text-slate-300">Retador y competitivo</div>
           </button>
         </div>
       </div>
@@ -213,38 +206,66 @@
       </div>
 
       <div>
-        <h3 class="text-xs font-bold uppercase tracking-wider text-slate-300 mb-2">3. Minijuego</h3>
+        <h3 class="text-xs font-bold uppercase tracking-wider text-slate-300 mb-2">3. Minijuego (todos con tiempo)</h3>
         <div class="grid grid-cols-2 sm:grid-cols-3 gap-2.5">
           <button onclick="startGame('ruleta')" class="p-3.5 rounded-2xl bg-gradient-to-br from-yellow-400 to-orange-500 text-slate-950 font-bold text-sm hover:scale-[1.02] transition shadow-lg">
             🎰 ¡Todos / Ruleta!
           </button>
           <button onclick="startGame('trivia')" class="p-3.5 rounded-2xl bg-blue-600/80 hover:bg-blue-500 font-bold text-sm transition border border-blue-400/40">
-            ❓ Trivia Clásica
+            ❓ Trivia (20s)
           </button>
           <button onclick="startGame('vf')" class="p-3.5 rounded-2xl bg-emerald-600/80 hover:bg-emerald-500 font-bold text-sm transition border border-emerald-400/40">
-            ✅ Verdadero / Falso
+            ✅ V / F (15s)
           </button>
           <button onclick="startGame('pasapalabra')" class="p-3.5 rounded-2xl bg-red-600/80 hover:bg-red-500 font-bold text-sm transition border border-red-400/40">
-            🔤 Pasapalabra
+            🔤 Pasapalabra (120s)
           </button>
           <button onclick="startGame('ahorcado')" class="p-3.5 rounded-2xl bg-purple-600/80 hover:bg-purple-500 font-bold text-sm transition border border-purple-400/40">
-            🪢 El Ahorcado
+            🪢 Ahorcado (45s)
           </button>
           <button onclick="startGame('sopa')" class="p-3.5 rounded-2xl bg-cyan-600/80 hover:bg-cyan-500 font-bold text-sm transition border border-cyan-400/40">
-            🔍 Sopa de Letras
+            🔍 Sopa (60s)
           </button>
         </div>
+      </div>
+    </section>
+
+    <!-- PAUSE / READY SCREEN BETWEEN TURNS -->
+    <section id="view-pause" class="hidden max-w-xl mx-auto glass rounded-3xl p-8 sm:p-10 shadow-2xl text-center mt-6 border-2 border-yellow-400/50 space-y-5">
+      <div class="inline-block px-4 py-1 rounded-full bg-yellow-400/20 text-yellow-300 text-xs font-bold uppercase tracking-widest" id="pause-round-badge">Ronda 1 de 10</div>
+      <div class="text-5xl">🎯</div>
+      <h2 class="text-2xl sm:text-3xl font-bold">Turno de:</h2>
+      <div id="pause-player-name" class="text-4xl sm:text-5xl font-display font-bold text-yellow-400"></div>
+      <p id="pause-game-label" class="text-sm text-slate-300"></p>
+      <button onclick="beginCurrentTurn()" class="w-full py-4 rounded-2xl bg-gradient-to-r from-green-500 to-emerald-600 hover:from-green-400 hover:to-emerald-500 text-white font-display text-2xl font-bold shadow-xl hover:scale-[1.02] transition">
+        ▶ Comenzar Turno
+      </button>
+    </section>
+
+    <!-- GAME OVER / PODIUM VIEW -->
+    <section id="view-gameover" class="hidden max-w-2xl mx-auto glass rounded-3xl p-8 shadow-2xl text-center mt-6 border-2 border-yellow-400 space-y-6">
+      <div class="text-6xl">🏆</div>
+      <h2 class="text-4xl font-display font-bold text-yellow-400">¡Partida Finalizada!</h2>
+      <p class="text-slate-300">Se completaron todas las rondas configuradas</p>
+      <div id="final-podium" class="space-y-3 text-left"></div>
+      <div class="flex flex-wrap justify-center gap-3 pt-2">
+        <button onclick="restartMatch()" class="px-6 py-3 rounded-2xl bg-yellow-400 text-slate-950 font-bold hover:bg-yellow-300 transition">🔄 Jugar otra vez</button>
+        <button onclick="goToStep(1)" class="px-6 py-3 rounded-2xl bg-white/10 hover:bg-white/20 font-bold transition">⚙️ Cambiar jugadores</button>
       </div>
     </section>
 
     <!-- ACTIVE TURN BAR -->
     <div id="active-turn-bar" class="hidden glass rounded-2xl px-5 py-3 mb-4 flex flex-wrap items-center justify-between gap-3">
       <div class="flex items-center gap-3">
-        <span class="text-xs uppercase tracking-wider text-slate-300">Turno de:</span>
+        <span class="text-xs uppercase tracking-wider text-slate-300">Turno:</span>
         <span id="current-player-badge" class="px-3 py-1 rounded-full bg-yellow-400 text-slate-950 font-bold text-sm"></span>
+        <span id="current-round-badge" class="px-2.5 py-1 rounded-full bg-blue-600/50 text-xs font-bold"></span>
         <span id="current-mode-badge" class="px-2.5 py-1 rounded-full bg-white/10 text-xs font-semibold"></span>
       </div>
-      <button onclick="nextTurn()" class="px-3 py-1.5 rounded-xl bg-white/10 hover:bg-white/20 text-xs font-bold transition">Siguiente Turno →</button>
+      <div class="flex items-center gap-3">
+        <span id="global-timer" class="font-mono font-bold text-xl text-yellow-400">⏱ --s</span>
+        <button onclick="advanceTurn()" class="px-3 py-1.5 rounded-xl bg-white/10 hover:bg-white/20 text-xs font-bold transition">Saltar →</button>
+      </div>
     </div>
 
     <!-- TRIVIA VIEW -->
@@ -257,7 +278,7 @@
       <div id="trivia-options" class="grid grid-cols-1 sm:grid-cols-2 gap-3"></div>
       <div id="trivia-feedback" class="mt-5 text-center font-bold text-lg min-h-[28px]"></div>
       <div class="mt-4 flex justify-end">
-        <button id="trivia-next-btn" onclick="nextTurn()" class="hidden px-5 py-2.5 rounded-xl bg-yellow-400 hover:bg-yellow-300 text-slate-950 font-bold">Continuar →</button>
+        <button id="trivia-next-btn" onclick="advanceTurn()" class="hidden px-5 py-2.5 rounded-xl bg-yellow-400 hover:bg-yellow-300 text-slate-950 font-bold">Siguiente Turno →</button>
       </div>
     </section>
 
@@ -266,12 +287,12 @@
       <span id="vf-cat" class="inline-block px-3 py-1 rounded-full bg-emerald-600/40 border border-emerald-400/40 text-xs font-bold mb-4"></span>
       <h2 id="vf-question" class="text-xl sm:text-2xl font-bold mb-8 leading-snug"></h2>
       <div class="grid grid-cols-2 gap-4 max-w-md mx-auto">
-        <button onclick="answerVF(true)" class="py-5 rounded-2xl bg-green-600 hover:bg-green-500 font-display text-2xl font-bold shadow-lg transition">VERDADERO</button>
-        <button onclick="answerVF(false)" class="py-5 rounded-2xl bg-red-600 hover:bg-red-500 font-display text-2xl font-bold shadow-lg transition">FALSO</button>
+        <button id="vf-btn-true" onclick="answerVF(true)" class="py-5 rounded-2xl bg-green-600 hover:bg-green-500 font-display text-2xl font-bold shadow-lg transition">VERDADERO</button>
+        <button id="vf-btn-false" onclick="answerVF(false)" class="py-5 rounded-2xl bg-red-600 hover:bg-red-500 font-display text-2xl font-bold shadow-lg transition">FALSO</button>
       </div>
       <div id="vf-feedback" class="mt-6 font-bold text-lg min-h-[28px]"></div>
       <div class="mt-4 flex justify-center">
-        <button id="vf-next-btn" onclick="nextTurn()" class="hidden px-6 py-2.5 rounded-xl bg-yellow-400 hover:bg-yellow-300 text-slate-950 font-bold">Continuar →</button>
+        <button id="vf-next-btn" onclick="advanceTurn()" class="hidden px-6 py-2.5 rounded-xl bg-yellow-400 hover:bg-yellow-300 text-slate-950 font-bold">Siguiente Turno →</button>
       </div>
     </section>
 
@@ -282,10 +303,7 @@
           <h2 class="text-2xl font-bold">🔤 El Rosco de Pasapalabra</h2>
           <p class="text-xs text-slate-300">Mezcla de "Empieza por" y "Contiene la" • +15 pts por acierto</p>
         </div>
-        <div class="flex items-center gap-2">
-          <button onclick="openQRModal()" class="px-4 py-2 rounded-xl bg-blue-600 hover:bg-blue-500 text-white font-bold text-sm shadow-lg">📱 Jugar por QR</button>
-          <span class="px-3 py-2 rounded-xl bg-slate-900 border border-white/15 font-mono font-bold text-yellow-400" id="rosco-timer">120s</span>
-        </div>
+        <button onclick="openQRModal()" class="px-4 py-2 rounded-xl bg-blue-600 hover:bg-blue-500 text-white font-bold text-sm shadow-lg">📱 Jugar por QR</button>
       </div>
       <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-center">
         <div class="lg:col-span-6"><div class="rosco-container" id="rosco-circle"></div></div>
@@ -304,6 +322,54 @@
             <button onclick="revealRoscoAnswer()" class="py-3 rounded-xl bg-red-600/80 hover:bg-red-500 font-bold text-sm">👁 Ver</button>
           </div>
           <div id="rosco-feedback" class="text-center font-bold text-sm min-h-[24px]"></div>
+          <button onclick="advanceTurn()" class="w-full py-2.5 rounded-xl bg-white/10 hover:bg-white/20 font-bold text-sm">Terminar turno →</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- AHORCADO VIEW -->
+    <section id="view-ahorcado" class="hidden max-w-3xl mx-auto glass rounded-3xl p-6 sm:p-8 shadow-2xl text-center">
+      <div class="flex justify-between items-center mb-3">
+        <span id="hangman-cat" class="px-3 py-1 rounded-full bg-purple-600/40 border border-purple-400/40 text-xs font-bold"></span>
+        <span class="text-sm font-bold text-red-400">Errores: <span id="hangman-wrong">0</span>/6</span>
+      </div>
+      <p id="hangman-hint" class="text-sm text-yellow-300 mb-3"></p>
+      <div class="flex justify-center mb-4">
+        <svg width="150" height="150" viewBox="0 0 160 160" class="stroke-white" stroke-width="4" fill="none">
+          <line x1="20" y1="150" x2="140" y2="150" /><line x1="50" y1="150" x2="50" y2="20" />
+          <line x1="50" y1="20" x2="105" y2="20" /><line x1="105" y1="20" x2="105" y2="38" />
+          <circle id="hm-1" cx="105" cy="52" r="14" class="hidden stroke-yellow-400" />
+          <line id="hm-2" x1="105" y1="66" x2="105" y2="104" class="hidden stroke-yellow-400" />
+          <line id="hm-3" x1="105" y1="76" x2="85" y2="92" class="hidden stroke-yellow-400" />
+          <line id="hm-4" x1="105" y1="76" x2="125" y2="92" class="hidden stroke-yellow-400" />
+          <line id="hm-5" x1="105" y1="104" x2="88" y2="128" class="hidden stroke-yellow-400" />
+          <line id="hm-6" x1="105" y1="104" x2="122" y2="128" class="hidden stroke-yellow-400" />
+        </svg>
+      </div>
+      <div id="hangman-word" class="flex flex-wrap justify-center gap-2 mb-6 text-2xl sm:text-3xl font-display font-bold tracking-widest"></div>
+      <div id="hangman-keyboard" class="flex flex-wrap justify-center gap-1.5 max-w-xl mx-auto"></div>
+      <div id="hangman-feedback" class="mt-4 font-bold text-lg min-h-[28px]"></div>
+      <button id="hangman-next-btn" onclick="advanceTurn()" class="hidden mt-3 px-6 py-2.5 rounded-xl bg-yellow-400 text-slate-950 font-bold">Siguiente Turno →</button>
+    </section>
+
+    <!-- SOPA VIEW -->
+    <section id="view-sopa" class="hidden max-w-4xl mx-auto glass rounded-3xl p-6 shadow-2xl">
+      <div class="flex flex-wrap justify-between items-center gap-2 mb-4">
+        <div>
+          <h2 class="text-2xl font-bold">🔍 Sopa de Letras</h2>
+          <p class="text-xs text-slate-300">Haz clic en las letras en orden para formar cada palabra (+10 pts c/u)</p>
+        </div>
+        <button onclick="clearSopaSelection()" class="px-3 py-1.5 rounded-xl bg-white/10 hover:bg-white/20 text-xs font-bold">Limpiar selección</button>
+      </div>
+      <div class="grid grid-cols-1 md:grid-cols-12 gap-6 items-start">
+        <div class="md:col-span-8 flex justify-center">
+          <div id="sopa-grid" class="grid grid-cols-10 gap-1 bg-slate-900/80 p-2 rounded-2xl border border-white/10"></div>
+        </div>
+        <div class="md:col-span-4 space-y-3">
+          <h3 class="font-bold text-sm uppercase tracking-wider text-yellow-400">Palabras a encontrar:</h3>
+          <div id="sopa-words-list" class="flex flex-wrap gap-2"></div>
+          <div id="sopa-feedback" class="text-sm font-bold text-green-400 min-h-[24px]"></div>
+          <button onclick="advanceTurn()" class="w-full py-2.5 rounded-xl bg-yellow-400 text-slate-950 font-bold text-sm">Terminar turno →</button>
         </div>
       </div>
     </section>
@@ -328,53 +394,6 @@
       <div class="mt-4 pt-4 border-t border-white/10 flex justify-between text-xs text-slate-300">
         <span>Aciertos: <strong id="mobile-score" class="text-green-400">0</strong></span>
         <button onclick="mobileNextRestart()" class="underline text-yellow-300">Reiniciar</button>
-      </div>
-    </section>
-
-    <!-- AHORCADO VIEW -->
-    <section id="view-ahorcado" class="hidden max-w-3xl mx-auto glass rounded-3xl p-6 sm:p-8 shadow-2xl text-center">
-      <div class="flex justify-between items-center mb-3">
-        <span id="hangman-cat" class="px-3 py-1 rounded-full bg-purple-600/40 border border-purple-400/40 text-xs font-bold"></span>
-        <span class="text-sm font-bold text-red-400">Errores: <span id="hangman-wrong">0</span>/6</span>
-      </div>
-      <p id="hangman-hint" class="text-sm text-yellow-300 mb-3"></p>
-      <div class="flex justify-center mb-4">
-        <svg width="160" height="160" viewBox="0 0 160 160" class="stroke-white" stroke-width="4" fill="none">
-          <line x1="20" y1="150" x2="140" y2="150" /><line x1="50" y1="150" x2="50" y2="20" />
-          <line x1="50" y1="20" x2="105" y2="20" /><line x1="105" y1="20" x2="105" y2="38" />
-          <circle id="hm-1" cx="105" cy="52" r="14" class="hidden stroke-yellow-400" />
-          <line id="hm-2" x1="105" y1="66" x2="105" y2="104" class="hidden stroke-yellow-400" />
-          <line id="hm-3" x1="105" y1="76" x2="85" y2="92" class="hidden stroke-yellow-400" />
-          <line id="hm-4" x1="105" y1="76" x2="125" y2="92" class="hidden stroke-yellow-400" />
-          <line id="hm-5" x1="105" y1="104" x2="88" y2="128" class="hidden stroke-yellow-400" />
-          <line id="hm-6" x1="105" y1="104" x2="122" y2="128" class="hidden stroke-yellow-400" />
-        </svg>
-      </div>
-      <div id="hangman-word" class="flex flex-wrap justify-center gap-2 mb-6 text-2xl sm:text-3xl font-display font-bold tracking-widest"></div>
-      <div id="hangman-keyboard" class="flex flex-wrap justify-center gap-1.5 max-w-xl mx-auto"></div>
-      <div id="hangman-feedback" class="mt-4 font-bold text-lg min-h-[28px]"></div>
-      <button id="hangman-next-btn" onclick="nextTurn()" class="hidden mt-3 px-6 py-2.5 rounded-xl bg-yellow-400 text-slate-950 font-bold">Continuar →</button>
-    </section>
-
-    <!-- SOPA VIEW -->
-    <section id="view-sopa" class="hidden max-w-4xl mx-auto glass rounded-3xl p-6 shadow-2xl">
-      <div class="flex flex-wrap justify-between items-center gap-2 mb-4">
-        <div>
-          <h2 class="text-2xl font-bold">🔍 Sopa de Letras</h2>
-          <p class="text-xs text-slate-300">Haz clic en las letras en orden para formar cada palabra (+10 pts c/u)</p>
-        </div>
-        <button onclick="clearSopaSelection()" class="px-3 py-1.5 rounded-xl bg-white/10 hover:bg-white/20 text-xs font-bold">Limpiar selección</button>
-      </div>
-      <div class="grid grid-cols-1 md:grid-cols-12 gap-6 items-start">
-        <div class="md:col-span-8 flex justify-center">
-          <div id="sopa-grid" class="grid grid-cols-10 gap-1 bg-slate-900/80 p-2 rounded-2xl border border-white/10"></div>
-        </div>
-        <div class="md:col-span-4 space-y-3">
-          <h3 class="font-bold text-sm uppercase tracking-wider text-yellow-400">Palabras a encontrar:</h3>
-          <div id="sopa-words-list" class="flex flex-wrap gap-2"></div>
-          <div id="sopa-feedback" class="text-sm font-bold text-green-400 min-h-[24px]"></div>
-          <button onclick="initSopa()" class="w-full py-2.5 rounded-xl bg-white/10 hover:bg-white/20 font-bold text-sm">🔄 Nueva Sopa</button>
-        </div>
       </div>
     </section>
 
@@ -415,18 +434,36 @@
 
   <script>
     // ---------- STATE ----------
-    let playMode = 'individual'; // individual | equipo
+    let playMode = 'individual';
     let teamCount = 2;
     let participants = [
-      { name: 'Jugador 1', score: 0 },
-      { name: 'Jugador 2', score: 0 }
+      { name: 'Jugador 1', score: 0, turns: 0 },
+      { name: 'Jugador 2', score: 0, turns: 0 }
     ];
+    let totalRoundsPerPlayer = 10;
     let currentIdx = 0;
-    let region = 've'; // ve | intl
-    let difficulty = 'familiar';
+    let region = 've';
+    let difficulty = 'adultos';
     let selectedCategory = 'Todas';
     let activeGameMode = 'trivia';
     let isRuletaMode = false;
+    let pendingGameMode = 'trivia';
+
+    let timerInterval = null;
+    let timerSeconds = 0;
+
+    // Anti-repetition shuffled queues
+    const queues = {
+      trivia: [], vf: [], hangman: [], sopa: []
+    };
+
+    const modeLabels = {
+      trivia: '❓ Trivia Clásica (20s)',
+      vf: '✅ Verdadero / Falso (15s)',
+      pasapalabra: '🔤 Pasapalabra (120s)',
+      ahorcado: '🪢 El Ahorcado (45s)',
+      sopa: '🔍 Sopa de Letras (60s)'
+    };
 
     const catsByRegion = {
       ve: [
@@ -448,7 +485,7 @@
     };
 
     // ---------- SOUND ----------
-    function playTone(freq, duration = 0.15, type = 'sine') {
+    function playTone(freq, duration = 0.14, type = 'sine') {
       try {
         const ctx = new (window.AudioContext || window.webkitAudioContext)();
         const osc = ctx.createOscillator();
@@ -461,23 +498,78 @@
       } catch (e) {}
     }
 
-    // ---------- DATA BANKS (VE & INTL) ----------
+    // ---------- SHUFFLE & NON-REPEATING QUEUE ----------
+    function shuffle(arr) {
+      const a = arr.slice();
+      for (let i = a.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [a[i], a[j]] = [a[j], a[i]];
+      }
+      return a;
+    }
+
+    function nextFromQueue(key, pool) {
+      if (!queues[key] || queues[key].length === 0) {
+        queues[key] = shuffle(pool);
+      }
+      return queues[key].pop();
+    }
+
+    function resetQueues() {
+      queues.trivia = []; queues.vf = []; queues.hangman = []; queues.sopa = [];
+    }
+
+    // ---------- MASSIVE QUESTION BANKS ----------
     const triviaBank = {
       ve: {
         familiar: [
           { cat: 'Navidad', q: '¿Cuál es el plato navideño venezolano envuelto en hojas de plátano?', opts: ['Hallaca', 'Arepa', 'Cachapa', 'Tequeño'], a: 0 },
           { cat: 'Navidad', q: '¿Qué ingrediente dulce lleva tradicionalmente el pan de jamón?', opts: ['Fresa', 'Uvas pasas', 'Mango', 'Piña'], a: 1 },
+          { cat: 'Navidad', q: '¿Cómo se llama la música navideña típica del estado Zulia?', opts: ['Joropo', 'Gaita', 'Vallenato', 'Merengue'], a: 1 },
+          { cat: 'Navidad', q: '¿Qué bebida cremosa con ron se toma en diciembre en Venezuela?', opts: ['Chicha', 'Ponche Crema', 'Papelón', 'Malta'], a: 1 },
           { cat: 'Deportes', q: '¿Cómo se llama la selección nacional de fútbol de Venezuela?', opts: ['La Vinotinto', 'La Verde', 'La Roja', 'La Celeste'], a: 0 },
-          { cat: 'Música', q: '¿Qué instrumento de cuatro cuerdas es típico de Venezuela?', opts: ['Guitarra', 'Cuatro', 'Violín', 'Bajo'], a: 1 },
+          { cat: 'Deportes', q: '¿Qué equipo venezolano de béisbol tiene un león como mascota?', opts: ['Magallanes', 'Leones del Caracas', 'Tiburones', 'Tigres'], a: 1 },
+          { cat: 'Música', q: '¿Qué instrumento de cuatro cuerdas es símbolo de Venezuela?', opts: ['Guitarra', 'Cuatro', 'Violín', 'Mandolina'], a: 1 },
           { cat: 'Cultura', q: '¿Cuál es el árbol nacional de Venezuela?', opts: ['Araguaney', 'Pino', 'Palma', 'Cedro'], a: 0 },
-          { cat: 'Historia', q: '¿Cuál es la catarata más alta del mundo ubicada en Venezuela?', opts: ['Salto Ángel', 'Niágara', 'Iguazú', 'Llovizna'], a: 0 }
+          { cat: 'Cultura', q: '¿Cuál es el ave nacional de Venezuela?', opts: ['Tucán', 'Turpial', 'Guacamaya', 'Águila'], a: 1 },
+          { cat: 'Cultura', q: '¿Cuál es la flor nacional de Venezuela?', opts: ['Orquídea', 'Rosa', 'Cayena', 'Girasol'], a: 0 },
+          { cat: 'Historia', q: '¿Cuál es la catarata más alta del mundo ubicada en Venezuela?', opts: ['Salto Ángel', 'Niágara', 'Iguazú', 'Llovizna'], a: 0 },
+          { cat: 'Historia', q: '¿Qué ciudad es conocida como la capital del estado Carabobo?', opts: ['Maracay', 'Valencia', 'Puerto Cabello', 'Barquisimeto'], a: 1 },
+          { cat: 'Historia', q: '¿En qué ciudad nació Simón Bolívar?', opts: ['Caracas', 'Valencia', 'Mérida', 'Coro'], a: 0 },
+          { cat: 'Cultura', q: '¿Qué pasapalo venezolano consiste en un palito de queso envuelto en masa?', opts: ['Empanada', 'Tequeño', 'Bollo', 'Mandoca'], a: 1 },
+          { cat: 'Deportes', q: '¿Cuál es el eterno rival de los Leones del Caracas en la LVBP?', opts: ['Navegantes del Magallanes', 'Cardenales', 'Caribes', 'Águilas'], a: 0 }
         ],
         adultos: [
           { cat: 'Deportes', q: '¿En qué año ganó Miguel Cabrera la Triple Corona de la MLB?', opts: ['2010', '2012', '2014', '2015'], a: 1 },
           { cat: 'Deportes', q: '¿Quién fue el primer venezolano en debutar en Grandes Ligas (1939)?', opts: ['Chico Carrasquel', 'Luis Aparicio', 'Alejandro Carrasquel', 'Vitico Davalillo'], a: 2 },
-          { cat: 'Música', q: '¿Quién compuso el clásico "Caballo Viejo"?', opts: ['Simón Díaz', 'Aldemaro Romero', 'Reynaldo Armas', 'Gualberto Ibarreto'], a: 0 },
-          { cat: 'Historia', q: '¿Qué estado de Venezuela es conocido como la "Cuna de la Aviación"?', opts: ['Aragua', 'Carabobo', 'Zulia', 'Lara'], a: 0 },
-          { cat: 'Cultura', q: '¿Cuál es la flor nacional de Venezuela?', opts: ['Cayena', 'Orquídea', 'Girasol', 'Rosa'], a: 1 }
+          { cat: 'Deportes', q: '¿En qué año fue exaltado Luis Aparicio al Salón de la Fama de Cooperstown?', opts: ['1979', '1984', '1988', '1991'], a: 1 },
+          { cat: 'Deportes', q: '¿Cuántos premios Cy Young ganó Johan Santana en su carrera en la MLB?', opts: ['1', '2', '3', 'Ninguno'], a: 1 },
+          { cat: 'Deportes', q: '¿Qué boxeador venezolano ganó medalla de oro en los Juegos Olímpicos de México 1968?', opts: ['Francisco "Morochito" Rodríguez', 'Betulio González', 'Antonio Cermeño', 'Edwin Valero'], a: 0 },
+          { cat: 'Deportes', q: '¿En qué año se coronaron los Navegantes del Magallanes campeones de la Serie del Caribe por primera vez?', opts: ['1970', '1979', '1982', '1994'], a: 0 },
+          { cat: 'Deportes', q: '¿Quién posee el récord de más goles históricos con la selección Vinotinto masculina?', opts: ['Juan Arango', 'Salomón Rondón', 'Giancarlo Maldonado', 'Josef Martínez'], a: 1 },
+          { cat: 'Deportes', q: '¿En qué estadio se celebró la histórica final del Preolímpico de Baloncesto 1992 donde brillaron los "Héroes de Portland"?', opts: ['Poliedro de Caracas', 'Memorial Coliseum (Portland)', 'Fórum de Valencia', 'Domo Bolivariano'], a: 1 },
+          { cat: 'Música', q: '¿Quién compuso el tema "Caballo Viejo"?', opts: ['Simón Díaz', 'Aldemaro Romero', 'Reynaldo Armas', 'Gualberto Ibarreto'], a: 0 },
+          { cat: 'Música', q: '¿Qué músico venezolano creó el género conocido como "Onda Nueva"?', opts: ['Aldemaro Romero', 'Vicente Emilio Sojo', 'Chelique Sarabia', 'Hugo Blanco'], a: 0 },
+          { cat: 'Música', q: '¿En qué año compuso Hugo Blanco la canción "Moliendo Café"?', opts: ['1954', '1958', '1963', '1969'], a: 1 },
+          { cat: 'Música', q: '¿Cómo se llama el cantante conocido como "El Sonero del Mundo"?', opts: ['Oscar D\'León', 'Canelita Medina', 'Trino Mora', 'Ilan Chester'], a: 0 },
+          { cat: 'Música', q: '¿Cuál es el nombre real de "El Puma"?', opts: ['José Luis Rodríguez', 'Ricardo Montaner', 'Franco de Vita', 'Carlos Baute'], a: 0 },
+          { cat: 'Música', q: '¿De qué estado era originario el arpista Juan Vicente Torrealba?', opts: ['Guárico (criado en Barinas)', 'Caracas', 'Apure', 'Táchira'], a: 1 },
+          { cat: 'Historia', q: '¿En qué fecha exacta se libró la Batalla de Carabobo?', opts: ['5 de julio de 1811', '24 de junio de 1821', '19 de abril de 1810', '24 de julio de 1823'], a: 1 },
+          { cat: 'Historia', q: '¿Qué tratado de 1899 despojó a Venezuela de gran parte del territorio Esequibo?', opts: ['Laudo Arbitral de París', 'Tratado de Tordesillas', 'Acuerdo de Ginebra', 'Pacto de San José'], a: 0 },
+          { cat: 'Historia', q: '¿Cuál es la altura aproximada del Pico Bolívar en el estado Mérida?', opts: ['4.978 m', '5.310 m', '4.450 m', '5.007 m'], a: 0 },
+          { cat: 'Historia', q: '¿En qué estado se encuentra la ciudad de Coro, primera capital de la Provincia de Venezuela?', opts: ['Zulia', 'Falcón', 'Lara', 'Yaracuy'], a: 1 },
+          { cat: 'Historia', q: '¿Qué puente venezolano fue inaugurado en 1962 sobre el Lago de Maracaibo?', opts: ['Puente Angostura', 'Puente General Rafael Urdaneta', 'Puente Orinoquia', 'Puente María Nieves'], a: 1 },
+          { cat: 'Historia', q: '¿Cuál fue el nombre del primer periódico impreso en Venezuela (1808)?', opts: ['El Nacional', 'Gazeta de Caracas', 'Correo del Orinoco', 'El Universal'], a: 1 },
+          { cat: 'Historia', q: '¿En qué año se firmó el Acuerdo de Ginebra sobre la reclamación del Esequibo?', opts: ['1958', '1966', '1974', '1981'], a: 1 },
+          { cat: 'Cultura', q: '¿Quién escribió la novela venezolana "Doña Bárbara" (1929)?', opts: ['Arturo Uslar Pietri', 'Rómulo Gallegos', 'Miguel Otero Silva', 'Teresa de la Parra'], a: 1 },
+          { cat: 'Cultura', q: '¿Qué artista plástico venezolano diseñó el piso cromático del Aeropuerto de Maiquetía?', opts: ['Jesús Soto', 'Carlos Cruz-Diez', 'Alejandro Otero', 'Armando Reverón'], a: 1 },
+          { cat: 'Cultura', q: '¿Quién fue el pintor venezolano conocido como "El pintor de la luz" que vivió en Macuto?', opts: ['Tito Salas', 'Armando Reverón', 'Cristóbal Rojas', 'Arturo Michelena'], a: 1 },
+          { cat: 'Cultura', q: '¿Cuál es el nombre científico del Araguaney?', opts: ['Handroanthus chrysanthus', 'Cattleya mossiae', 'Icterus icterus', 'Roystonea regia'], a: 0 },
+          { cat: 'Navidad', q: '¿En qué año registró Luis Mariano Rivera la célebre aguinaldo/gaita "Canchunchú Florido"?', opts: ['1950', '1965', '1972', '1980'], a: 1 },
+          { cat: 'Navidad', q: '¿Cuál es el nombre del famoso conjunto gaitero conocido como "Los Reyes de la Gaita" fundado en 1957?', opts: ['Cardenales del Éxito', 'Rincón Morales', 'Gran Coquivacoa', 'Barrio Obrero'], a: 1 },
+          { cat: 'Navidad', q: '¿De qué estado es tradicional el baile de "Los Locos de La Vela" cada 28 de diciembre?', opts: ['Lara', 'Falcón', 'Zulia', 'Mérida'], a: 1 },
+          { cat: 'Navidad', q: '¿En qué fecha se celebra la festividad de "Las Zaragozas" en Sanare, estado Lara?', opts: ['24 de diciembre', '25 de diciembre', '28 de diciembre', '6 de enero'], a: 2 },
+          { cat: 'Navidad', q: '¿Cuál es la ciudad de origen de "Los Vasallos de la Candelaria"?', opts: ['Mérida', 'Trujillo', 'Barinas', 'Caracas'], a: 0 }
         ]
       },
       intl: {
@@ -486,14 +578,36 @@
           { cat: 'Deportes', q: '¿Cada cuántos años se celebra el Mundial de Fútbol de la FIFA?', opts: ['Cada 2 años', 'Cada 4 años', 'Cada 3 años', 'Cada 5 años'], a: 1 },
           { cat: 'Música', q: '¿A quién se conoce como el "Rey del Pop"?', opts: ['Elvis Presley', 'Michael Jackson', 'Freddie Mercury', 'Prince'], a: 1 },
           { cat: 'Cultura', q: '¿Cuál es el planeta más grande del sistema solar?', opts: ['Marte', 'Tierra', 'Júpiter', 'Saturno'], a: 2 },
-          { cat: 'Historia', q: '¿En qué país se encuentra la Torre Eiffel?', opts: ['Italia', 'Francia', 'España', 'Japón'], a: 1 }
+          { cat: 'Historia', q: '¿En qué país se encuentra la Torre Eiffel?', opts: ['Italia', 'Francia', 'España', 'Japón'], a: 1 },
+          { cat: 'Cultura', q: '¿Cuál es el océano más grande del planeta Tierra?', opts: ['Atlántico', 'Índico', 'Pacífico', 'Ártico'], a: 2 },
+          { cat: 'Deportes', q: '¿Cuántos jugadores por equipo hay en la cancha en un partido de fútbol?', opts: ['9', '10', '11', '12'], a: 2 },
+          { cat: 'Historia', q: '¿En qué país se construyeron las Pirámides de Giza?', opts: ['Grecia', 'Egipto', 'México', 'Perú'], a: 1 },
+          { cat: 'Música', q: '¿Cuántas notas musicales básicas existen en la escala diatónica?', opts: ['5', '7', '8', '12'], a: 1 },
+          { cat: 'Cultura', q: '¿Cuál es el continente más grande del mundo?', opts: ['América', 'África', 'Asia', 'Europa'], a: 2 }
         ],
         adultos: [
           { cat: 'Historia', q: '¿En qué año cayó el Muro de Berlín?', opts: ['1985', '1989', '1991', '1993'], a: 1 },
+          { cat: 'Historia', q: '¿Qué imperio construyó la ciudadela de Machu Picchu en el siglo XV?', opts: ['Maya', 'Azteca', 'Inca', 'Olmeca'], a: 2 },
+          { cat: 'Historia', q: '¿En qué año comenzó la Primera Guerra Mundial?', opts: ['1912', '1914', '1916', '1918'], a: 1 },
+          { cat: 'Historia', q: '¿Cuál era el nombre antiguo de la ciudad de Estambul antes de 1930?', opts: ['Bizancio / Constantinopla', 'Alejandría', 'Babilonia', 'Cartago'], a: 0 },
+          { cat: 'Historia', q: '¿Qué país europeo tuvo la moneda llamada "Peseta" antes del Euro?', opts: ['Italia', 'Portugal', 'España', 'Grecia'], a: 2 },
+          { cat: 'Historia', q: '¿Quién fue el primer ser humano en pisar la Luna en 1969?', opts: ['Buzz Aldrin', 'Neil Armstrong', 'Yuri Gagarin', 'Michael Collins'], a: 1 },
           { cat: 'Cultura', q: '¿Qué elemento químico tiene el símbolo "Au"?', opts: ['Plata', 'Aluminio', 'Oro', 'Cobre'], a: 2 },
+          { cat: 'Cultura', q: '¿Cuál es el río más largo del mundo según la mayoría de mediciones modernas?', opts: ['Nilo', 'Amazonas', 'Yangtsé', 'Misisipi'], a: 1 },
+          { cat: 'Cultura', q: '¿Qué país tiene la mayor cantidad de husos horarios en el mundo (incluyendo territorios)?', opts: ['Rusia', 'Estados Unidos', 'Francia', 'Australia'], a: 2 },
+          { cat: 'Cultura', q: '¿Quién escribió la novela "Cien años de soledad"?', opts: ['Mario Vargas Llosa', 'Gabriel García Márquez', 'Julio Cortázar', 'Jorge Luis Borges'], a: 1 },
+          { cat: 'Cultura', q: '¿Cuál es el idioma con más hablantes nativos en el planeta?', opts: ['Inglés', 'Español', 'Chino mandarín', 'Hindi'], a: 2 },
+          { cat: 'Cultura', q: '¿Qué científico propuso la teoría de la relatividad general en 1915?', opts: ['Isaac Newton', 'Albert Einstein', 'Nikola Tesla', 'Stephen Hawking'], a: 1 },
           { cat: 'Deportes', q: '¿Qué país ha ganado más Copas Mundiales de Fútbol masculino?', opts: ['Alemania', 'Argentina', 'Brasil', 'Italia'], a: 2 },
-          { cat: 'Música', q: '¿En qué ciudad se formó la banda The Beatles?', opts: ['Londres', 'Liverpool', 'Mánchester', 'Dublín'], a: 1 },
-          { cat: 'Historia', q: '¿Cuál es el océano más grande de la Tierra?', opts: ['Atlántico', 'Índico', 'Pacífico', 'Ártico'], a: 2 }
+          { cat: 'Deportes', q: '¿En qué ciudad se celebraron los primeros Juegos Olímpicos modernos en 1896?', opts: ['París', 'Atenas', 'Londres', 'Roma'], a: 1 },
+          { cat: 'Deportes', q: '¿Quién ostenta el récord mundial masculino de los 100 metros planos (9.58 s)?', opts: ['Carl Lewis', 'Usain Bolt', 'Tyson Gay', 'Yohan Blake'], a: 1 },
+          { cat: 'Deportes', q: '¿Cuántos Grand Slams de tenis masculino ganó Rafael Nadal en Roland Garros?', opts: ['10', '12', '14', '16'], a: 2 },
+          { cat: 'Música', q: '¿En qué ciudad británica se formó la banda The Beatles?', opts: ['Londres', 'Liverpool', 'Mánchester', 'Dublín'], a: 1 },
+          { cat: 'Música', q: '¿Quién compuso la "Sinfonía n.º 9" conocida por el Himno a la Alegría?', opts: ['Mozart', 'Beethoven', 'Bach', 'Vivaldi'], a: 1 },
+          { cat: 'Música', q: '¿Cuál fue el álbum más vendido de la historia de la música?', opts: ['Back in Black', 'Thriller', 'Abbey Road', 'The Dark Side of the Moon'], a: 1 },
+          { cat: 'Navidad', q: '¿En qué país se originó la tradición del árbol de Navidad decorado en el siglo XVI?', opts: ['Inglaterra', 'Alemania', 'Noruega', 'Francia'], a: 1 },
+          { cat: 'Navidad', q: '¿Cuál es el nombre del pastel tradicional italiano que se come en Navidad?', opts: ['Tiramisú', 'Panettone', 'Cannoli', 'Panna Cotta'], a: 1 },
+          { cat: 'Navidad', q: '¿En qué año se publicó el cuento "Cuento de Navidad" de Charles Dickens?', opts: ['1820', '1843', '1865', '1888'], a: 1 }
         ]
       }
     };
@@ -503,22 +617,38 @@
         familiar: [
           { cat: 'Navidad', q: 'En Venezuela se acostumbra cenar hallacas en Nochebuena.', a: true },
           { cat: 'Historia', q: 'La capital de Venezuela es Maracaibo.', a: false },
-          { cat: 'Cultura', q: 'El tequeño es un pasapalo típico relleno de queso.', a: true }
+          { cat: 'Cultura', q: 'El tequeño es un pasapalo típico relleno de queso.', a: true },
+          { cat: 'Deportes', q: 'El béisbol es uno de los deportes más populares de Venezuela.', a: true },
+          { cat: 'Cultura', q: 'El Araguaney es el ave nacional de Venezuela.', a: false }
         ],
         adultos: [
-          { cat: 'Deportes', q: 'Luis Aparicio es el único venezolano en el Salón de la Fama de Cooperstown.', a: true },
-          { cat: 'Historia', q: 'El Arco de Carabobo conmemora la Batalla de Carabobo de 1821.', a: true }
+          { cat: 'Deportes', q: 'Luis Aparicio es el único venezolano exaltado al Salón de la Fama de Cooperstown.', a: true },
+          { cat: 'Historia', q: 'El Arco de Carabobo conmemora la Batalla de Carabobo de 1821.', a: true },
+          { cat: 'Historia', q: 'El Lago de Maracaibo es considerado el lago más grande de Sudamérica.', a: true },
+          { cat: 'Historia', q: 'Venezuela tiene frontera terrestre con Ecuador.', a: false },
+          { cat: 'Cultura', q: 'La orquídea venezolana Cattleya mossiae también es conocida como "Flor de Mayo".', a: true },
+          { cat: 'Deportes', q: 'Andrés Galarraga ganó el premio MVP de la Liga Nacional en 1996.', a: false },
+          { cat: 'Música', q: 'Simón Díaz ganó un Grammy Latino a la Trayectoria en 2008.', a: true },
+          { cat: 'Historia', q: 'El estado más extenso de Venezuela es Amazonas.', a: false },
+          { cat: 'Navidad', q: 'La "Misa de Aguinaldo" en Venezuela se celebra tradicionalmente al amanecer en diciembre.', a: true }
         ]
       },
       intl: {
         familiar: [
           { cat: 'Cultura', q: 'El sol es una estrella.', a: true },
           { cat: 'Historia', q: 'La Gran Muralla está ubicada en Japón.', a: false },
-          { cat: 'Deportes', q: 'Un partido de fútbol dura 90 minutos reglamentarios.', a: true }
+          { cat: 'Deportes', q: 'Un partido de fútbol dura 90 minutos reglamentarios.', a: true },
+          { cat: 'Cultura', q: 'Los pingüinos viven de forma natural en el Polo Norte.', a: false }
         ],
         adultos: [
           { cat: 'Historia', q: 'El río Nilo se encuentra en Sudamérica.', a: false },
-          { cat: 'Cultura', q: 'El idioma más hablado por número de hablantes nativos es el chino mandarín.', a: true }
+          { cat: 'Cultura', q: 'Australia es un país y a la vez un continente.', a: true },
+          { cat: 'Historia', q: 'El Titanic se hundió en el océano Pacífico.', a: false },
+          { cat: 'Cultura', q: 'El diamante está compuesto únicamente de átomos de carbono.', a: true },
+          { cat: 'Deportes', q: 'El baloncesto fue inventado por el profesor James Naismith en 1891.', a: true },
+          { cat: 'Música', q: 'Freddie Mercury nació en Inglaterra.', a: false },
+          { cat: 'Historia', q: 'La capital de Canadá es Toronto.', a: false },
+          { cat: 'Cultura', q: 'El sonido viaja más rápido en el agua que en el aire.', a: true }
         ]
       }
     };
@@ -528,25 +658,41 @@
         familiar: [
           { cat: 'Navidad', word: 'HALLACA', hint: 'Plato navideño en hoja de plátano' },
           { cat: 'Navidad', word: 'GAITA', hint: 'Música navideña típica del Zulia' },
-          { cat: 'Deportes', word: 'VINOTINTO', hint: 'Selección de fútbol de Venezuela' }
+          { cat: 'Deportes', word: 'VINOTINTO', hint: 'Selección de fútbol de Venezuela' },
+          { cat: 'Cultura', word: 'ARAGUANEY', hint: 'Árbol nacional de Venezuela' },
+          { cat: 'Cultura', word: 'TURPIAL', hint: 'Ave nacional de Venezuela' },
+          { cat: 'Historia', word: 'CARABOBO', hint: 'Estado donde se selló la independencia' }
         ],
         adultos: [
-          { cat: 'Cultura', word: 'ARAGUANEY', hint: 'Árbol nacional de Venezuela' },
-          { cat: 'Historia', word: 'CARABOBO', hint: 'Estado donde se selló la independencia' }
+          { cat: 'Cultura', word: 'ORQUIDEA', hint: 'Flor nacional (Cattleya mossiae)' },
+          { cat: 'Historia', word: 'ESEQUIBO', hint: 'Territorio en reclamación al este de Venezuela' },
+          { cat: 'Historia', word: 'RORAIMA', hint: 'Tepuy emblemático de la Gran Sabana' },
+          { cat: 'Música', word: 'CHINACUAYO', hint: 'Expresión / no — mejor: instrumento?' },
+          { cat: 'Deportes', word: 'COOPERSTOWN', hint: 'Sede del Salón de la Fama de la MLB' },
+          { cat: 'Navidad', word: 'AGUINALDO', hint: 'Canto tradicional decembrino en Venezuela' },
+          { cat: 'Cultura', word: 'REVERON', hint: 'Apellido del pintor de la luz de Macuto' },
+          { cat: 'Historia', word: 'ANGOSTURA', hint: 'Antiguo nombre de Ciudad Bolívar' }
         ]
       },
       intl: {
         familiar: [
           { cat: 'Historia', word: 'PIRAMIDES', hint: 'Monumentos antiguos en Egipto' },
           { cat: 'Cultura', word: 'JUPITER', hint: 'Planeta más grande del sistema solar' },
-          { cat: 'Deportes', word: 'OLIMPIADAS', hint: 'Juegos deportivos mundiales cada 4 años' }
+          { cat: 'Deportes', word: 'OLIMPIADAS', hint: 'Juegos deportivos mundiales' },
+          { cat: 'Historia', word: 'COLISEO', hint: 'Anfiteatro famoso en Roma' }
         ],
         adultos: [
           { cat: 'Cultura', word: 'LEONARDO', hint: 'Pintor de la Mona Lisa' },
-          { cat: 'Historia', word: 'ANTARTIDA', hint: 'Continente helado en el polo sur' }
+          { cat: 'Historia', word: 'ANTARTIDA', hint: 'Continente helado en el polo sur' },
+          { cat: 'Historia', word: 'BIZANCIO', hint: 'Antiguo nombre de Estambul' },
+          { cat: 'Cultura', word: 'EINSTEIN', hint: 'Físico de la teoría de la relatividad' },
+          { cat: 'Música', word: 'BEETHOVEN', hint: 'Compositor de la Novena Sinfonía' },
+          { cat: 'Navidad', word: 'PANETTONE', hint: 'Dulce navideño tradicional de Italia' }
         ]
       }
     };
+    // fix typo in VE hangman adult list
+    hangmanBank.ve.adultos = hangmanBank.ve.adultos.filter(x => x.word !== 'CHINACUAYO');
 
     const roscoBank = {
       ve: [
@@ -554,13 +700,19 @@
         { l: 'B', type: 'Empieza por', clue: 'Apellido del Libertador Simón _____ .', ans: 'bolivar' },
         { l: 'C', type: 'Empieza por', clue: 'Instrumento musical venezolano de cuatro cuerdas.', ans: 'cuatro' },
         { l: 'D', type: 'Contiene la', clue: 'Bebida navideña cremosa a base de huevo, leche y licor.', ans: 'ponche de crema' },
+        { l: 'E', type: 'Empieza por', clue: 'Territorio en reclamación ubicado al este del río del mismo nombre.', ans: 'esequibo' },
+        { l: 'F', type: 'Empieza por', clue: 'Estado donde se encuentra la ciudad de Coro y los Médanos.', ans: 'falcon' },
         { l: 'G', type: 'Empieza por', clue: 'Género musical navideño tradicional del estado Zulia.', ans: 'gaita' },
         { l: 'H', type: 'Empieza por', clue: 'Plato típico navideño envuelto en hojas de plátano.', ans: 'hallaca' },
+        { l: 'I', type: 'Contiene la', clue: 'Canto navideño tradicional venezolano de diciembre.', ans: 'aguinaldo' },
         { l: 'J', type: 'Empieza por', clue: 'Baile y música tradicional de los llanos venezolanos.', ans: 'joropo' },
+        { l: 'L', type: 'Empieza por', clue: 'Equipo de béisbol de Caracas con mascota felina.', ans: 'leones' },
         { l: 'M', type: 'Empieza por', clue: 'Ciudad capital del estado Zulia.', ans: 'maracaibo' },
         { l: 'N', type: 'Empieza por', clue: 'Época del año celebrada el 25 de diciembre.', ans: 'navidad' },
         { l: 'O', type: 'Empieza por', clue: 'Flor nacional de Venezuela.', ans: 'orquidea' },
+        { l: 'P', type: 'Empieza por', clue: 'Famoso pan relleno de jamón, tocineta, pasas y aceitunas.', ans: 'pan de jamon' },
         { l: 'Q', type: 'Contiene la', clue: 'Pasapalo venezolano de queso envuelto en masa frita.', ans: 'tequeno' },
+        { l: 'R', type: 'Empieza por', clue: 'Tepuy majestuoso de la Gran Sabana en el estado Bolívar.', ans: 'roraima' },
         { l: 'S', type: 'Empieza por', clue: 'Catarata más alta del mundo ubicada en Bolívar.', ans: 'salto angel' },
         { l: 'T', type: 'Empieza por', clue: 'Ave nacional de Venezuela de colores naranja y negro.', ans: 'turpial' },
         { l: 'V', type: 'Empieza por', clue: 'Ciudad capital del estado Carabobo.', ans: 'valencia' },
@@ -585,14 +737,51 @@
       ]
     };
 
-    const sopaBank = {
-      ve: ['HALLACA', 'GAITA', 'AREPA', 'CUATRO', 'ZULIA', 'CARACAS', 'NAVIDAD'],
-      intl: ['PARIS', 'TOKIO', 'EGIPTO', 'BRASIL', 'MARTE', 'LONDRES', 'CHINA']
+    const sopaSets = {
+      ve: [
+        ['HALLACA', 'GAITA', 'AREPA', 'CUATRO', 'ZULIA', 'CARACAS'],
+        ['ORQUIDEA', 'TURPIAL', 'JOROPO', 'FALCON', 'MERIDA', 'RORAIMA'],
+        ['VALENCIA', 'TEQUENO', 'BOLIVAR', 'ARAGUA', 'APURE', 'CORO']
+      ],
+      intl: [
+        ['PARIS', 'TOKIO', 'EGIPTO', 'BRASIL', 'MARTE', 'CHINA'],
+        ['LONDRES', 'ROMA', 'GRECIA', 'JAPON', 'PERU', 'INDIA'],
+        ['ITALIA', 'CANADA', 'ALEMANIA', 'RUSIA', 'NILO', 'EUROPA']
+      ]
     };
 
-    // ---------- STEP NAVIGATION ----------
+    // ---------- TIMER ----------
+    function stopTimer() {
+      clearInterval(timerInterval);
+      timerInterval = null;
+      const el = document.getElementById('global-timer');
+      if (el) el.classList.remove('timer-urgent');
+    }
+
+    function startTimer(seconds, onTimeout) {
+      stopTimer();
+      timerSeconds = seconds;
+      const el = document.getElementById('global-timer');
+      el.innerText = `⏱ ${timerSeconds}s`;
+      timerInterval = setInterval(() => {
+        timerSeconds--;
+        el.innerText = `⏱ ${timerSeconds}s`;
+        if (timerSeconds <= 5) {
+          el.classList.add('timer-urgent');
+          playTone(300, 0.08, 'square');
+        }
+        if (timerSeconds <= 0) {
+          stopTimer();
+          playTone(180, 0.4, 'sawtooth');
+          if (onTimeout) onTimeout();
+        }
+      }, 1000);
+    }
+
+    // ---------- NAVIGATION ----------
     function hideAll() {
-      ['view-step1', 'view-step2', 'view-step3', 'view-trivia', 'view-vf', 'view-pasapalabra', 'view-ahorcado', 'view-sopa', 'view-mobile-pasapalabra'].forEach(id => {
+      stopTimer();
+      ['view-step1', 'view-step2', 'view-step3', 'view-pause', 'view-gameover', 'view-trivia', 'view-vf', 'view-pasapalabra', 'view-ahorcado', 'view-sopa', 'view-mobile-pasapalabra'].forEach(id => {
         document.getElementById(id).classList.add('hidden');
       });
     }
@@ -604,14 +793,11 @@
       document.getElementById('btn-restart').classList.toggle('hidden', step === 1);
       if (step === 1) document.getElementById('view-step1').classList.remove('hidden');
       if (step === 2) document.getElementById('view-step2').classList.remove('hidden');
-      if (step === 3) {
-        renderCategories();
-        document.getElementById('view-step3').classList.remove('hidden');
-      }
+      if (step === 3) { renderCategories(); document.getElementById('view-step3').classList.remove('hidden'); }
       renderParticipants();
     }
 
-    // ---------- STEP 1: PLAYERS & TEAMS ----------
+    // ---------- STEP 1 ----------
     function setPlayMode(mode) {
       playMode = mode;
       document.getElementById('mode-btn-individual').className = `p-4 rounded-2xl border-2 text-center transition ${mode === 'individual' ? 'border-yellow-400 bg-yellow-400/20' : 'border-white/15 bg-slate-900/50'}`;
@@ -620,7 +806,7 @@
       document.getElementById('individual-add-box').classList.toggle('hidden', mode === 'equipo');
       if (mode === 'equipo') setTeamCount(teamCount);
       else {
-        participants = [{ name: 'Jugador 1', score: 0 }, { name: 'Jugador 2', score: 0 }];
+        participants = [{ name: 'Jugador 1', score: 0, turns: 0 }, { name: 'Jugador 2', score: 0, turns: 0 }];
         renderParticipants();
       }
     }
@@ -630,32 +816,31 @@
       [2, 3, 4].forEach(k => {
         document.getElementById(`tc-${k}`).className = `px-5 py-2 rounded-xl font-bold border-2 ${k === n ? 'border-yellow-400 bg-yellow-400/20' : 'border-white/15 bg-slate-800'}`;
       });
-      participants = Array.from({ length: n }, (_, i) => ({ name: `Equipo ${i + 1}`, score: 0 }));
+      participants = Array.from({ length: n }, (_, i) => ({ name: `Equipo ${i + 1}`, score: 0, turns: 0 }));
       renderParticipants();
+    }
+
+    function setRounds(n) {
+      totalRoundsPerPlayer = n;
+      document.getElementById('rounds-badge').innerText = `${n} rondas c/u`;
+      [3, 5, 10, 15, 20].forEach(k => {
+        document.getElementById(`rd-${k}`).className = `px-4 py-2 rounded-xl text-xs font-bold ${k === n ? 'border-2 border-yellow-400 bg-yellow-400/20' : 'border border-white/15 bg-slate-800'}`;
+      });
     }
 
     function addParticipant() {
       const inp = document.getElementById('player-name-input');
       const val = inp.value.trim();
       if (!val || participants.length >= 8) return;
-      participants.push({ name: val, score: 0 });
-      inp.value = '';
-      renderParticipants();
+      participants.push({ name: val, score: 0, turns: 0 });
+      inp.value = ''; renderParticipants();
     }
 
-    function renameParticipant(idx, val) {
-      participants[idx].name = val || participants[idx].name;
-    }
-
-    function removeParticipant(idx) {
-      if (participants.length <= 2) return;
-      participants.splice(idx, 1);
-      renderParticipants();
-    }
+    function renameParticipant(idx, val) { participants[idx].name = val || participants[idx].name; }
+    function removeParticipant(idx) { if (participants.length <= 2) return; participants.splice(idx, 1); renderParticipants(); }
 
     function renderParticipants() {
-      const list = document.getElementById('participants-list');
-      list.innerHTML = participants.map((p, i) => `
+      document.getElementById('participants-list').innerHTML = participants.map((p, i) => `
         <div class="flex items-center gap-2 px-3 py-2 rounded-xl bg-slate-900/70 border border-white/10">
           <span class="w-6 h-6 rounded-full bg-yellow-400 text-slate-950 text-xs font-bold flex items-center justify-center shrink-0">${i + 1}</span>
           <input type="text" value="${p.name}" onchange="renameParticipant(${i}, this.value)" class="flex-1 bg-transparent text-sm font-semibold focus:outline-none focus:border-b border-yellow-400" />
@@ -664,20 +849,18 @@
       `).join('');
     }
 
-    // ---------- STEP 2: REGION & THEME ----------
+    // ---------- STEP 2 ----------
     function selectRegion(r) {
-      region = r;
-      selectedCategory = 'Todas';
-      const body = document.body;
+      region = r; selectedCategory = 'Todas'; resetQueues();
       if (r === 've') {
-        body.className = 'theme-ve flex flex-col';
+        document.body.className = 'theme-ve flex flex-col';
         document.getElementById('brand-icon').innerText = '🎄';
         document.getElementById('brand-icon').className = 'w-11 h-11 rounded-2xl bg-gradient-to-br from-yellow-400 via-blue-600 to-red-600 flex items-center justify-center shadow-lg text-2xl';
         document.getElementById('brand-title').innerHTML = '<span class="text-yellow-400">Trivi</span><span class="text-blue-400">Vene</span><span class="text-red-500">zuela</span>';
         document.getElementById('brand-subtitle').innerText = 'Edición Venezuela 🇻🇪';
         document.getElementById('step3-heading').innerText = '🇻🇪 Reto Venezuela';
       } else {
-        body.className = 'theme-intl flex flex-col';
+        document.body.className = 'theme-intl flex flex-col';
         document.getElementById('brand-icon').innerText = '🌍';
         document.getElementById('brand-icon').className = 'w-11 h-11 rounded-2xl bg-gradient-to-br from-cyan-400 via-emerald-400 to-pink-500 flex items-center justify-center shadow-lg text-2xl';
         document.getElementById('brand-title').innerHTML = '<span class="text-cyan-300">Trivi</span><span class="text-emerald-300">Mun</span><span class="text-pink-400">do</span>';
@@ -687,50 +870,111 @@
       goToStep(3);
     }
 
-    // ---------- STEP 3: CONFIG & LAUNCH ----------
+    // ---------- STEP 3 & TURN FLOW ----------
     function setDifficulty(d) {
-      difficulty = d;
+      difficulty = d; resetQueues();
       document.getElementById('diff-familiar').className = `p-3 rounded-2xl border-2 text-left transition ${d === 'familiar' ? 'border-yellow-400 bg-yellow-400/20' : 'border-white/10 bg-slate-900/40'}`;
       document.getElementById('diff-adultos').className = `p-3 rounded-2xl border-2 text-left transition ${d === 'adultos' ? 'border-yellow-400 bg-yellow-400/20' : 'border-white/10 bg-slate-900/40'}`;
     }
 
     function renderCategories() {
-      const grid = document.getElementById('categories-grid');
-      grid.innerHTML = catsByRegion[region].map(c => `
-        <button onclick="setCategory('${c.id}')" class="px-3 py-2 rounded-xl text-xs font-bold border transition ${c.id === selectedCategory ? 'border-yellow-400 bg-yellow-400/20 text-yellow-300' : 'border-white/10 bg-slate-900/50 text-slate-200'}">
-          ${c.label}
-        </button>
+      document.getElementById('categories-grid').innerHTML = catsByRegion[region].map(c => `
+        <button onclick="setCategory('${c.id}')" class="px-3 py-2 rounded-xl text-xs font-bold border transition ${c.id === selectedCategory ? 'border-yellow-400 bg-yellow-400/20 text-yellow-300' : 'border-white/10 bg-slate-900/50 text-slate-200'}">${c.label}</button>
       `).join('');
     }
-    function setCategory(cat) { selectedCategory = cat; renderCategories(); }
+    function setCategory(cat) { selectedCategory = cat; resetQueues(); renderCategories(); }
 
     function startGame(mode) {
-      if (mode === 'ruleta') { isRuletaMode = true; spinRuleta(); return; }
-      isRuletaMode = false; activeGameMode = mode; launchMode(mode);
+      participants.forEach(p => { p.score = 0; p.turns = 0; });
+      currentIdx = 0;
+      resetQueues();
+      if (mode === 'ruleta') { isRuletaMode = true; spinRuleta(); }
+      else { isRuletaMode = false; pendingGameMode = mode; showPauseScreen(); }
+    }
+
+    function restartMatch() {
+      participants.forEach(p => { p.score = 0; p.turns = 0; });
+      currentIdx = 0;
+      resetQueues();
+      if (isRuletaMode) spinRuleta();
+      else showPauseScreen();
+    }
+
+    function showPauseScreen() {
+      hideAll();
+      document.getElementById('active-turn-bar').classList.add('hidden');
+      const p = participants[currentIdx];
+      document.getElementById('pause-round-badge').innerText = `Rondas seguidas: ${totalRoundsPerPlayer} turnos`;
+      document.getElementById('pause-player-name').innerText = p.name;
+      document.getElementById('pause-game-label').innerText = `Próximo reto: ${modeLabels[pendingGameMode]}`;
+      document.getElementById('view-pause').classList.remove('hidden');
+    }
+
+    function beginCurrentTurn() {
+      activeGameMode = pendingGameMode;
+      participants[currentIdx].turns++;
+      launchMode(activeGameMode);
+    }
+
+    function advanceTurn() {
+      stopTimer();
+      // Check if all finished
+      const allDone = participants.every(p => p.turns >= totalRoundsPerPlayer);
+      if (allDone) { showGameOver(); return; }
+
+      // Keep same player/team until they finish all their consecutive rounds
+      if (participants[currentIdx].turns < totalRoundsPerPlayer) {
+        if (isRuletaMode) spinRuleta();
+        else { pendingGameMode = activeGameMode; launchNextConsecutive(); }
+      } else {
+        // Move to next player/team and show the pause screen
+        currentIdx = (currentIdx + 1) % participants.length;
+        if (isRuletaMode) spinRuleta();
+        else { pendingGameMode = activeGameMode; showPauseScreen(); }
+      }
+    }
+
+    function launchNextConsecutive() {
+      activeGameMode = pendingGameMode;
+      participants[currentIdx].turns++;
+      launchMode(activeGameMode);
+    }
+
+    function showGameOver() {
+      hideAll();
+      document.getElementById('active-turn-bar').classList.add('hidden');
+      const sorted = participants.slice().sort((a, b) => b.score - a.score);
+      const medals = ['🥇', '🥈', '🥉'];
+      document.getElementById('final-podium').innerHTML = sorted.map((p, i) => `
+        <div class="flex items-center justify-between px-5 py-3.5 rounded-2xl ${i === 0 ? 'bg-yellow-400/20 border-2 border-yellow-400' : 'bg-slate-900/70 border border-white/10'}">
+          <div class="flex items-center gap-3"><span class="text-2xl">${medals[i] || `#${i + 1}`}</span><span class="font-bold text-lg">${p.name}</span></div>
+          <span class="font-mono font-bold text-xl text-yellow-400">${p.score} pts</span>
+        </div>
+      `).join('');
+      document.getElementById('view-gameover').classList.remove('hidden');
+      playTone(660, 0.25); setTimeout(() => playTone(880, 0.35), 220);
     }
 
     function spinRuleta() {
-      const modes = [
-        { id: 'trivia', label: '❓ Trivia Clásica' },
-        { id: 'vf', label: '✅ Verdadero / Falso' },
-        { id: 'pasapalabra', label: '🔤 Pasapalabra' },
-        { id: 'ahorcado', label: '🪢 El Ahorcado' },
-        { id: 'sopa', label: '🔍 Sopa de Letras' }
-      ];
+      const modes = ['trivia', 'vf', 'pasapalabra', 'ahorcado', 'sopa'];
       const modal = document.getElementById('modal-ruleta');
       const disp = document.getElementById('ruleta-display');
       document.getElementById('ruleta-player').innerText = `Turno de: ${participants[currentIdx].name}`;
       modal.classList.remove('hidden');
       let ticks = 0;
       const iv = setInterval(() => {
-        disp.innerText = modes[Math.floor(Math.random() * modes.length)].label;
+        const pick = modes[Math.floor(Math.random() * modes.length)];
+        disp.innerText = modeLabels[pick];
         playTone(300 + ticks * 30, 0.06);
         ticks++;
         if (ticks >= 12) {
           clearInterval(iv);
-          const pick = modes[Math.floor(Math.random() * modes.length)];
-          disp.innerText = pick.label;
-          setTimeout(() => { modal.classList.add('hidden'); activeGameMode = pick.id; launchMode(pick.id); }, 450);
+          pendingGameMode = pick;
+          setTimeout(() => {
+            modal.classList.add('hidden');
+            if (participants[currentIdx].turns === 0) showPauseScreen();
+            else launchNextConsecutive();
+          }, 450);
         }
       }, 90);
     }
@@ -739,7 +983,9 @@
       document.getElementById('active-turn-bar').classList.remove('hidden');
       document.getElementById('btn-menu').classList.remove('hidden');
       document.getElementById('btn-restart').classList.remove('hidden');
-      document.getElementById('current-player-badge').innerText = participants[currentIdx].name;
+      const p = participants[currentIdx];
+      document.getElementById('current-player-badge').innerText = p.name;
+      document.getElementById('current-round-badge').innerText = `Ronda ${p.turns}/${totalRoundsPerPlayer}`;
       document.getElementById('current-mode-badge').innerText = label;
     }
 
@@ -752,23 +998,17 @@
       if (mode === 'sopa') { updateTurnBar('Sopa de Letras'); initSopa(); document.getElementById('view-sopa').classList.remove('hidden'); }
     }
 
-    function nextTurn() {
-      currentIdx = (currentIdx + 1) % participants.length;
-      if (isRuletaMode) spinRuleta();
-      else launchMode(activeGameMode);
-    }
-
     function filterCat(list) {
       if (selectedCategory === 'Todas') return list;
       const f = list.filter(x => x.cat === selectedCategory);
       return f.length ? f : list;
     }
 
-    // ---------- TRIVIA ----------
+    // ---------- TRIVIA (20s) ----------
     let curTrivia = null;
     function initTrivia() {
       const pool = filterCat(triviaBank[region][difficulty]);
-      curTrivia = pool[Math.floor(Math.random() * pool.length)];
+      curTrivia = nextFromQueue('trivia', pool);
       document.getElementById('trivia-cat').innerText = `${curTrivia.cat} • ${difficulty.toUpperCase()}`;
       document.getElementById('trivia-question').innerText = curTrivia.q;
       document.getElementById('trivia-feedback').innerText = '';
@@ -776,8 +1016,15 @@
       document.getElementById('trivia-options').innerHTML = curTrivia.opts.map((o, i) => `
         <button onclick="answerTrivia(${i})" id="t-opt-${i}" class="p-4 rounded-2xl bg-slate-900/70 hover:bg-blue-600/40 border border-white/15 font-semibold text-left transition">${String.fromCharCode(65 + i)}. ${o}</button>
       `).join('');
+      startTimer(20, () => {
+        document.getElementById('trivia-options').querySelectorAll('button').forEach(b => b.disabled = true);
+        document.getElementById(`t-opt-${curTrivia.a}`).classList.add('bg-green-600');
+        document.getElementById('trivia-feedback').innerHTML = `<span class="text-red-400">⏰ ¡Se acabó el tiempo! Era: ${curTrivia.opts[curTrivia.a]}</span>`;
+        document.getElementById('trivia-next-btn').classList.remove('hidden');
+      });
     }
     function answerTrivia(idx) {
+      stopTimer();
       document.getElementById('trivia-options').querySelectorAll('button').forEach(b => b.disabled = true);
       const fb = document.getElementById('trivia-feedback');
       if (idx === curTrivia.a) {
@@ -787,23 +1034,34 @@
       } else {
         document.getElementById(`t-opt-${idx}`).classList.add('bg-red-600');
         document.getElementById(`t-opt-${curTrivia.a}`).classList.add('bg-green-600');
-        fb.innerHTML = `<span class="text-red-400">Era: ${curTrivia.opts[curTrivia.a]}</span>`;
+        fb.innerHTML = `<span class="text-red-400">Incorrecto. Era: ${curTrivia.opts[curTrivia.a]}</span>`;
         playTone(220, 0.3, 'sawtooth');
       }
       document.getElementById('trivia-next-btn').classList.remove('hidden');
     }
 
-    // ---------- V/F ----------
+    // ---------- V/F (15s) ----------
     let curVF = null;
     function initVF() {
       const pool = filterCat(vfBank[region][difficulty]);
-      curVF = pool[Math.floor(Math.random() * pool.length)];
+      curVF = nextFromQueue('vf', pool);
       document.getElementById('vf-cat').innerText = `${curVF.cat} • ${difficulty.toUpperCase()}`;
       document.getElementById('vf-question').innerText = curVF.q;
       document.getElementById('vf-feedback').innerText = '';
       document.getElementById('vf-next-btn').classList.add('hidden');
+      document.getElementById('vf-btn-true').disabled = false;
+      document.getElementById('vf-btn-false').disabled = false;
+      startTimer(15, () => {
+        document.getElementById('vf-btn-true').disabled = true;
+        document.getElementById('vf-btn-false').disabled = true;
+        document.getElementById('vf-feedback').innerHTML = `<span class="text-red-400">⏰ ¡Tiempo agotado! Era ${curVF.a ? 'VERDADERO' : 'FALSO'}.</span>`;
+        document.getElementById('vf-next-btn').classList.remove('hidden');
+      });
     }
     function answerVF(val) {
+      stopTimer();
+      document.getElementById('vf-btn-true').disabled = true;
+      document.getElementById('vf-btn-false').disabled = true;
       const fb = document.getElementById('vf-feedback');
       if (val === curVF.a) {
         fb.innerHTML = `<span class="text-green-400">¡Correcto! +10 pts para ${participants[currentIdx].name} 🎉</span>`;
@@ -815,15 +1073,17 @@
       document.getElementById('vf-next-btn').classList.remove('hidden');
     }
 
-    // ---------- PASAPALABRA ----------
-    let roscoState = []; let roscoIdx = 0; let roscoTimerInt = null; let roscoSec = 120;
-    function normalize(s) { return s.toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g, '').trim(); }
+    // ---------- PASAPALABRA (120s) ----------
+    let roscoState = []; let roscoIdx = 0;
+    function normalize(s) { return s.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '').trim(); }
     function initRosco() {
-      roscoState = roscoBank[region].map(x => ({ ...x, status: 'pending' }));
-      roscoIdx = 0; roscoSec = 120; clearInterval(roscoTimerInt);
-      document.getElementById('rosco-timer').innerText = `${roscoSec}s`;
-      roscoTimerInt = setInterval(() => { roscoSec--; document.getElementById('rosco-timer').innerText = `${roscoSec}s`; if (roscoSec <= 0) clearInterval(roscoTimerInt); }, 1000);
+      roscoState = shuffle(roscoBank[region]).map(x => ({ ...x, status: 'pending' }));
+      roscoIdx = 0;
+      document.getElementById('rosco-feedback').innerText = '';
       renderRosco();
+      startTimer(120, () => {
+        document.getElementById('rosco-feedback').innerHTML = `<span class="text-red-400">⏰ ¡Se acabó el tiempo del Rosco!</span>`;
+      });
     }
     function renderRosco() {
       const box = document.getElementById('rosco-circle');
@@ -846,7 +1106,7 @@
     }
     function advanceRosco() {
       if (!roscoState.some(x => x.status === 'pending' || x.status === 'pass')) {
-        clearInterval(roscoTimerInt);
+        stopTimer();
         document.getElementById('rosco-feedback').innerHTML = `<span class="text-yellow-300">¡Rosco completado! 🎉</span>`;
         return;
       }
@@ -896,11 +1156,11 @@
     function mobilePass() { mIdx = (mIdx + 1) % roscoBank[region].length; renderMobileRosco(); }
     function mobileNextRestart() { mIdx = 0; mScore = 0; renderMobileRosco(); }
 
-    // ---------- AHORCADO ----------
+    // ---------- AHORCADO (45s) ----------
     let hmWord = ''; let hmGuessed = []; let hmWrong = 0;
     function initHangman() {
       const pool = filterCat(hangmanBank[region][difficulty]);
-      const pick = pool[Math.floor(Math.random() * pool.length)];
+      const pick = nextFromQueue('hangman', pool);
       hmWord = pick.word.toUpperCase(); hmGuessed = []; hmWrong = 0;
       document.getElementById('hangman-cat').innerText = pick.cat;
       document.getElementById('hangman-hint').innerText = `Pista: ${pick.hint}`;
@@ -912,6 +1172,11 @@
       document.getElementById('hangman-keyboard').innerHTML = 'ABCDEFGHIJKLMNÑOPQRSTUVWXYZ'.split('').map(l => `
         <button onclick="guessLetter('${l}')" id="hm-btn-${l}" class="w-9 h-9 rounded-lg bg-slate-800 hover:bg-blue-600 font-bold text-sm transition">${l}</button>
       `).join('');
+      startTimer(45, () => {
+        document.getElementById('hangman-keyboard').querySelectorAll('button').forEach(b => b.disabled = true);
+        document.getElementById('hangman-feedback').innerHTML = `<span class="text-red-400">⏰ ¡Se acabó el tiempo! Era: ${hmWord}</span>`;
+        document.getElementById('hangman-next-btn').classList.remove('hidden');
+      });
     }
     function renderHangman() {
       document.getElementById('hangman-word').innerHTML = hmWord.split('').map(l => `<span class="w-8 sm:w-10 border-b-4 border-yellow-400 text-center">${hmGuessed.includes(l) ? l : ''}</span>`).join('');
@@ -922,24 +1187,27 @@
       else { hmWrong++; if (btn) btn.classList.add('bg-red-600/60'); document.getElementById('hangman-wrong').innerText = hmWrong; if (hmWrong <= 6) document.getElementById(`hm-${hmWrong}`).classList.remove('hidden'); playTone(220, 0.18, 'sawtooth'); }
       renderHangman();
       if (hmWord.split('').every(ch => hmGuessed.includes(ch))) {
-        participants[currentIdx].score += 15;
+        stopTimer(); participants[currentIdx].score += 15;
+        document.getElementById('hangman-keyboard').querySelectorAll('button').forEach(b => b.disabled = true);
         document.getElementById('hangman-feedback').innerHTML = `<span class="text-green-400">¡Ganaste! +15 pts 🎉</span>`;
         document.getElementById('hangman-next-btn').classList.remove('hidden');
       } else if (hmWrong >= 6) {
+        stopTimer();
+        document.getElementById('hangman-keyboard').querySelectorAll('button').forEach(b => b.disabled = true);
         document.getElementById('hangman-feedback').innerHTML = `<span class="text-red-400">Perdiste. Era: ${hmWord}</span>`;
         document.getElementById('hangman-next-btn').classList.remove('hidden');
       }
     }
 
-    // ---------- SOPA ----------
-    let sopaSel = []; let sopaFound = [];
+    // ---------- SOPA (60s) ----------
+    let sopaSel = []; let sopaFound = []; let curSopaWords = [];
     function initSopa() {
       sopaSel = []; sopaFound = [];
-      const words = sopaBank[region];
+      curSopaWords = nextFromQueue('sopa', sopaSets[region]);
       const sz = 10;
       const grid = Array.from({ length: sz }, () => Array(sz).fill(''));
       const letters = 'ABCDEFGHIJKLMNOPQRSTUVWXYZ';
-      words.forEach((w, idx) => { for (let c = 0; c < w.length && c < sz; c++) grid[idx][c] = w[c]; });
+      curSopaWords.forEach((w, idx) => { for (let c = 0; c < w.length && c < sz; c++) grid[idx][c] = w[c]; });
       for (let r = 0; r < sz; r++) for (let c = 0; c < sz; c++) if (!grid[r][c]) grid[r][c] = letters[Math.floor(Math.random() * letters.length)];
       const el = document.getElementById('sopa-grid'); el.innerHTML = '';
       for (let r = 0; r < sz; r++) for (let c = 0; c < sz; c++) {
@@ -950,9 +1218,12 @@
         el.appendChild(d);
       }
       renderSopaWords(); document.getElementById('sopa-feedback').innerText = '';
+      startTimer(60, () => {
+        document.getElementById('sopa-feedback').innerHTML = `<span class="text-red-400">⏰ ¡Se acabó el tiempo!</span>`;
+      });
     }
     function renderSopaWords() {
-      document.getElementById('sopa-words-list').innerHTML = sopaBank[region].map(w => `
+      document.getElementById('sopa-words-list').innerHTML = curSopaWords.map(w => `
         <span class="px-3 py-1 rounded-full text-xs font-bold ${sopaFound.includes(w) ? 'bg-green-600 line-through text-white' : 'bg-slate-800 text-slate-200 border border-white/10'}">${w}</span>
       `).join('');
     }
@@ -960,12 +1231,16 @@
       if (el.classList.contains('found') || el.classList.contains('selected')) return;
       el.classList.add('selected'); sopaSel.push(el);
       const word = sopaSel.map(c => c.innerText).join('');
-      if (sopaBank[region].includes(word) && !sopaFound.includes(word)) {
+      if (curSopaWords.includes(word) && !sopaFound.includes(word)) {
         sopaFound.push(word);
         sopaSel.forEach(c => { c.classList.remove('selected'); c.classList.add('found'); });
         sopaSel = []; participants[currentIdx].score += 10;
         document.getElementById('sopa-feedback').innerText = `¡Encontraste ${word}! +10 pts`;
         playTone(700, 0.2); renderSopaWords();
+        if (sopaFound.length === curSopaWords.length) {
+          stopTimer();
+          document.getElementById('sopa-feedback').innerHTML = `<span class="text-yellow-300">¡Completaste toda la sopa! 🎉</span>`;
+        }
       }
     }
     function clearSopaSelection() { sopaSel.forEach(c => c.classList.remove('selected')); sopaSel = []; }
