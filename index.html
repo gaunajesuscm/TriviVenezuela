@@ -564,10 +564,25 @@
         <div id="mc-hm-keys" class="flex flex-wrap justify-center gap-1.5"></div>
       </div>
 
-      <!-- Sopa words & controls -->
+      <!-- Sopa words & live grid mirror -->
       <div id="mc-sopa-box" class="hidden space-y-3 text-center">
         <div id="mc-sopa-words" class="flex flex-wrap justify-center gap-1.5"></div>
+        <div class="flex justify-center overflow-x-auto pb-1">
+          <div id="mc-sopa-grid" class="grid grid-cols-12 gap-0.5 bg-slate-950/90 p-2 rounded-xl border border-white/15"></div>
+        </div>
         <button onclick="mobileSendAction('SOPANEXT')" class="w-full py-3 rounded-xl bg-yellow-400 text-slate-950 font-bold text-sm">Terminar turno de Sopa →</button>
+      </div>
+
+      <!-- Ready gate on mobile before starting timer -->
+      <div id="mc-ready-gate" class="hidden fixed inset-0 z-50 bg-slate-950/95 backdrop-blur-md flex items-center justify-center p-6">
+        <div class="glass rounded-3xl max-w-sm w-full p-7 text-center border-2 border-green-400 space-y-4">
+          <div class="text-5xl">📱⚡</div>
+          <h3 class="text-2xl font-display font-bold text-green-400">¡Teléfono Vinculado!</h3>
+          <p class="text-xs text-slate-300">El reloj de la pantalla esperará a que pulses comenzar para arrancar tus rondas.</p>
+          <button onclick="mobileConfirmReadyStart()" class="w-full py-4 rounded-2xl bg-gradient-to-r from-green-500 to-emerald-600 text-white font-display text-xl font-bold shadow-lg">
+            ▶ Listo, Comenzar Tiempo
+          </button>
+        </div>
       </div>
 
       <div id="mc-feedback" class="text-center text-sm font-bold min-h-[22px] text-cyan-300"></div>
@@ -1596,6 +1611,10 @@
       hideAll();
       document.getElementById('active-turn-bar').classList.add('hidden');
       const p = participants[currentIdx];
+      if (lastQrTeamIdx !== currentIdx) {
+        resetHostPeerForTurn();
+        lastQrTeamIdx = currentIdx;
+      }
       if (playMode === 'equipo' && (!p.activeQueue || p.activeQueue.length === 0 || p.turns === 0)) {
         prepareTeamQueue(p);
       }
@@ -1783,10 +1802,12 @@
       if (mode === 'pasapalabra') { updateTurnBar('Pasapalabra'); initRosco(); document.getElementById('view-pasapalabra').classList.remove('hidden'); }
       if (mode === 'ahorcado') { updateTurnBar('El Ahorcado'); initHangman(); document.getElementById('view-ahorcado').classList.remove('hidden'); }
       if (mode === 'sopa') { updateTurnBar('Sopa de Letras'); initSopa(); document.getElementById('view-sopa').classList.remove('hidden'); }
-      resetHostPeerForTurn();
+      // Keep the same QR room for ALL rounds of this team's turn so players don't re-scan
       if (autoQRForTurn) {
         autoQRForTurn = false;
-        setTimeout(() => openQRModal(true), 200);
+        setTimeout(() => openQRModal(false), 200);
+      } else {
+        broadcastGameStateToMobile();
       }
     }
 
@@ -2075,6 +2096,8 @@
     let mobilePeer = null;
     let mobileConn = null;
     let autoQRForTurn = false;
+    let lastQrTeamIdx = -1;
+    let waitingMobileReady = false;
 
     function buildCurrentGameSnapshot() {
       const p = participants[currentIdx] || { name: 'Jugador', score: 0 };
@@ -2113,6 +2136,12 @@
         snap.q = 'Encuentra estas palabras en la pantalla principal:';
         snap.sopaWords = curSopaWords;
         snap.sopaFound = sopaFound;
+        const cells = Array.from(document.querySelectorAll('#sopa-grid .word-cell'));
+        snap.sopaGrid = cells.map(el => ({
+          ch: el.innerText,
+          found: el.classList.contains('found'),
+          selected: el.classList.contains('selected')
+        }));
       }
       return snap;
     }
@@ -2149,8 +2178,15 @@
     }
 
     function openQRModal(forceNewRoom) {
-      if (forceNewRoom || !hostRoomId || !hostRoomId.includes(`-${activeGameMode}-`)) {
+      if (forceNewRoom || !hostRoomId) {
         resetHostPeerForTurn();
+      }
+      // Pause timer while player scans and gets ready on mobile
+      if (timerInterval && !isGamePaused) {
+        waitingMobileReady = true;
+        isGamePaused = true;
+        clearInterval(timerInterval);
+        timerInterval = null;
       }
       document.getElementById('modal-qr').classList.remove('hidden');
       const box = document.getElementById('qr-code-box');
@@ -2173,6 +2209,12 @@
             });
             conn.on('data', (msg) => {
               if (!msg) return;
+              if (msg.type === 'READY_START') {
+                waitingMobileReady = false;
+                if (isGamePaused) togglePauseGame();
+                broadcastGameStateToMobile();
+                return;
+              }
               if (msg.type === 'TRIVIA' && activeGameMode === 'trivia') {
                 answerTrivia(msg.value);
                 broadcastGameStateToMobile();
@@ -2230,6 +2272,8 @@
           mobileConn = mobilePeer.connect(remoteRoom);
           mobileConn.on('open', () => {
             if (st) st.innerHTML = '<span class="text-green-400">✅ ¡Conectado en vivo con la pantalla!</span>';
+            const gate = document.getElementById('mc-ready-gate');
+            if (gate) gate.classList.remove('hidden');
           });
           mobileConn.on('data', (msg) => {
             if (msg && msg.type === 'GAME_STATE' && msg.state) {
@@ -2301,7 +2345,19 @@
         document.getElementById('mc-sopa-words').innerHTML = words.map(w => `
           <span class="px-2.5 py-1 rounded-full text-xs font-bold ${found.includes(w) ? 'bg-green-600 line-through' : 'bg-slate-800 border border-white/10'}">${w}</span>
         `).join('');
+        const gridEl = document.getElementById('mc-sopa-grid');
+        if (gridEl && Array.isArray(snap.sopaGrid)) {
+          gridEl.innerHTML = snap.sopaGrid.map(cell => `
+            <div class="w-6 h-6 rounded flex items-center justify-center text-[10px] font-bold ${cell.found ? 'bg-green-600 text-white' : (cell.selected ? 'bg-yellow-400 text-slate-950' : 'bg-slate-800 text-slate-200')}">${cell.ch}</div>
+          `).join('');
+        }
       }
+    }
+
+    function mobileConfirmReadyStart() {
+      const gate = document.getElementById('mc-ready-gate');
+      if (gate) gate.classList.add('hidden');
+      mobileSendAction('READY_START', true);
     }
 
     function mobileSendAction(type, value) {
@@ -2452,7 +2508,7 @@
         sopaSel.forEach(c => { c.classList.remove('selected'); c.classList.add('found'); });
         sopaSel = []; participants[currentIdx].score += 10;
         document.getElementById('sopa-feedback').innerText = `¡Encontraste ${word}! +10 pts`;
-        playTone(700, 0.2); renderSopaWords();
+        playTone(700, 0.2); renderSopaWords(); broadcastGameStateToMobile();
         if (sopaFound.length === curSopaWords.length) {
           stopTimer();
           document.getElementById('sopa-feedback').innerHTML = `<span class="text-yellow-300">¡Completaste toda la sopa! 🎉</span>`;
