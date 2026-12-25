@@ -260,8 +260,9 @@
         <span id="current-round-badge" class="px-2.5 py-1 rounded-full bg-blue-600/50 text-xs font-bold"></span>
         <span id="current-mode-badge" class="px-2.5 py-1 rounded-full bg-white/10 text-xs font-semibold"></span>
       </div>
-      <div class="flex items-center gap-3">
+      <div class="flex items-center gap-2 sm:gap-3">
         <span id="global-timer" class="font-mono font-bold text-xl text-yellow-400">⏱ --s</span>
+        <button onclick="goToStep(3)" class="px-3 py-1.5 rounded-xl bg-blue-600/80 hover:bg-blue-500 text-xs font-bold transition">↩ Menú</button>
         <button onclick="advanceTurn()" class="px-3 py-1.5 rounded-xl bg-white/10 hover:bg-white/20 text-xs font-bold transition">Saltar →</button>
       </div>
     </div>
@@ -275,7 +276,11 @@
           <span class="text-xs text-slate-300">+10 puntos</span>
         </div>
       </div>
-      <h2 id="trivia-question" class="text-xl sm:text-2xl font-bold mb-6 leading-snug"></h2>
+      <div id="trivia-flag-box" class="hidden flex justify-center mb-5">
+        <img id="trivia-flag-img" src="" alt="Bandera" class="h-32 sm:h-40 rounded-xl shadow-2xl border-2 border-white/20 object-contain bg-slate-900/50" onerror="this.style.display='none'; document.getElementById('trivia-flag-emoji').classList.remove('hidden');" />
+        <span id="trivia-flag-emoji" class="hidden text-8xl sm:text-9xl leading-none"></span>
+      </div>
+      <h2 id="trivia-question" class="text-xl sm:text-2xl font-bold mb-6 leading-snug text-center sm:text-left"></h2>
       <div id="trivia-options" class="grid grid-cols-1 sm:grid-cols-2 gap-3"></div>
       <div id="trivia-feedback" class="mt-5 text-center font-bold text-lg min-h-[28px]"></div>
       <div class="mt-4 flex justify-end">
@@ -365,6 +370,7 @@
             <p class="text-xs sm:text-sm text-slate-300">Palabras en horizontal, vertical y diagonal • Haz clic en las letras en orden (+10 pts c/u)</p>
           </div>
           <div class="flex items-center gap-2">
+            <button onclick="goToStep(3)" class="px-4 py-2 rounded-xl bg-blue-600/80 hover:bg-blue-500 text-xs sm:text-sm font-bold">↩ Menú</button>
             <button onclick="clearSopaSelection()" class="px-4 py-2 rounded-xl bg-white/10 hover:bg-white/20 text-xs sm:text-sm font-bold">Limpiar selección</button>
             <button onclick="advanceTurn()" class="px-4 py-2 rounded-xl bg-yellow-400 hover:bg-yellow-300 text-slate-950 font-bold text-xs sm:text-sm">Terminar turno →</button>
           </div>
@@ -476,6 +482,7 @@
     function getItemSignature(item) {
       if (typeof item === 'string') return item;
       if (Array.isArray(item)) return item.join('|');
+      if (item && item.flag) return 'flag_' + item.flag;
       return item.q || item.word || JSON.stringify(item);
     }
     function clearUsedHistory() {
@@ -509,7 +516,9 @@
         { id: 'Deportes', label: '⚽ Deportes' },
         { id: 'Música', label: '🎧 Música' },
         { id: 'Cultura', label: '🌍 Cultura General' },
-        { id: 'Historia', label: '🗺️ Historia y Geo' }
+        { id: 'Historia', label: '🗺️ Historia y Geo' },
+        { id: 'Capitales', label: '🏛️ Capitales del Mundo' },
+        { id: 'Banderas', label: '🚩 Adivina la Bandera' }
       ]
     };
 
@@ -1222,6 +1231,18 @@
       document.getElementById('trivia-cat').innerText = `${curTrivia.cat} • ${difficulty.toUpperCase()}`;
       const remEl = document.getElementById('trivia-remaining');
       if (remEl) remEl.innerText = `Quedan ${getRemainingCount('trivia', pool)} sin usar`;
+      const flagBox = document.getElementById('trivia-flag-box');
+      const flagImg = document.getElementById('trivia-flag-img');
+      const flagEmoji = document.getElementById('trivia-flag-emoji');
+      if (curTrivia.flag) {
+        flagBox.classList.remove('hidden');
+        flagImg.style.display = 'block';
+        flagImg.src = `https://flagcdn.com/w320/${curTrivia.flag.toLowerCase()}.png`;
+        flagEmoji.innerText = curTrivia.emoji || '🏳️';
+        flagEmoji.classList.add('hidden');
+      } else {
+        flagBox.classList.add('hidden');
+      }
       document.getElementById('trivia-question').innerText = curTrivia.q;
       document.getElementById('trivia-feedback').innerText = '';
       document.getElementById('trivia-next-btn').classList.add('hidden');
@@ -1541,7 +1562,9 @@
         { url: 'intl_navidad.json', region: 'intl' },
         { url: 'intl_musica.json', region: 'intl' },
         { url: 'intl_cultura.json', region: 'intl' },
-        { url: 'intl_historia.json', region: 'intl' }
+        { url: 'intl_historia.json', region: 'intl' },
+        { url: 'intl_capitales.json', region: 'intl' },
+        { url: 'intl_banderas.json', region: 'intl' }
       ];
       for (const f of files) {
         try {
@@ -1551,11 +1574,12 @@
           if (!Array.isArray(data)) continue;
           // Merge into both familiar & adultos without duplicating existing question text
           ['adultos', 'familiar'].forEach(diff => {
-            const existing = new Set(triviaBank[f.region][diff].map(item => item.q));
+            const existing = new Set(triviaBank[f.region][diff].map(item => getItemSignature(item)));
             data.forEach(item => {
-              if (item && item.q && !existing.has(item.q)) {
+              const sig = getItemSignature(item);
+              if (item && item.q && !existing.has(sig)) {
                 triviaBank[f.region][diff].push(item);
-                existing.add(item.q);
+                existing.add(sig);
               }
             });
           });

@@ -1,0 +1,2563 @@
+[
+  {
+    "cat": "Banderas",
+    "q": "¿A qué país pertenece esta bandera?",
+    "flag": "af",
+    "emoji": "🇦🇫",
+    "opts": [
+      "Afganistán",
+      "Malaui",
+      "Palaos",
+      "Letonia"
+    ],
+    "a": 0
+  },
+  {
+    "cat": "Banderas",
+    "q": "¿A qué país pertenece esta bandera?",
+    "flag": "al",
+    "emoji": "🇦🇱",
+    "opts": [
+      "Venezuela",
+      "Argentina",
+      "Albania",
+      "Jordania"
+    ],
+    "a": 2
+  },
+  {
+    "cat": "Banderas",
+    "q": "¿A qué país pertenece esta bandera?",
+    "flag": "de",
+    "emoji": "🇩🇪",
+    "opts": [
+      "Senegal",
+      "Costa Rica",
+      "Nepal",
+      "Alemania"
+    ],
+    "a": 3
+  },
+  {
+    "cat": "Banderas",
+    "q": "¿A qué país pertenece esta bandera?",
+    "flag": "ad",
+    "emoji": "🇦🇩",
+    "opts": [
+      "Omán",
+      "Andorra",
+      "Malí",
+      "Dinamarca"
+    ],
+    "a": 1
+  },
+  {
+    "cat": "Banderas",
+    "q": "¿A qué país pertenece esta bandera?",
+    "flag": "ao",
+    "emoji": "🇦🇴",
+    "opts": [
+      "Eslovaquia",
+      "Bután",
+      "Brunéi",
+      "Angola"
+    ],
+    "a": 3
+  },
+  {
+    "cat": "Banderas",
+    "q": "¿A qué país pertenece esta bandera?",
+    "flag": "ag",
+    "emoji": "🇦🇬",
+    "opts": [
+      "Singapur",
+      "Antigua y Barbuda",
+      "Italia",
+      "San Cristóbal y Nieves"
+    ],
+    "a": 1
+  },
+  {
+    "cat": "Banderas",
+    "q": "¿A qué país pertenece esta bandera?",
+    "flag": "sa",
+    "emoji": "🇸🇦",
+    "opts": [
+      "Afganistán",
+      "India",
+      "Arabia Saudita",
+      "Irán"
+    ],
+    "a": 2
+  },
+  {
+    "cat": "Banderas",
+    "q": "¿A qué país pertenece esta bandera?",
+    "flag": "dz",
+    "emoji": "🇩🇿",
+    "opts": [
+      "Chipre",
+      "Micronesia",
+      "Sudán",
+      "Argelia"
+    ],
+    "a": 3
+  },
+  {
+    "cat": "Banderas",
+    "q": "¿A qué país pertenece esta bandera?",
+    "flag": "ar",
+    "emoji": "🇦🇷",
+    "opts": [
+      "Portugal",
+      "Dinamarca",
+      "Argentina",
+      "Nauru"
+    ],
+    "a": 2
+  },
+  {
+    "cat": "Banderas",
+    "q": "¿A qué país pertenece esta bandera?",
+    "flag": "am",
+    "emoji": "🇦🇲",
+    "opts": [
+      "Italia",
+      "Armenia",
+      "Camboya",
+      "Bosnia y Herzegovina"
+    ],
+    "a": 1
+  },
+  {
+    "cat": "Banderas",
+    "q": "¿A qué país pertenece esta bandera?",
+    "flag": "au",
+    "emoji": "🇦🇺",
+    "opts": [
+      "Brunéi",
+      "Polonia",
+      "Mónaco",
+      "Australia"
+    ],
+    "a": 3
+  },
+  {
+    "cat": "Banderas",
+    "q": "¿A qué país pertenece esta bandera?",
+    "flag": "at",
+    "emoji": "🇦🇹",
+    "opts": [
+      "Moldavia",
+      "Tanzania",
+      "Antigua y Barbuda",
+      "Austria"
+    ],
+    "a": 3
+  },
+  {
+    "cat": "Banderas",
+    "q": "¿A qué país pertenece esta bandera?",
+    "flag": "az",
+    "emoji": "🇦🇿",
+    "opts": [
+      "Mauricio",
+      "Níger",
+      "Baréin",
+      "Azerbaiyán"
+    ],
+    "a": 3
+  },
+  {
+    "cat": "Banderas",
+    "q": "¿A qué país pertenece esta bandera?",
+    "flag": "bs",
+    "emoji": "🇧🇸",
+    "opts": [
+      "Lituania",
+      "Azerbaiyán",
+      "Croacia",
+      "Bahamas"
+    ],
+    "a": 3
+  },
+  {
+    "cat": "Banderas",
+    "q": "¿A qué país pertenece esta bandera?",
+    "flag": "bd",
+    "emoji": "🇧🇩",
+    "opts": [
+      "Perú",
+      "Gabón",
+      "Bangladés",
+      "Turkmenistán"
+    ],
+    "a": 2
+  },
+  {
+    "cat": "Banderas",
+    "q": "¿A qué país pertenece esta bandera?",
+    "flag": "bb",
+    "emoji": "🇧🇧",
+    "opts": [
+      "Jamaica",
+      "Barbados",
+      "Alemania",
+      "Corea del Sur"
+    ],
+    "a": 1
+  },
+  {
+    "cat": "Banderas",
+    "q": "¿A qué país pertenece esta bandera?",
+    "flag": "bh",
+    "emoji": "🇧🇭",
+    "opts": [
+      "Bulgaria",
+      "Gambia",
+      "Baréin",
+      "Malí"
+    ],
+    "a": 2
+  },
+  {
+    "cat": "Banderas",
+    "q": "¿A qué país pertenece esta bandera?",
+    "flag": "be",
+    "emoji": "🇧🇪",
+    "opts": [
+      "Luxemburgo",
+      "Bélgica",
+      "Singapur",
+      "Bolivia"
+    ],
+    "a": 1
+  },
+  {
+    "cat": "Banderas",
+    "q": "¿A qué país pertenece esta bandera?",
+    "flag": "bz",
+    "emoji": "🇧🇿",
+    "opts": [
+      "Belice",
+      "Santo Tomé y Príncipe",
+      "India",
+      "República Dominicana"
+    ],
+    "a": 0
+  },
+  {
+    "cat": "Banderas",
+    "q": "¿A qué país pertenece esta bandera?",
+    "flag": "bj",
+    "emoji": "🇧🇯",
+    "opts": [
+      "Benín",
+      "Madagascar",
+      "Francia",
+      "Palestina"
+    ],
+    "a": 0
+  },
+  {
+    "cat": "Banderas",
+    "q": "¿A qué país pertenece esta bandera?",
+    "flag": "by",
+    "emoji": "🇧🇾",
+    "opts": [
+      "Palaos",
+      "Micronesia",
+      "Guinea Ecuatorial",
+      "Bielorrusia"
+    ],
+    "a": 3
+  },
+  {
+    "cat": "Banderas",
+    "q": "¿A qué país pertenece esta bandera?",
+    "flag": "mm",
+    "emoji": "🇲🇲",
+    "opts": [
+      "Uganda",
+      "Túnez",
+      "Emiratos Árabes Unidos",
+      "Birmania (Myanmar)"
+    ],
+    "a": 3
+  },
+  {
+    "cat": "Banderas",
+    "q": "¿A qué país pertenece esta bandera?",
+    "flag": "bo",
+    "emoji": "🇧🇴",
+    "opts": [
+      "India",
+      "Bolivia",
+      "Países Bajos",
+      "Georgia"
+    ],
+    "a": 1
+  },
+  {
+    "cat": "Banderas",
+    "q": "¿A qué país pertenece esta bandera?",
+    "flag": "ba",
+    "emoji": "🇧🇦",
+    "opts": [
+      "Afganistán",
+      "Ecuador",
+      "Bosnia y Herzegovina",
+      "San Cristóbal y Nieves"
+    ],
+    "a": 2
+  },
+  {
+    "cat": "Banderas",
+    "q": "¿A qué país pertenece esta bandera?",
+    "flag": "bw",
+    "emoji": "🇧🇼",
+    "opts": [
+      "Uganda",
+      "Botsuana",
+      "Siria",
+      "Camboya"
+    ],
+    "a": 1
+  },
+  {
+    "cat": "Banderas",
+    "q": "¿A qué país pertenece esta bandera?",
+    "flag": "br",
+    "emoji": "🇧🇷",
+    "opts": [
+      "Moldavia",
+      "Santa Lucía",
+      "San Vicente y las Granadinas",
+      "Brasil"
+    ],
+    "a": 3
+  },
+  {
+    "cat": "Banderas",
+    "q": "¿A qué país pertenece esta bandera?",
+    "flag": "bn",
+    "emoji": "🇧🇳",
+    "opts": [
+      "Kiribati",
+      "Maldivas",
+      "Yibuti",
+      "Brunéi"
+    ],
+    "a": 3
+  },
+  {
+    "cat": "Banderas",
+    "q": "¿A qué país pertenece esta bandera?",
+    "flag": "bg",
+    "emoji": "🇧🇬",
+    "opts": [
+      "Bulgaria",
+      "Jordania",
+      "Kuwait",
+      "República Checa"
+    ],
+    "a": 0
+  },
+  {
+    "cat": "Banderas",
+    "q": "¿A qué país pertenece esta bandera?",
+    "flag": "bf",
+    "emoji": "🇧🇫",
+    "opts": [
+      "Francia",
+      "Jamaica",
+      "Uzbekistán",
+      "Burkina Faso"
+    ],
+    "a": 3
+  },
+  {
+    "cat": "Banderas",
+    "q": "¿A qué país pertenece esta bandera?",
+    "flag": "bi",
+    "emoji": "🇧🇮",
+    "opts": [
+      "Burundi",
+      "Mónaco",
+      "Austria",
+      "Luxemburgo"
+    ],
+    "a": 0
+  },
+  {
+    "cat": "Banderas",
+    "q": "¿A qué país pertenece esta bandera?",
+    "flag": "bt",
+    "emoji": "🇧🇹",
+    "opts": [
+      "Bután",
+      "Bahamas",
+      "Perú",
+      "Paraguay"
+    ],
+    "a": 0
+  },
+  {
+    "cat": "Banderas",
+    "q": "¿A qué país pertenece esta bandera?",
+    "flag": "cv",
+    "emoji": "🇨🇻",
+    "opts": [
+      "Lesoto",
+      "Cabo Verde",
+      "Gambia",
+      "Haití"
+    ],
+    "a": 1
+  },
+  {
+    "cat": "Banderas",
+    "q": "¿A qué país pertenece esta bandera?",
+    "flag": "kh",
+    "emoji": "🇰🇭",
+    "opts": [
+      "Camboya",
+      "Benín",
+      "Eslovaquia",
+      "Bangladés"
+    ],
+    "a": 0
+  },
+  {
+    "cat": "Banderas",
+    "q": "¿A qué país pertenece esta bandera?",
+    "flag": "cm",
+    "emoji": "🇨🇲",
+    "opts": [
+      "Kenia",
+      "Senegal",
+      "Túnez",
+      "Camerún"
+    ],
+    "a": 3
+  },
+  {
+    "cat": "Banderas",
+    "q": "¿A qué país pertenece esta bandera?",
+    "flag": "ca",
+    "emoji": "🇨🇦",
+    "opts": [
+      "Camboya",
+      "Bulgaria",
+      "Guinea Ecuatorial",
+      "Canadá"
+    ],
+    "a": 3
+  },
+  {
+    "cat": "Banderas",
+    "q": "¿A qué país pertenece esta bandera?",
+    "flag": "qa",
+    "emoji": "🇶🇦",
+    "opts": [
+      "Catar",
+      "Bélgica",
+      "Brunéi",
+      "Timor Oriental"
+    ],
+    "a": 0
+  },
+  {
+    "cat": "Banderas",
+    "q": "¿A qué país pertenece esta bandera?",
+    "flag": "td",
+    "emoji": "🇹🇩",
+    "opts": [
+      "Chad",
+      "Malta",
+      "Catar",
+      "Armenia"
+    ],
+    "a": 0
+  },
+  {
+    "cat": "Banderas",
+    "q": "¿A qué país pertenece esta bandera?",
+    "flag": "cl",
+    "emoji": "🇨🇱",
+    "opts": [
+      "Puerto Rico",
+      "Tailandia",
+      "Kirguistán",
+      "Chile"
+    ],
+    "a": 3
+  },
+  {
+    "cat": "Banderas",
+    "q": "¿A qué país pertenece esta bandera?",
+    "flag": "cn",
+    "emoji": "🇨🇳",
+    "opts": [
+      "India",
+      "Macedonia del Norte",
+      "China",
+      "Chipre"
+    ],
+    "a": 2
+  },
+  {
+    "cat": "Banderas",
+    "q": "¿A qué país pertenece esta bandera?",
+    "flag": "cy",
+    "emoji": "🇨🇾",
+    "opts": [
+      "Turquía",
+      "Liberia",
+      "Chipre",
+      "San Vicente y las Granadinas"
+    ],
+    "a": 2
+  },
+  {
+    "cat": "Banderas",
+    "q": "¿A qué país pertenece esta bandera?",
+    "flag": "va",
+    "emoji": "🇻🇦",
+    "opts": [
+      "Luxemburgo",
+      "República del Congo",
+      "Mozambique",
+      "Ciudad del Vaticano"
+    ],
+    "a": 3
+  },
+  {
+    "cat": "Banderas",
+    "q": "¿A qué país pertenece esta bandera?",
+    "flag": "co",
+    "emoji": "🇨🇴",
+    "opts": [
+      "Botsuana",
+      "Afganistán",
+      "Colombia",
+      "Guinea"
+    ],
+    "a": 2
+  },
+  {
+    "cat": "Banderas",
+    "q": "¿A qué país pertenece esta bandera?",
+    "flag": "km",
+    "emoji": "🇰🇲",
+    "opts": [
+      "Moldavia",
+      "Comoras",
+      "Granada",
+      "Vanuatu"
+    ],
+    "a": 1
+  },
+  {
+    "cat": "Banderas",
+    "q": "¿A qué país pertenece esta bandera?",
+    "flag": "kp",
+    "emoji": "🇰🇵",
+    "opts": [
+      "Zimbabue",
+      "Corea del Norte",
+      "Ciudad del Vaticano",
+      "Tayikistán"
+    ],
+    "a": 1
+  },
+  {
+    "cat": "Banderas",
+    "q": "¿A qué país pertenece esta bandera?",
+    "flag": "kr",
+    "emoji": "🇰🇷",
+    "opts": [
+      "Corea del Sur",
+      "Lesoto",
+      "Mónaco",
+      "Dominica"
+    ],
+    "a": 0
+  },
+  {
+    "cat": "Banderas",
+    "q": "¿A qué país pertenece esta bandera?",
+    "flag": "cr",
+    "emoji": "🇨🇷",
+    "opts": [
+      "Kenia",
+      "Costa Rica",
+      "Alemania",
+      "Benín"
+    ],
+    "a": 1
+  },
+  {
+    "cat": "Banderas",
+    "q": "¿A qué país pertenece esta bandera?",
+    "flag": "ci",
+    "emoji": "🇨🇮",
+    "opts": [
+      "Gabón",
+      "Costa de Marfil",
+      "Israel",
+      "Dominica"
+    ],
+    "a": 1
+  },
+  {
+    "cat": "Banderas",
+    "q": "¿A qué país pertenece esta bandera?",
+    "flag": "hr",
+    "emoji": "🇭🇷",
+    "opts": [
+      "Perú",
+      "Tayikistán",
+      "Croacia",
+      "Belice"
+    ],
+    "a": 2
+  },
+  {
+    "cat": "Banderas",
+    "q": "¿A qué país pertenece esta bandera?",
+    "flag": "cu",
+    "emoji": "🇨🇺",
+    "opts": [
+      "Catar",
+      "Cuba",
+      "China",
+      "Corea del Norte"
+    ],
+    "a": 1
+  },
+  {
+    "cat": "Banderas",
+    "q": "¿A qué país pertenece esta bandera?",
+    "flag": "dk",
+    "emoji": "🇩🇰",
+    "opts": [
+      "Taiwán",
+      "Bután",
+      "Dinamarca",
+      "Letonia"
+    ],
+    "a": 2
+  },
+  {
+    "cat": "Banderas",
+    "q": "¿A qué país pertenece esta bandera?",
+    "flag": "dm",
+    "emoji": "🇩🇲",
+    "opts": [
+      "Kazajistán",
+      "Zambia",
+      "Dominica",
+      "Cuba"
+    ],
+    "a": 2
+  },
+  {
+    "cat": "Banderas",
+    "q": "¿A qué país pertenece esta bandera?",
+    "flag": "ec",
+    "emoji": "🇪🇨",
+    "opts": [
+      "Baréin",
+      "Ecuador",
+      "Samoa",
+      "Siria"
+    ],
+    "a": 1
+  },
+  {
+    "cat": "Banderas",
+    "q": "¿A qué país pertenece esta bandera?",
+    "flag": "eg",
+    "emoji": "🇪🇬",
+    "opts": [
+      "Egipto",
+      "Azerbaiyán",
+      "Panamá",
+      "Puerto Rico"
+    ],
+    "a": 0
+  },
+  {
+    "cat": "Banderas",
+    "q": "¿A qué país pertenece esta bandera?",
+    "flag": "sv",
+    "emoji": "🇸🇻",
+    "opts": [
+      "El Salvador",
+      "Singapur",
+      "Montenegro",
+      "Argentina"
+    ],
+    "a": 0
+  },
+  {
+    "cat": "Banderas",
+    "q": "¿A qué país pertenece esta bandera?",
+    "flag": "ae",
+    "emoji": "🇦🇪",
+    "opts": [
+      "Turkmenistán",
+      "Líbano",
+      "Emiratos Árabes Unidos",
+      "México"
+    ],
+    "a": 2
+  },
+  {
+    "cat": "Banderas",
+    "q": "¿A qué país pertenece esta bandera?",
+    "flag": "er",
+    "emoji": "🇪🇷",
+    "opts": [
+      "Tailandia",
+      "Gambia",
+      "Cabo Verde",
+      "Eritrea"
+    ],
+    "a": 3
+  },
+  {
+    "cat": "Banderas",
+    "q": "¿A qué país pertenece esta bandera?",
+    "flag": "sk",
+    "emoji": "🇸🇰",
+    "opts": [
+      "Eslovaquia",
+      "Indonesia",
+      "Haití",
+      "Guyana"
+    ],
+    "a": 0
+  },
+  {
+    "cat": "Banderas",
+    "q": "¿A qué país pertenece esta bandera?",
+    "flag": "si",
+    "emoji": "🇸🇮",
+    "opts": [
+      "Guinea Ecuatorial",
+      "Yibuti",
+      "Bélgica",
+      "Eslovenia"
+    ],
+    "a": 3
+  },
+  {
+    "cat": "Banderas",
+    "q": "¿A qué país pertenece esta bandera?",
+    "flag": "es",
+    "emoji": "🇪🇸",
+    "opts": [
+      "Paraguay",
+      "Ecuador",
+      "España",
+      "Sudáfrica"
+    ],
+    "a": 2
+  },
+  {
+    "cat": "Banderas",
+    "q": "¿A qué país pertenece esta bandera?",
+    "flag": "us",
+    "emoji": "🇺🇸",
+    "opts": [
+      "Estados Unidos",
+      "Argelia",
+      "Ecuador",
+      "Seychelles"
+    ],
+    "a": 0
+  },
+  {
+    "cat": "Banderas",
+    "q": "¿A qué país pertenece esta bandera?",
+    "flag": "ee",
+    "emoji": "🇪🇪",
+    "opts": [
+      "Pakistán",
+      "Níger",
+      "Estonia",
+      "Luxemburgo"
+    ],
+    "a": 2
+  },
+  {
+    "cat": "Banderas",
+    "q": "¿A qué país pertenece esta bandera?",
+    "flag": "et",
+    "emoji": "🇪🇹",
+    "opts": [
+      "Australia",
+      "Jordania",
+      "Tailandia",
+      "Etiopía"
+    ],
+    "a": 3
+  },
+  {
+    "cat": "Banderas",
+    "q": "¿A qué país pertenece esta bandera?",
+    "flag": "ph",
+    "emoji": "🇵🇭",
+    "opts": [
+      "Filipinas",
+      "Tayikistán",
+      "Malaui",
+      "Barbados"
+    ],
+    "a": 0
+  },
+  {
+    "cat": "Banderas",
+    "q": "¿A qué país pertenece esta bandera?",
+    "flag": "fi",
+    "emoji": "🇫🇮",
+    "opts": [
+      "Finlandia",
+      "Paraguay",
+      "Gabón",
+      "Puerto Rico"
+    ],
+    "a": 0
+  },
+  {
+    "cat": "Banderas",
+    "q": "¿A qué país pertenece esta bandera?",
+    "flag": "fj",
+    "emoji": "🇫🇯",
+    "opts": [
+      "Fiyi",
+      "Zambia",
+      "Sri Lanka",
+      "Singapur"
+    ],
+    "a": 0
+  },
+  {
+    "cat": "Banderas",
+    "q": "¿A qué país pertenece esta bandera?",
+    "flag": "fr",
+    "emoji": "🇫🇷",
+    "opts": [
+      "Somalia",
+      "Francia",
+      "Bahamas",
+      "Taiwán"
+    ],
+    "a": 1
+  },
+  {
+    "cat": "Banderas",
+    "q": "¿A qué país pertenece esta bandera?",
+    "flag": "ga",
+    "emoji": "🇬🇦",
+    "opts": [
+      "Gabón",
+      "Montenegro",
+      "Liechtenstein",
+      "Sudán"
+    ],
+    "a": 0
+  },
+  {
+    "cat": "Banderas",
+    "q": "¿A qué país pertenece esta bandera?",
+    "flag": "gm",
+    "emoji": "🇬🇲",
+    "opts": [
+      "Bután",
+      "Cabo Verde",
+      "Gambia",
+      "Georgia"
+    ],
+    "a": 2
+  },
+  {
+    "cat": "Banderas",
+    "q": "¿A qué país pertenece esta bandera?",
+    "flag": "ge",
+    "emoji": "🇬🇪",
+    "opts": [
+      "Guatemala",
+      "Sri Lanka",
+      "Georgia",
+      "El Salvador"
+    ],
+    "a": 2
+  },
+  {
+    "cat": "Banderas",
+    "q": "¿A qué país pertenece esta bandera?",
+    "flag": "gh",
+    "emoji": "🇬🇭",
+    "opts": [
+      "Vanuatu",
+      "Cabo Verde",
+      "Armenia",
+      "Ghana"
+    ],
+    "a": 3
+  },
+  {
+    "cat": "Banderas",
+    "q": "¿A qué país pertenece esta bandera?",
+    "flag": "gd",
+    "emoji": "🇬🇩",
+    "opts": [
+      "Líbano",
+      "Granada",
+      "Camerún",
+      "Somalia"
+    ],
+    "a": 1
+  },
+  {
+    "cat": "Banderas",
+    "q": "¿A qué país pertenece esta bandera?",
+    "flag": "gr",
+    "emoji": "🇬🇷",
+    "opts": [
+      "Costa Rica",
+      "Yemen",
+      "Hungría",
+      "Grecia"
+    ],
+    "a": 3
+  },
+  {
+    "cat": "Banderas",
+    "q": "¿A qué país pertenece esta bandera?",
+    "flag": "gt",
+    "emoji": "🇬🇹",
+    "opts": [
+      "Maldivas",
+      "Guatemala",
+      "Malí",
+      "Puerto Rico"
+    ],
+    "a": 1
+  },
+  {
+    "cat": "Banderas",
+    "q": "¿A qué país pertenece esta bandera?",
+    "flag": "gy",
+    "emoji": "🇬🇾",
+    "opts": [
+      "Kuwait",
+      "Eritrea",
+      "Kirguistán",
+      "Guyana"
+    ],
+    "a": 3
+  },
+  {
+    "cat": "Banderas",
+    "q": "¿A qué país pertenece esta bandera?",
+    "flag": "gn",
+    "emoji": "🇬🇳",
+    "opts": [
+      "Etiopía",
+      "Turkmenistán",
+      "Guinea",
+      "Uruguay"
+    ],
+    "a": 2
+  },
+  {
+    "cat": "Banderas",
+    "q": "¿A qué país pertenece esta bandera?",
+    "flag": "gq",
+    "emoji": "🇬🇶",
+    "opts": [
+      "Georgia",
+      "Guinea Ecuatorial",
+      "Dinamarca",
+      "Vanuatu"
+    ],
+    "a": 1
+  },
+  {
+    "cat": "Banderas",
+    "q": "¿A qué país pertenece esta bandera?",
+    "flag": "gw",
+    "emoji": "🇬🇼",
+    "opts": [
+      "Costa Rica",
+      "Tuvalu",
+      "Guinea-Bisáu",
+      "Eslovaquia"
+    ],
+    "a": 2
+  },
+  {
+    "cat": "Banderas",
+    "q": "¿A qué país pertenece esta bandera?",
+    "flag": "ht",
+    "emoji": "🇭🇹",
+    "opts": [
+      "Mónaco",
+      "México",
+      "Haití",
+      "Australia"
+    ],
+    "a": 2
+  },
+  {
+    "cat": "Banderas",
+    "q": "¿A qué país pertenece esta bandera?",
+    "flag": "hn",
+    "emoji": "🇭🇳",
+    "opts": [
+      "Honduras",
+      "Sierra Leona",
+      "Bosnia y Herzegovina",
+      "Timor Oriental"
+    ],
+    "a": 0
+  },
+  {
+    "cat": "Banderas",
+    "q": "¿A qué país pertenece esta bandera?",
+    "flag": "hu",
+    "emoji": "🇭🇺",
+    "opts": [
+      "Islas Salomón",
+      "Togo",
+      "Bélgica",
+      "Hungría"
+    ],
+    "a": 3
+  },
+  {
+    "cat": "Banderas",
+    "q": "¿A qué país pertenece esta bandera?",
+    "flag": "in",
+    "emoji": "🇮🇳",
+    "opts": [
+      "Madagascar",
+      "Indonesia",
+      "India",
+      "Venezuela"
+    ],
+    "a": 2
+  },
+  {
+    "cat": "Banderas",
+    "q": "¿A qué país pertenece esta bandera?",
+    "flag": "id",
+    "emoji": "🇮🇩",
+    "opts": [
+      "Bangladés",
+      "Indonesia",
+      "Bután",
+      "Trinidad y Tobago"
+    ],
+    "a": 1
+  },
+  {
+    "cat": "Banderas",
+    "q": "¿A qué país pertenece esta bandera?",
+    "flag": "iq",
+    "emoji": "🇮🇶",
+    "opts": [
+      "República Democrática del Congo",
+      "Indonesia",
+      "Irak",
+      "Eslovenia"
+    ],
+    "a": 2
+  },
+  {
+    "cat": "Banderas",
+    "q": "¿A qué país pertenece esta bandera?",
+    "flag": "ir",
+    "emoji": "🇮🇷",
+    "opts": [
+      "Andorra",
+      "Irán",
+      "Guatemala",
+      "Tailandia"
+    ],
+    "a": 1
+  },
+  {
+    "cat": "Banderas",
+    "q": "¿A qué país pertenece esta bandera?",
+    "flag": "ie",
+    "emoji": "🇮🇪",
+    "opts": [
+      "Grecia",
+      "Irlanda",
+      "Micronesia",
+      "Namibia"
+    ],
+    "a": 1
+  },
+  {
+    "cat": "Banderas",
+    "q": "¿A qué país pertenece esta bandera?",
+    "flag": "is",
+    "emoji": "🇮🇸",
+    "opts": [
+      "Alemania",
+      "Georgia",
+      "Islandia",
+      "Liberia"
+    ],
+    "a": 2
+  },
+  {
+    "cat": "Banderas",
+    "q": "¿A qué país pertenece esta bandera?",
+    "flag": "mh",
+    "emoji": "🇲🇭",
+    "opts": [
+      "Kirguistán",
+      "Islas Marshall",
+      "Liechtenstein",
+      "Senegal"
+    ],
+    "a": 1
+  },
+  {
+    "cat": "Banderas",
+    "q": "¿A qué país pertenece esta bandera?",
+    "flag": "sb",
+    "emoji": "🇸🇧",
+    "opts": [
+      "Islas Salomón",
+      "Bangladés",
+      "Angola",
+      "Bélgica"
+    ],
+    "a": 0
+  },
+  {
+    "cat": "Banderas",
+    "q": "¿A qué país pertenece esta bandera?",
+    "flag": "il",
+    "emoji": "🇮🇱",
+    "opts": [
+      "Angola",
+      "Israel",
+      "Camerún",
+      "Singapur"
+    ],
+    "a": 1
+  },
+  {
+    "cat": "Banderas",
+    "q": "¿A qué país pertenece esta bandera?",
+    "flag": "it",
+    "emoji": "🇮🇹",
+    "opts": [
+      "Rusia",
+      "Bulgaria",
+      "Angola",
+      "Italia"
+    ],
+    "a": 3
+  },
+  {
+    "cat": "Banderas",
+    "q": "¿A qué país pertenece esta bandera?",
+    "flag": "jm",
+    "emoji": "🇯🇲",
+    "opts": [
+      "Samoa",
+      "Chipre",
+      "Yemen",
+      "Jamaica"
+    ],
+    "a": 3
+  },
+  {
+    "cat": "Banderas",
+    "q": "¿A qué país pertenece esta bandera?",
+    "flag": "jp",
+    "emoji": "🇯🇵",
+    "opts": [
+      "Kiribati",
+      "Mauritania",
+      "Japón",
+      "Armenia"
+    ],
+    "a": 2
+  },
+  {
+    "cat": "Banderas",
+    "q": "¿A qué país pertenece esta bandera?",
+    "flag": "jo",
+    "emoji": "🇯🇴",
+    "opts": [
+      "Nigeria",
+      "Hungría",
+      "Palaos",
+      "Jordania"
+    ],
+    "a": 3
+  },
+  {
+    "cat": "Banderas",
+    "q": "¿A qué país pertenece esta bandera?",
+    "flag": "kz",
+    "emoji": "🇰🇿",
+    "opts": [
+      "Libia",
+      "Túnez",
+      "Kazajistán",
+      "Madagascar"
+    ],
+    "a": 2
+  },
+  {
+    "cat": "Banderas",
+    "q": "¿A qué país pertenece esta bandera?",
+    "flag": "ke",
+    "emoji": "🇰🇪",
+    "opts": [
+      "Etiopía",
+      "Japón",
+      "Kenia",
+      "Libia"
+    ],
+    "a": 2
+  },
+  {
+    "cat": "Banderas",
+    "q": "¿A qué país pertenece esta bandera?",
+    "flag": "kg",
+    "emoji": "🇰🇬",
+    "opts": [
+      "Kirguistán",
+      "Filipinas",
+      "Croacia",
+      "Argelia"
+    ],
+    "a": 0
+  },
+  {
+    "cat": "Banderas",
+    "q": "¿A qué país pertenece esta bandera?",
+    "flag": "ki",
+    "emoji": "🇰🇮",
+    "opts": [
+      "Kiribati",
+      "Sierra Leona",
+      "Honduras",
+      "Albania"
+    ],
+    "a": 0
+  },
+  {
+    "cat": "Banderas",
+    "q": "¿A qué país pertenece esta bandera?",
+    "flag": "kw",
+    "emoji": "🇰🇼",
+    "opts": [
+      "Letonia",
+      "Hungría",
+      "Kuwait",
+      "Comoras"
+    ],
+    "a": 2
+  },
+  {
+    "cat": "Banderas",
+    "q": "¿A qué país pertenece esta bandera?",
+    "flag": "la",
+    "emoji": "🇱🇦",
+    "opts": [
+      "Laos",
+      "Maldivas",
+      "Nicaragua",
+      "Brasil"
+    ],
+    "a": 0
+  },
+  {
+    "cat": "Banderas",
+    "q": "¿A qué país pertenece esta bandera?",
+    "flag": "ls",
+    "emoji": "🇱🇸",
+    "opts": [
+      "Austria",
+      "Filipinas",
+      "Lesoto",
+      "Rusia"
+    ],
+    "a": 2
+  },
+  {
+    "cat": "Banderas",
+    "q": "¿A qué país pertenece esta bandera?",
+    "flag": "lv",
+    "emoji": "🇱🇻",
+    "opts": [
+      "Nueva Zelanda",
+      "Australia",
+      "Letonia",
+      "Malta"
+    ],
+    "a": 2
+  },
+  {
+    "cat": "Banderas",
+    "q": "¿A qué país pertenece esta bandera?",
+    "flag": "lb",
+    "emoji": "🇱🇧",
+    "opts": [
+      "Antigua y Barbuda",
+      "Montenegro",
+      "Islas Marshall",
+      "Líbano"
+    ],
+    "a": 3
+  },
+  {
+    "cat": "Banderas",
+    "q": "¿A qué país pertenece esta bandera?",
+    "flag": "lr",
+    "emoji": "🇱🇷",
+    "opts": [
+      "Liberia",
+      "Senegal",
+      "Ruanda",
+      "Túnez"
+    ],
+    "a": 0
+  },
+  {
+    "cat": "Banderas",
+    "q": "¿A qué país pertenece esta bandera?",
+    "flag": "ly",
+    "emoji": "🇱🇾",
+    "opts": [
+      "Cuba",
+      "Dominica",
+      "Uzbekistán",
+      "Libia"
+    ],
+    "a": 3
+  },
+  {
+    "cat": "Banderas",
+    "q": "¿A qué país pertenece esta bandera?",
+    "flag": "li",
+    "emoji": "🇱🇮",
+    "opts": [
+      "Brasil",
+      "Tanzania",
+      "Nauru",
+      "Liechtenstein"
+    ],
+    "a": 3
+  },
+  {
+    "cat": "Banderas",
+    "q": "¿A qué país pertenece esta bandera?",
+    "flag": "lt",
+    "emoji": "🇱🇹",
+    "opts": [
+      "Lituania",
+      "Canadá",
+      "Bután",
+      "Puerto Rico"
+    ],
+    "a": 0
+  },
+  {
+    "cat": "Banderas",
+    "q": "¿A qué país pertenece esta bandera?",
+    "flag": "lu",
+    "emoji": "🇱🇺",
+    "opts": [
+      "Antigua y Barbuda",
+      "Libia",
+      "Suecia",
+      "Luxemburgo"
+    ],
+    "a": 3
+  },
+  {
+    "cat": "Banderas",
+    "q": "¿A qué país pertenece esta bandera?",
+    "flag": "mk",
+    "emoji": "🇲🇰",
+    "opts": [
+      "Macedonia del Norte",
+      "India",
+      "Perú",
+      "Gabón"
+    ],
+    "a": 0
+  },
+  {
+    "cat": "Banderas",
+    "q": "¿A qué país pertenece esta bandera?",
+    "flag": "mg",
+    "emoji": "🇲🇬",
+    "opts": [
+      "España",
+      "Botsuana",
+      "Irlanda",
+      "Madagascar"
+    ],
+    "a": 3
+  },
+  {
+    "cat": "Banderas",
+    "q": "¿A qué país pertenece esta bandera?",
+    "flag": "my",
+    "emoji": "🇲🇾",
+    "opts": [
+      "Indonesia",
+      "Chile",
+      "Países Bajos",
+      "Malasia"
+    ],
+    "a": 3
+  },
+  {
+    "cat": "Banderas",
+    "q": "¿A qué país pertenece esta bandera?",
+    "flag": "mw",
+    "emoji": "🇲🇼",
+    "opts": [
+      "Bosnia y Herzegovina",
+      "Polonia",
+      "Malaui",
+      "Ucrania"
+    ],
+    "a": 2
+  },
+  {
+    "cat": "Banderas",
+    "q": "¿A qué país pertenece esta bandera?",
+    "flag": "mv",
+    "emoji": "🇲🇻",
+    "opts": [
+      "México",
+      "Taiwán",
+      "Maldivas",
+      "Tanzania"
+    ],
+    "a": 2
+  },
+  {
+    "cat": "Banderas",
+    "q": "¿A qué país pertenece esta bandera?",
+    "flag": "ml",
+    "emoji": "🇲🇱",
+    "opts": [
+      "Vietnam",
+      "Liechtenstein",
+      "Eslovenia",
+      "Malí"
+    ],
+    "a": 3
+  },
+  {
+    "cat": "Banderas",
+    "q": "¿A qué país pertenece esta bandera?",
+    "flag": "mt",
+    "emoji": "🇲🇹",
+    "opts": [
+      "Malta",
+      "Sudán",
+      "República del Congo",
+      "Arabia Saudita"
+    ],
+    "a": 0
+  },
+  {
+    "cat": "Banderas",
+    "q": "¿A qué país pertenece esta bandera?",
+    "flag": "ma",
+    "emoji": "🇲🇦",
+    "opts": [
+      "Marruecos",
+      "Trinidad y Tobago",
+      "Hungría",
+      "Tuvalu"
+    ],
+    "a": 0
+  },
+  {
+    "cat": "Banderas",
+    "q": "¿A qué país pertenece esta bandera?",
+    "flag": "mu",
+    "emoji": "🇲🇺",
+    "opts": [
+      "Guinea Ecuatorial",
+      "Arabia Saudita",
+      "Mauricio",
+      "Vietnam"
+    ],
+    "a": 2
+  },
+  {
+    "cat": "Banderas",
+    "q": "¿A qué país pertenece esta bandera?",
+    "flag": "mr",
+    "emoji": "🇲🇷",
+    "opts": [
+      "Mauritania",
+      "Eslovenia",
+      "Mónaco",
+      "Pakistán"
+    ],
+    "a": 0
+  },
+  {
+    "cat": "Banderas",
+    "q": "¿A qué país pertenece esta bandera?",
+    "flag": "mx",
+    "emoji": "🇲🇽",
+    "opts": [
+      "México",
+      "Kuwait",
+      "Barbados",
+      "Austria"
+    ],
+    "a": 0
+  },
+  {
+    "cat": "Banderas",
+    "q": "¿A qué país pertenece esta bandera?",
+    "flag": "fm",
+    "emoji": "🇫🇲",
+    "opts": [
+      "Micronesia",
+      "Guinea-Bisáu",
+      "Alemania",
+      "Cabo Verde"
+    ],
+    "a": 0
+  },
+  {
+    "cat": "Banderas",
+    "q": "¿A qué país pertenece esta bandera?",
+    "flag": "md",
+    "emoji": "🇲🇩",
+    "opts": [
+      "Moldavia",
+      "Brunéi",
+      "Papúa Nueva Guinea",
+      "Bahamas"
+    ],
+    "a": 0
+  },
+  {
+    "cat": "Banderas",
+    "q": "¿A qué país pertenece esta bandera?",
+    "flag": "mc",
+    "emoji": "🇲🇨",
+    "opts": [
+      "Islas Salomón",
+      "Costa Rica",
+      "Mónaco",
+      "Laos"
+    ],
+    "a": 2
+  },
+  {
+    "cat": "Banderas",
+    "q": "¿A qué país pertenece esta bandera?",
+    "flag": "mn",
+    "emoji": "🇲🇳",
+    "opts": [
+      "Dinamarca",
+      "Uganda",
+      "Sri Lanka",
+      "Mongolia"
+    ],
+    "a": 3
+  },
+  {
+    "cat": "Banderas",
+    "q": "¿A qué país pertenece esta bandera?",
+    "flag": "me",
+    "emoji": "🇲🇪",
+    "opts": [
+      "Líbano",
+      "Montenegro",
+      "Timor Oriental",
+      "Moldavia"
+    ],
+    "a": 1
+  },
+  {
+    "cat": "Banderas",
+    "q": "¿A qué país pertenece esta bandera?",
+    "flag": "mz",
+    "emoji": "🇲🇿",
+    "opts": [
+      "Tayikistán",
+      "Botsuana",
+      "Rumania",
+      "Mozambique"
+    ],
+    "a": 3
+  },
+  {
+    "cat": "Banderas",
+    "q": "¿A qué país pertenece esta bandera?",
+    "flag": "na",
+    "emoji": "🇳🇦",
+    "opts": [
+      "Namibia",
+      "Corea del Sur",
+      "Botsuana",
+      "Cuba"
+    ],
+    "a": 0
+  },
+  {
+    "cat": "Banderas",
+    "q": "¿A qué país pertenece esta bandera?",
+    "flag": "nr",
+    "emoji": "🇳🇷",
+    "opts": [
+      "Nauru",
+      "Antigua y Barbuda",
+      "Mauritania",
+      "Australia"
+    ],
+    "a": 0
+  },
+  {
+    "cat": "Banderas",
+    "q": "¿A qué país pertenece esta bandera?",
+    "flag": "np",
+    "emoji": "🇳🇵",
+    "opts": [
+      "Perú",
+      "Libia",
+      "Zimbabue",
+      "Nepal"
+    ],
+    "a": 3
+  },
+  {
+    "cat": "Banderas",
+    "q": "¿A qué país pertenece esta bandera?",
+    "flag": "ni",
+    "emoji": "🇳🇮",
+    "opts": [
+      "Egipto",
+      "Eslovaquia",
+      "Nicaragua",
+      "Gabón"
+    ],
+    "a": 2
+  },
+  {
+    "cat": "Banderas",
+    "q": "¿A qué país pertenece esta bandera?",
+    "flag": "ne",
+    "emoji": "🇳🇪",
+    "opts": [
+      "Indonesia",
+      "Irak",
+      "Níger",
+      "Líbano"
+    ],
+    "a": 2
+  },
+  {
+    "cat": "Banderas",
+    "q": "¿A qué país pertenece esta bandera?",
+    "flag": "ng",
+    "emoji": "🇳🇬",
+    "opts": [
+      "Jordania",
+      "Nigeria",
+      "Bután",
+      "Vietnam"
+    ],
+    "a": 1
+  },
+  {
+    "cat": "Banderas",
+    "q": "¿A qué país pertenece esta bandera?",
+    "flag": "no",
+    "emoji": "🇳🇴",
+    "opts": [
+      "Tuvalu",
+      "Dinamarca",
+      "Maldivas",
+      "Noruega"
+    ],
+    "a": 3
+  },
+  {
+    "cat": "Banderas",
+    "q": "¿A qué país pertenece esta bandera?",
+    "flag": "nz",
+    "emoji": "🇳🇿",
+    "opts": [
+      "Cabo Verde",
+      "Belice",
+      "Nueva Zelanda",
+      "Sri Lanka"
+    ],
+    "a": 2
+  },
+  {
+    "cat": "Banderas",
+    "q": "¿A qué país pertenece esta bandera?",
+    "flag": "om",
+    "emoji": "🇴🇲",
+    "opts": [
+      "Omán",
+      "Kazajistán",
+      "Sierra Leona",
+      "Estonia"
+    ],
+    "a": 0
+  },
+  {
+    "cat": "Banderas",
+    "q": "¿A qué país pertenece esta bandera?",
+    "flag": "nl",
+    "emoji": "🇳🇱",
+    "opts": [
+      "Kazajistán",
+      "Portugal",
+      "Armenia",
+      "Países Bajos"
+    ],
+    "a": 3
+  },
+  {
+    "cat": "Banderas",
+    "q": "¿A qué país pertenece esta bandera?",
+    "flag": "pk",
+    "emoji": "🇵🇰",
+    "opts": [
+      "Fiyi",
+      "Pakistán",
+      "Brunéi",
+      "Irán"
+    ],
+    "a": 1
+  },
+  {
+    "cat": "Banderas",
+    "q": "¿A qué país pertenece esta bandera?",
+    "flag": "pw",
+    "emoji": "🇵🇼",
+    "opts": [
+      "Australia",
+      "Dinamarca",
+      "Palaos",
+      "Benín"
+    ],
+    "a": 2
+  },
+  {
+    "cat": "Banderas",
+    "q": "¿A qué país pertenece esta bandera?",
+    "flag": "ps",
+    "emoji": "🇵🇸",
+    "opts": [
+      "Ciudad del Vaticano",
+      "Palestina",
+      "Afganistán",
+      "Italia"
+    ],
+    "a": 1
+  },
+  {
+    "cat": "Banderas",
+    "q": "¿A qué país pertenece esta bandera?",
+    "flag": "pa",
+    "emoji": "🇵🇦",
+    "opts": [
+      "Turquía",
+      "Kenia",
+      "Panamá",
+      "Afganistán"
+    ],
+    "a": 2
+  },
+  {
+    "cat": "Banderas",
+    "q": "¿A qué país pertenece esta bandera?",
+    "flag": "pg",
+    "emoji": "🇵🇬",
+    "opts": [
+      "Catar",
+      "Papúa Nueva Guinea",
+      "Palestina",
+      "San Cristóbal y Nieves"
+    ],
+    "a": 1
+  },
+  {
+    "cat": "Banderas",
+    "q": "¿A qué país pertenece esta bandera?",
+    "flag": "py",
+    "emoji": "🇵🇾",
+    "opts": [
+      "Burundi",
+      "Paraguay",
+      "República Checa",
+      "Guyana"
+    ],
+    "a": 1
+  },
+  {
+    "cat": "Banderas",
+    "q": "¿A qué país pertenece esta bandera?",
+    "flag": "pe",
+    "emoji": "🇵🇪",
+    "opts": [
+      "Libia",
+      "Noruega",
+      "Perú",
+      "Emiratos Árabes Unidos"
+    ],
+    "a": 2
+  },
+  {
+    "cat": "Banderas",
+    "q": "¿A qué país pertenece esta bandera?",
+    "flag": "pl",
+    "emoji": "🇵🇱",
+    "opts": [
+      "Polonia",
+      "Burundi",
+      "Camerún",
+      "Uruguay"
+    ],
+    "a": 0
+  },
+  {
+    "cat": "Banderas",
+    "q": "¿A qué país pertenece esta bandera?",
+    "flag": "pt",
+    "emoji": "🇵🇹",
+    "opts": [
+      "Países Bajos",
+      "Tonga",
+      "Eritrea",
+      "Portugal"
+    ],
+    "a": 3
+  },
+  {
+    "cat": "Banderas",
+    "q": "¿A qué país pertenece esta bandera?",
+    "flag": "pr",
+    "emoji": "🇵🇷",
+    "opts": [
+      "Namibia",
+      "Micronesia",
+      "Palestina",
+      "Puerto Rico"
+    ],
+    "a": 3
+  },
+  {
+    "cat": "Banderas",
+    "q": "¿A qué país pertenece esta bandera?",
+    "flag": "gb",
+    "emoji": "🇬🇧",
+    "opts": [
+      "Reino Unido",
+      "Andorra",
+      "Turkmenistán",
+      "Jordania"
+    ],
+    "a": 0
+  },
+  {
+    "cat": "Banderas",
+    "q": "¿A qué país pertenece esta bandera?",
+    "flag": "cf",
+    "emoji": "🇨🇫",
+    "opts": [
+      "República Centroafricana",
+      "Lesoto",
+      "Países Bajos",
+      "Tayikistán"
+    ],
+    "a": 0
+  },
+  {
+    "cat": "Banderas",
+    "q": "¿A qué país pertenece esta bandera?",
+    "flag": "cz",
+    "emoji": "🇨🇿",
+    "opts": [
+      "Francia",
+      "Yibuti",
+      "Catar",
+      "República Checa"
+    ],
+    "a": 3
+  },
+  {
+    "cat": "Banderas",
+    "q": "¿A qué país pertenece esta bandera?",
+    "flag": "cg",
+    "emoji": "🇨🇬",
+    "opts": [
+      "Belice",
+      "República del Congo",
+      "Trinidad y Tobago",
+      "Singapur"
+    ],
+    "a": 1
+  },
+  {
+    "cat": "Banderas",
+    "q": "¿A qué país pertenece esta bandera?",
+    "flag": "cd",
+    "emoji": "🇨🇩",
+    "opts": [
+      "Hungría",
+      "Uruguay",
+      "Francia",
+      "República Democrática del Congo"
+    ],
+    "a": 3
+  },
+  {
+    "cat": "Banderas",
+    "q": "¿A qué país pertenece esta bandera?",
+    "flag": "do",
+    "emoji": "🇩🇴",
+    "opts": [
+      "Granada",
+      "Vietnam",
+      "Australia",
+      "República Dominicana"
+    ],
+    "a": 3
+  },
+  {
+    "cat": "Banderas",
+    "q": "¿A qué país pertenece esta bandera?",
+    "flag": "rw",
+    "emoji": "🇷🇼",
+    "opts": [
+      "Ruanda",
+      "España",
+      "Letonia",
+      "Santa Lucía"
+    ],
+    "a": 0
+  },
+  {
+    "cat": "Banderas",
+    "q": "¿A qué país pertenece esta bandera?",
+    "flag": "ro",
+    "emoji": "🇷🇴",
+    "opts": [
+      "Islas Salomón",
+      "Guatemala",
+      "Antigua y Barbuda",
+      "Rumania"
+    ],
+    "a": 3
+  },
+  {
+    "cat": "Banderas",
+    "q": "¿A qué país pertenece esta bandera?",
+    "flag": "ru",
+    "emoji": "🇷🇺",
+    "opts": [
+      "Rusia",
+      "Lituania",
+      "República Checa",
+      "Alemania"
+    ],
+    "a": 0
+  },
+  {
+    "cat": "Banderas",
+    "q": "¿A qué país pertenece esta bandera?",
+    "flag": "ws",
+    "emoji": "🇼🇸",
+    "opts": [
+      "Eslovaquia",
+      "Samoa",
+      "Gambia",
+      "Togo"
+    ],
+    "a": 1
+  },
+  {
+    "cat": "Banderas",
+    "q": "¿A qué país pertenece esta bandera?",
+    "flag": "kn",
+    "emoji": "🇰🇳",
+    "opts": [
+      "Surinam",
+      "San Marino",
+      "Comoras",
+      "San Cristóbal y Nieves"
+    ],
+    "a": 3
+  },
+  {
+    "cat": "Banderas",
+    "q": "¿A qué país pertenece esta bandera?",
+    "flag": "sm",
+    "emoji": "🇸🇲",
+    "opts": [
+      "Micronesia",
+      "Alemania",
+      "Bulgaria",
+      "San Marino"
+    ],
+    "a": 3
+  },
+  {
+    "cat": "Banderas",
+    "q": "¿A qué país pertenece esta bandera?",
+    "flag": "vc",
+    "emoji": "🇻🇨",
+    "opts": [
+      "Liberia",
+      "San Vicente y las Granadinas",
+      "Guyana",
+      "Samoa"
+    ],
+    "a": 1
+  },
+  {
+    "cat": "Banderas",
+    "q": "¿A qué país pertenece esta bandera?",
+    "flag": "lc",
+    "emoji": "🇱🇨",
+    "opts": [
+      "Santa Lucía",
+      "México",
+      "Costa Rica",
+      "Arabia Saudita"
+    ],
+    "a": 0
+  },
+  {
+    "cat": "Banderas",
+    "q": "¿A qué país pertenece esta bandera?",
+    "flag": "st",
+    "emoji": "🇸🇹",
+    "opts": [
+      "Santo Tomé y Príncipe",
+      "Lesoto",
+      "Macedonia del Norte",
+      "Camboya"
+    ],
+    "a": 0
+  },
+  {
+    "cat": "Banderas",
+    "q": "¿A qué país pertenece esta bandera?",
+    "flag": "sn",
+    "emoji": "🇸🇳",
+    "opts": [
+      "Rumania",
+      "Lesoto",
+      "Níger",
+      "Senegal"
+    ],
+    "a": 3
+  },
+  {
+    "cat": "Banderas",
+    "q": "¿A qué país pertenece esta bandera?",
+    "flag": "rs",
+    "emoji": "🇷🇸",
+    "opts": [
+      "Haití",
+      "Serbia",
+      "Uganda",
+      "Liechtenstein"
+    ],
+    "a": 1
+  },
+  {
+    "cat": "Banderas",
+    "q": "¿A qué país pertenece esta bandera?",
+    "flag": "sc",
+    "emoji": "🇸🇨",
+    "opts": [
+      "Sudán del Sur",
+      "Finlandia",
+      "Austria",
+      "Seychelles"
+    ],
+    "a": 3
+  },
+  {
+    "cat": "Banderas",
+    "q": "¿A qué país pertenece esta bandera?",
+    "flag": "sl",
+    "emoji": "🇸🇱",
+    "opts": [
+      "Argentina",
+      "Serbia",
+      "República Democrática del Congo",
+      "Sierra Leona"
+    ],
+    "a": 3
+  },
+  {
+    "cat": "Banderas",
+    "q": "¿A qué país pertenece esta bandera?",
+    "flag": "sg",
+    "emoji": "🇸🇬",
+    "opts": [
+      "Ucrania",
+      "Turquía",
+      "Finlandia",
+      "Singapur"
+    ],
+    "a": 3
+  },
+  {
+    "cat": "Banderas",
+    "q": "¿A qué país pertenece esta bandera?",
+    "flag": "sy",
+    "emoji": "🇸🇾",
+    "opts": [
+      "República Centroafricana",
+      "Albania",
+      "Arabia Saudita",
+      "Siria"
+    ],
+    "a": 3
+  },
+  {
+    "cat": "Banderas",
+    "q": "¿A qué país pertenece esta bandera?",
+    "flag": "so",
+    "emoji": "🇸🇴",
+    "opts": [
+      "Somalia",
+      "Yibuti",
+      "Argelia",
+      "Costa Rica"
+    ],
+    "a": 0
+  },
+  {
+    "cat": "Banderas",
+    "q": "¿A qué país pertenece esta bandera?",
+    "flag": "lk",
+    "emoji": "🇱🇰",
+    "opts": [
+      "Angola",
+      "Nepal",
+      "Bolivia",
+      "Sri Lanka"
+    ],
+    "a": 3
+  },
+  {
+    "cat": "Banderas",
+    "q": "¿A qué país pertenece esta bandera?",
+    "flag": "sz",
+    "emoji": "🇸🇿",
+    "opts": [
+      "Suazilandia (Esuatini)",
+      "Países Bajos",
+      "Santo Tomé y Príncipe",
+      "Gabón"
+    ],
+    "a": 0
+  },
+  {
+    "cat": "Banderas",
+    "q": "¿A qué país pertenece esta bandera?",
+    "flag": "za",
+    "emoji": "🇿🇦",
+    "opts": [
+      "Chad",
+      "Omán",
+      "Bahamas",
+      "Sudáfrica"
+    ],
+    "a": 3
+  },
+  {
+    "cat": "Banderas",
+    "q": "¿A qué país pertenece esta bandera?",
+    "flag": "sd",
+    "emoji": "🇸🇩",
+    "opts": [
+      "Sudán",
+      "Eritrea",
+      "Georgia",
+      "Granada"
+    ],
+    "a": 0
+  },
+  {
+    "cat": "Banderas",
+    "q": "¿A qué país pertenece esta bandera?",
+    "flag": "ss",
+    "emoji": "🇸🇸",
+    "opts": [
+      "Madagascar",
+      "Sudán del Sur",
+      "Ghana",
+      "Laos"
+    ],
+    "a": 1
+  },
+  {
+    "cat": "Banderas",
+    "q": "¿A qué país pertenece esta bandera?",
+    "flag": "se",
+    "emoji": "🇸🇪",
+    "opts": [
+      "Serbia",
+      "El Salvador",
+      "Burkina Faso",
+      "Suecia"
+    ],
+    "a": 3
+  },
+  {
+    "cat": "Banderas",
+    "q": "¿A qué país pertenece esta bandera?",
+    "flag": "ch",
+    "emoji": "🇨🇭",
+    "opts": [
+      "Rusia",
+      "Suiza",
+      "Malí",
+      "Marruecos"
+    ],
+    "a": 1
+  },
+  {
+    "cat": "Banderas",
+    "q": "¿A qué país pertenece esta bandera?",
+    "flag": "sr",
+    "emoji": "🇸🇷",
+    "opts": [
+      "Bosnia y Herzegovina",
+      "Kirguistán",
+      "Surinam",
+      "Togo"
+    ],
+    "a": 2
+  },
+  {
+    "cat": "Banderas",
+    "q": "¿A qué país pertenece esta bandera?",
+    "flag": "th",
+    "emoji": "🇹🇭",
+    "opts": [
+      "San Cristóbal y Nieves",
+      "Malta",
+      "Siria",
+      "Tailandia"
+    ],
+    "a": 3
+  },
+  {
+    "cat": "Banderas",
+    "q": "¿A qué país pertenece esta bandera?",
+    "flag": "tw",
+    "emoji": "🇹🇼",
+    "opts": [
+      "Italia",
+      "Taiwán",
+      "Corea del Sur",
+      "Siria"
+    ],
+    "a": 1
+  },
+  {
+    "cat": "Banderas",
+    "q": "¿A qué país pertenece esta bandera?",
+    "flag": "tz",
+    "emoji": "🇹🇿",
+    "opts": [
+      "Corea del Norte",
+      "Eritrea",
+      "Tanzania",
+      "El Salvador"
+    ],
+    "a": 2
+  },
+  {
+    "cat": "Banderas",
+    "q": "¿A qué país pertenece esta bandera?",
+    "flag": "tj",
+    "emoji": "🇹🇯",
+    "opts": [
+      "Líbano",
+      "Trinidad y Tobago",
+      "Noruega",
+      "Tayikistán"
+    ],
+    "a": 3
+  },
+  {
+    "cat": "Banderas",
+    "q": "¿A qué país pertenece esta bandera?",
+    "flag": "tl",
+    "emoji": "🇹🇱",
+    "opts": [
+      "Timor Oriental",
+      "Comoras",
+      "Bolivia",
+      "Moldavia"
+    ],
+    "a": 0
+  },
+  {
+    "cat": "Banderas",
+    "q": "¿A qué país pertenece esta bandera?",
+    "flag": "tg",
+    "emoji": "🇹🇬",
+    "opts": [
+      "Bután",
+      "Corea del Sur",
+      "Togo",
+      "Reino Unido"
+    ],
+    "a": 2
+  },
+  {
+    "cat": "Banderas",
+    "q": "¿A qué país pertenece esta bandera?",
+    "flag": "to",
+    "emoji": "🇹🇴",
+    "opts": [
+      "Kirguistán",
+      "Tonga",
+      "Sudán del Sur",
+      "Bosnia y Herzegovina"
+    ],
+    "a": 1
+  },
+  {
+    "cat": "Banderas",
+    "q": "¿A qué país pertenece esta bandera?",
+    "flag": "tt",
+    "emoji": "🇹🇹",
+    "opts": [
+      "Vietnam",
+      "Trinidad y Tobago",
+      "Singapur",
+      "Santo Tomé y Príncipe"
+    ],
+    "a": 1
+  },
+  {
+    "cat": "Banderas",
+    "q": "¿A qué país pertenece esta bandera?",
+    "flag": "tn",
+    "emoji": "🇹🇳",
+    "opts": [
+      "Bangladés",
+      "Guinea Ecuatorial",
+      "Túnez",
+      "Nauru"
+    ],
+    "a": 2
+  },
+  {
+    "cat": "Banderas",
+    "q": "¿A qué país pertenece esta bandera?",
+    "flag": "tm",
+    "emoji": "🇹🇲",
+    "opts": [
+      "República Centroafricana",
+      "Irak",
+      "Turkmenistán",
+      "Nepal"
+    ],
+    "a": 2
+  },
+  {
+    "cat": "Banderas",
+    "q": "¿A qué país pertenece esta bandera?",
+    "flag": "tr",
+    "emoji": "🇹🇷",
+    "opts": [
+      "Namibia",
+      "Libia",
+      "Turquía",
+      "Timor Oriental"
+    ],
+    "a": 2
+  },
+  {
+    "cat": "Banderas",
+    "q": "¿A qué país pertenece esta bandera?",
+    "flag": "tv",
+    "emoji": "🇹🇻",
+    "opts": [
+      "China",
+      "Malaui",
+      "Argentina",
+      "Tuvalu"
+    ],
+    "a": 3
+  },
+  {
+    "cat": "Banderas",
+    "q": "¿A qué país pertenece esta bandera?",
+    "flag": "ua",
+    "emoji": "🇺🇦",
+    "opts": [
+      "Ucrania",
+      "Belice",
+      "Afganistán",
+      "India"
+    ],
+    "a": 0
+  },
+  {
+    "cat": "Banderas",
+    "q": "¿A qué país pertenece esta bandera?",
+    "flag": "ug",
+    "emoji": "🇺🇬",
+    "opts": [
+      "Guyana",
+      "Yibuti",
+      "San Vicente y las Granadinas",
+      "Uganda"
+    ],
+    "a": 3
+  },
+  {
+    "cat": "Banderas",
+    "q": "¿A qué país pertenece esta bandera?",
+    "flag": "uy",
+    "emoji": "🇺🇾",
+    "opts": [
+      "Uruguay",
+      "Jordania",
+      "Sierra Leona",
+      "Palestina"
+    ],
+    "a": 0
+  },
+  {
+    "cat": "Banderas",
+    "q": "¿A qué país pertenece esta bandera?",
+    "flag": "uz",
+    "emoji": "🇺🇿",
+    "opts": [
+      "Argelia",
+      "México",
+      "Uzbekistán",
+      "Seychelles"
+    ],
+    "a": 2
+  },
+  {
+    "cat": "Banderas",
+    "q": "¿A qué país pertenece esta bandera?",
+    "flag": "vu",
+    "emoji": "🇻🇺",
+    "opts": [
+      "Guatemala",
+      "Paraguay",
+      "Vanuatu",
+      "Burundi"
+    ],
+    "a": 2
+  },
+  {
+    "cat": "Banderas",
+    "q": "¿A qué país pertenece esta bandera?",
+    "flag": "ve",
+    "emoji": "🇻🇪",
+    "opts": [
+      "Venezuela",
+      "El Salvador",
+      "Estonia",
+      "Baréin"
+    ],
+    "a": 0
+  },
+  {
+    "cat": "Banderas",
+    "q": "¿A qué país pertenece esta bandera?",
+    "flag": "vn",
+    "emoji": "🇻🇳",
+    "opts": [
+      "Zimbabue",
+      "Vietnam",
+      "Tailandia",
+      "Gabón"
+    ],
+    "a": 1
+  },
+  {
+    "cat": "Banderas",
+    "q": "¿A qué país pertenece esta bandera?",
+    "flag": "ye",
+    "emoji": "🇾🇪",
+    "opts": [
+      "Yemen",
+      "Noruega",
+      "Ucrania",
+      "Micronesia"
+    ],
+    "a": 0
+  },
+  {
+    "cat": "Banderas",
+    "q": "¿A qué país pertenece esta bandera?",
+    "flag": "dj",
+    "emoji": "🇩🇯",
+    "opts": [
+      "Togo",
+      "Senegal",
+      "Siria",
+      "Yibuti"
+    ],
+    "a": 3
+  },
+  {
+    "cat": "Banderas",
+    "q": "¿A qué país pertenece esta bandera?",
+    "flag": "zm",
+    "emoji": "🇿🇲",
+    "opts": [
+      "Belice",
+      "Barbados",
+      "Zambia",
+      "Burundi"
+    ],
+    "a": 2
+  },
+  {
+    "cat": "Banderas",
+    "q": "¿A qué país pertenece esta bandera?",
+    "flag": "zw",
+    "emoji": "🇿🇼",
+    "opts": [
+      "Kiribati",
+      "Zimbabue",
+      "Hungría",
+      "Gambia"
+    ],
+    "a": 1
+  }
+]

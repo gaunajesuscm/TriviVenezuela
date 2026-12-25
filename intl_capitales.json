@@ -1,0 +1,2169 @@
+[
+  {
+    "cat": "Capitales",
+    "q": "¿Cuál es la capital de Afganistán?",
+    "opts": [
+      "Abuya",
+      "Bagdad",
+      "Kabul",
+      "Praia"
+    ],
+    "a": 2
+  },
+  {
+    "cat": "Capitales",
+    "q": "¿Cuál es la capital de Albania?",
+    "opts": [
+      "Brazzaville",
+      "Varsovia",
+      "Montevideo",
+      "Tirana"
+    ],
+    "a": 3
+  },
+  {
+    "cat": "Capitales",
+    "q": "¿Cuál es la capital de Alemania?",
+    "opts": [
+      "Santo Tomé",
+      "Kabul",
+      "Berlín",
+      "Manila"
+    ],
+    "a": 2
+  },
+  {
+    "cat": "Capitales",
+    "q": "¿Cuál es la capital de Andorra?",
+    "opts": [
+      "Bandar Seri Begawan",
+      "Nuakchot",
+      "Berlín",
+      "Andorra la Vieja"
+    ],
+    "a": 3
+  },
+  {
+    "cat": "Capitales",
+    "q": "¿Cuál es la capital de Angola?",
+    "opts": [
+      "Abu Dabi",
+      "Luanda",
+      "Monrovia",
+      "París"
+    ],
+    "a": 1
+  },
+  {
+    "cat": "Capitales",
+    "q": "¿Cuál es la capital de Antigua y Barbuda?",
+    "opts": [
+      "Saint John's",
+      "Mascate",
+      "Damasco",
+      "Caracas"
+    ],
+    "a": 0
+  },
+  {
+    "cat": "Capitales",
+    "q": "¿Cuál es la capital de Arabia Saudita?",
+    "opts": [
+      "Sarajevo",
+      "Riad",
+      "San Juan",
+      "Port Moresby"
+    ],
+    "a": 1
+  },
+  {
+    "cat": "Capitales",
+    "q": "¿Cuál es la capital de Argelia?",
+    "opts": [
+      "Argel",
+      "Sri Jayawardenepura Kotte",
+      "Santiago",
+      "Puerto España"
+    ],
+    "a": 0
+  },
+  {
+    "cat": "Capitales",
+    "q": "¿Cuál es la capital de Argentina?",
+    "opts": [
+      "Buenos Aires",
+      "Kuala Lumpur",
+      "Chisináu",
+      "Nairobi"
+    ],
+    "a": 0
+  },
+  {
+    "cat": "Capitales",
+    "q": "¿Cuál es la capital de Armenia?",
+    "opts": [
+      "Timbu",
+      "Oslo",
+      "Kuala Lumpur",
+      "Ereván"
+    ],
+    "a": 3
+  },
+  {
+    "cat": "Capitales",
+    "q": "¿Cuál es la capital de Australia?",
+    "opts": [
+      "Bangui",
+      "Canberra",
+      "Maputo",
+      "Antananarivo"
+    ],
+    "a": 1
+  },
+  {
+    "cat": "Capitales",
+    "q": "¿Cuál es la capital de Austria?",
+    "opts": [
+      "Viena",
+      "Nasáu",
+      "Puerto España",
+      "Ottawa"
+    ],
+    "a": 0
+  },
+  {
+    "cat": "Capitales",
+    "q": "¿Cuál es la capital de Azerbaiyán?",
+    "opts": [
+      "Windhoek",
+      "Bakú",
+      "Ulán Bator",
+      "Santiago"
+    ],
+    "a": 1
+  },
+  {
+    "cat": "Capitales",
+    "q": "¿Cuál es la capital de Bahamas?",
+    "opts": [
+      "Paramaribo",
+      "Ulán Bator",
+      "Nasáu",
+      "Asjabad"
+    ],
+    "a": 2
+  },
+  {
+    "cat": "Capitales",
+    "q": "¿Cuál es la capital de Bangladés?",
+    "opts": [
+      "Berna",
+      "Varsovia",
+      "Budapest",
+      "Daca"
+    ],
+    "a": 3
+  },
+  {
+    "cat": "Capitales",
+    "q": "¿Cuál es la capital de Barbados?",
+    "opts": [
+      "Bisáu",
+      "Acra",
+      "Bridgetown",
+      "El Cairo"
+    ],
+    "a": 2
+  },
+  {
+    "cat": "Capitales",
+    "q": "¿Cuál es la capital de Baréin?",
+    "opts": [
+      "Palikir",
+      "Pretoria",
+      "Apia",
+      "Manama"
+    ],
+    "a": 3
+  },
+  {
+    "cat": "Capitales",
+    "q": "¿Cuál es la capital de Bélgica?",
+    "opts": [
+      "Banjul",
+      "Dili",
+      "Yaren",
+      "Bruselas"
+    ],
+    "a": 3
+  },
+  {
+    "cat": "Capitales",
+    "q": "¿Cuál es la capital de Belice?",
+    "opts": [
+      "Belmopán",
+      "Yuba",
+      "San Juan",
+      "Bamako"
+    ],
+    "a": 0
+  },
+  {
+    "cat": "Capitales",
+    "q": "¿Cuál es la capital de Benín?",
+    "opts": [
+      "Porto-Novo",
+      "Palikir",
+      "Bandar Seri Begawan",
+      "La Valeta"
+    ],
+    "a": 0
+  },
+  {
+    "cat": "Capitales",
+    "q": "¿Cuál es la capital de Bielorrusia?",
+    "opts": [
+      "Minsk",
+      "Kampala",
+      "Maputo",
+      "Kuala Lumpur"
+    ],
+    "a": 0
+  },
+  {
+    "cat": "Capitales",
+    "q": "¿Cuál es la capital de Birmania (Myanmar)?",
+    "opts": [
+      "Niamey",
+      "Naipyidó",
+      "Brasilia",
+      "Biskek"
+    ],
+    "a": 1
+  },
+  {
+    "cat": "Capitales",
+    "q": "¿Cuál es la capital de Bolivia?",
+    "opts": [
+      "Andorra la Vieja",
+      "Nuakchot",
+      "Sucre / La Paz",
+      "Pekín"
+    ],
+    "a": 2
+  },
+  {
+    "cat": "Capitales",
+    "q": "¿Cuál es la capital de Bosnia y Herzegovina?",
+    "opts": [
+      "Sarajevo",
+      "Naipyidó",
+      "Santo Domingo",
+      "Lima"
+    ],
+    "a": 0
+  },
+  {
+    "cat": "Capitales",
+    "q": "¿Cuál es la capital de Botsuana?",
+    "opts": [
+      "Dakar",
+      "Viena",
+      "Gaborone",
+      "Saná"
+    ],
+    "a": 2
+  },
+  {
+    "cat": "Capitales",
+    "q": "¿Cuál es la capital de Brasil?",
+    "opts": [
+      "Tirana",
+      "Ciudad del Vaticano",
+      "Yakarta",
+      "Brasilia"
+    ],
+    "a": 3
+  },
+  {
+    "cat": "Capitales",
+    "q": "¿Cuál es la capital de Brunéi?",
+    "opts": [
+      "Lima",
+      "Bandar Seri Begawan",
+      "Podgorica",
+      "Madrid"
+    ],
+    "a": 1
+  },
+  {
+    "cat": "Capitales",
+    "q": "¿Cuál es la capital de Bulgaria?",
+    "opts": [
+      "Berna",
+      "Sofía",
+      "Naipyidó",
+      "Skopie"
+    ],
+    "a": 1
+  },
+  {
+    "cat": "Capitales",
+    "q": "¿Cuál es la capital de Burkina Faso?",
+    "opts": [
+      "Uagadugú",
+      "Oslo",
+      "Riga",
+      "Luxemburgo"
+    ],
+    "a": 0
+  },
+  {
+    "cat": "Capitales",
+    "q": "¿Cuál es la capital de Burundi?",
+    "opts": [
+      "Andorra la Vieja",
+      "Sofía",
+      "Kuwait",
+      "Gitega"
+    ],
+    "a": 3
+  },
+  {
+    "cat": "Capitales",
+    "q": "¿Cuál es la capital de Bután?",
+    "opts": [
+      "Tokio",
+      "Sri Jayawardenepura Kotte",
+      "Timbu",
+      "Roma"
+    ],
+    "a": 2
+  },
+  {
+    "cat": "Capitales",
+    "q": "¿Cuál es la capital de Cabo Verde?",
+    "opts": [
+      "Tegucigalpa",
+      "Dublín",
+      "Taipéi",
+      "Praia"
+    ],
+    "a": 3
+  },
+  {
+    "cat": "Capitales",
+    "q": "¿Cuál es la capital de Camboya?",
+    "opts": [
+      "Nom Pen",
+      "Brazzaville",
+      "Niamey",
+      "Mónaco"
+    ],
+    "a": 0
+  },
+  {
+    "cat": "Capitales",
+    "q": "¿Cuál es la capital de Camerún?",
+    "opts": [
+      "Belgrado",
+      "Bamako",
+      "Honiara",
+      "Yaundé"
+    ],
+    "a": 3
+  },
+  {
+    "cat": "Capitales",
+    "q": "¿Cuál es la capital de Canadá?",
+    "opts": [
+      "Túnez",
+      "Bruselas",
+      "Bangkok",
+      "Ottawa"
+    ],
+    "a": 3
+  },
+  {
+    "cat": "Capitales",
+    "q": "¿Cuál es la capital de Catar?",
+    "opts": [
+      "Viena",
+      "Doha",
+      "San José",
+      "Sri Jayawardenepura Kotte"
+    ],
+    "a": 1
+  },
+  {
+    "cat": "Capitales",
+    "q": "¿Cuál es la capital de Chad?",
+    "opts": [
+      "Asjabad",
+      "Bangkok",
+      "Yamena",
+      "Windhoek"
+    ],
+    "a": 2
+  },
+  {
+    "cat": "Capitales",
+    "q": "¿Cuál es la capital de Chile?",
+    "opts": [
+      "Ámsterdam",
+      "Moroni",
+      "Santiago",
+      "Doha"
+    ],
+    "a": 2
+  },
+  {
+    "cat": "Capitales",
+    "q": "¿Cuál es la capital de China?",
+    "opts": [
+      "Pekín",
+      "Skopie",
+      "Ciudad de Panamá",
+      "Kuala Lumpur"
+    ],
+    "a": 0
+  },
+  {
+    "cat": "Capitales",
+    "q": "¿Cuál es la capital de Chipre?",
+    "opts": [
+      "La Habana",
+      "Nicosia",
+      "Roma",
+      "San José"
+    ],
+    "a": 1
+  },
+  {
+    "cat": "Capitales",
+    "q": "¿Cuál es la capital de Ciudad del Vaticano?",
+    "opts": [
+      "Skopie",
+      "Mónaco",
+      "Ciudad del Vaticano",
+      "Conakri"
+    ],
+    "a": 2
+  },
+  {
+    "cat": "Capitales",
+    "q": "¿Cuál es la capital de Colombia?",
+    "opts": [
+      "Timbu",
+      "Bogotá",
+      "Rabat",
+      "Ngerulmud"
+    ],
+    "a": 1
+  },
+  {
+    "cat": "Capitales",
+    "q": "¿Cuál es la capital de Comoras?",
+    "opts": [
+      "Tallin",
+      "Tirana",
+      "Sarajevo",
+      "Moroni"
+    ],
+    "a": 3
+  },
+  {
+    "cat": "Capitales",
+    "q": "¿Cuál es la capital de Corea del Norte?",
+    "opts": [
+      "Berna",
+      "Pionyang",
+      "Vilna",
+      "Lima"
+    ],
+    "a": 1
+  },
+  {
+    "cat": "Capitales",
+    "q": "¿Cuál es la capital de Corea del Sur?",
+    "opts": [
+      "Londres",
+      "Seúl",
+      "Ciudad del Vaticano",
+      "Tokio"
+    ],
+    "a": 1
+  },
+  {
+    "cat": "Capitales",
+    "q": "¿Cuál es la capital de Costa Rica?",
+    "opts": [
+      "San Juan",
+      "San José",
+      "Praga",
+      "Saná"
+    ],
+    "a": 1
+  },
+  {
+    "cat": "Capitales",
+    "q": "¿Cuál es la capital de Costa de Marfil?",
+    "opts": [
+      "Berna",
+      "Yamusukro",
+      "Bangui",
+      "Acra"
+    ],
+    "a": 1
+  },
+  {
+    "cat": "Capitales",
+    "q": "¿Cuál es la capital de Croacia?",
+    "opts": [
+      "Bamako",
+      "Zagreb",
+      "Pionyang",
+      "Gaborone"
+    ],
+    "a": 1
+  },
+  {
+    "cat": "Capitales",
+    "q": "¿Cuál es la capital de Cuba?",
+    "opts": [
+      "La Habana",
+      "Lusaka",
+      "Funafuti",
+      "Amán"
+    ],
+    "a": 0
+  },
+  {
+    "cat": "Capitales",
+    "q": "¿Cuál es la capital de Dinamarca?",
+    "opts": [
+      "Copenhague",
+      "Atenas",
+      "Yakarta",
+      "Oslo"
+    ],
+    "a": 0
+  },
+  {
+    "cat": "Capitales",
+    "q": "¿Cuál es la capital de Dominica?",
+    "opts": [
+      "Libreville",
+      "Banjul",
+      "Roseau",
+      "Bogotá"
+    ],
+    "a": 2
+  },
+  {
+    "cat": "Capitales",
+    "q": "¿Cuál es la capital de Ecuador?",
+    "opts": [
+      "Skopie",
+      "Andorra la Vieja",
+      "Quito",
+      "Libreville"
+    ],
+    "a": 2
+  },
+  {
+    "cat": "Capitales",
+    "q": "¿Cuál es la capital de Egipto?",
+    "opts": [
+      "El Cairo",
+      "Nueva Delhi",
+      "Praia",
+      "Saint John's"
+    ],
+    "a": 0
+  },
+  {
+    "cat": "Capitales",
+    "q": "¿Cuál es la capital de El Salvador?",
+    "opts": [
+      "San Salvador",
+      "Kingstown",
+      "Ciudad de México",
+      "Yakarta"
+    ],
+    "a": 0
+  },
+  {
+    "cat": "Capitales",
+    "q": "¿Cuál es la capital de Emiratos Árabes Unidos?",
+    "opts": [
+      "Apia",
+      "Kingstown",
+      "Bratislava",
+      "Abu Dabi"
+    ],
+    "a": 3
+  },
+  {
+    "cat": "Capitales",
+    "q": "¿Cuál es la capital de Eritrea?",
+    "opts": [
+      "Dodoma",
+      "Asmara",
+      "Tarawa",
+      "Abuya"
+    ],
+    "a": 1
+  },
+  {
+    "cat": "Capitales",
+    "q": "¿Cuál es la capital de Eslovaquia?",
+    "opts": [
+      "Taskent",
+      "Daca",
+      "Amán",
+      "Bratislava"
+    ],
+    "a": 3
+  },
+  {
+    "cat": "Capitales",
+    "q": "¿Cuál es la capital de Eslovenia?",
+    "opts": [
+      "Liubliana",
+      "Malabo",
+      "Reikiavik",
+      "Dili"
+    ],
+    "a": 0
+  },
+  {
+    "cat": "Capitales",
+    "q": "¿Cuál es la capital de España?",
+    "opts": [
+      "Kigali",
+      "Madrid",
+      "Bagdad",
+      "Saint John's"
+    ],
+    "a": 1
+  },
+  {
+    "cat": "Capitales",
+    "q": "¿Cuál es la capital de Estados Unidos?",
+    "opts": [
+      "Uagadugú",
+      "Bogotá",
+      "Washington D. C.",
+      "Funafuti"
+    ],
+    "a": 2
+  },
+  {
+    "cat": "Capitales",
+    "q": "¿Cuál es la capital de Estonia?",
+    "opts": [
+      "Tallin",
+      "Islamabad",
+      "Nom Pen",
+      "Tokio"
+    ],
+    "a": 0
+  },
+  {
+    "cat": "Capitales",
+    "q": "¿Cuál es la capital de Etiopía?",
+    "opts": [
+      "Santo Domingo",
+      "Amán",
+      "Nom Pen",
+      "Adís Abeba"
+    ],
+    "a": 3
+  },
+  {
+    "cat": "Capitales",
+    "q": "¿Cuál es la capital de Filipinas?",
+    "opts": [
+      "Manila",
+      "Yuba",
+      "Adís Abeba",
+      "Antananarivo"
+    ],
+    "a": 0
+  },
+  {
+    "cat": "Capitales",
+    "q": "¿Cuál es la capital de Finlandia?",
+    "opts": [
+      "Yuba",
+      "Asunción",
+      "Argel",
+      "Helsinki"
+    ],
+    "a": 3
+  },
+  {
+    "cat": "Capitales",
+    "q": "¿Cuál es la capital de Fiyi?",
+    "opts": [
+      "Madrid",
+      "Saint John's",
+      "Suva",
+      "Luanda"
+    ],
+    "a": 2
+  },
+  {
+    "cat": "Capitales",
+    "q": "¿Cuál es la capital de Francia?",
+    "opts": [
+      "París",
+      "Skopie",
+      "Yakarta",
+      "Tiflis"
+    ],
+    "a": 0
+  },
+  {
+    "cat": "Capitales",
+    "q": "¿Cuál es la capital de Gabón?",
+    "opts": [
+      "San José",
+      "Libreville",
+      "Lisboa",
+      "Ereván"
+    ],
+    "a": 1
+  },
+  {
+    "cat": "Capitales",
+    "q": "¿Cuál es la capital de Gambia?",
+    "opts": [
+      "Berlín",
+      "Daca",
+      "Banjul",
+      "Jartum"
+    ],
+    "a": 2
+  },
+  {
+    "cat": "Capitales",
+    "q": "¿Cuál es la capital de Georgia?",
+    "opts": [
+      "Bratislava",
+      "Tiflis",
+      "Wellington",
+      "Bangkok"
+    ],
+    "a": 1
+  },
+  {
+    "cat": "Capitales",
+    "q": "¿Cuál es la capital de Ghana?",
+    "opts": [
+      "Acra",
+      "Túnez",
+      "Astaná",
+      "Washington D. C."
+    ],
+    "a": 0
+  },
+  {
+    "cat": "Capitales",
+    "q": "¿Cuál es la capital de Granada?",
+    "opts": [
+      "Tarawa",
+      "Amán",
+      "Palikir",
+      "Saint George's"
+    ],
+    "a": 3
+  },
+  {
+    "cat": "Capitales",
+    "q": "¿Cuál es la capital de Grecia?",
+    "opts": [
+      "Nueva Delhi",
+      "Atenas",
+      "Paramaribo",
+      "Santo Domingo"
+    ],
+    "a": 1
+  },
+  {
+    "cat": "Capitales",
+    "q": "¿Cuál es la capital de Guatemala?",
+    "opts": [
+      "Nicosia",
+      "Yaren",
+      "Ciudad de Guatemala",
+      "Tirana"
+    ],
+    "a": 2
+  },
+  {
+    "cat": "Capitales",
+    "q": "¿Cuál es la capital de Guyana?",
+    "opts": [
+      "Georgetown",
+      "Seúl",
+      "Damasco",
+      "Ereván"
+    ],
+    "a": 0
+  },
+  {
+    "cat": "Capitales",
+    "q": "¿Cuál es la capital de Guinea?",
+    "opts": [
+      "Conakri",
+      "Lima",
+      "Banjul",
+      "Montevideo"
+    ],
+    "a": 0
+  },
+  {
+    "cat": "Capitales",
+    "q": "¿Cuál es la capital de Guinea Ecuatorial?",
+    "opts": [
+      "Ciudad de Panamá",
+      "Luanda",
+      "Malabo",
+      "Asmara"
+    ],
+    "a": 2
+  },
+  {
+    "cat": "Capitales",
+    "q": "¿Cuál es la capital de Guinea-Bisáu?",
+    "opts": [
+      "Bisáu",
+      "Beirut",
+      "Port Moresby",
+      "Vientián"
+    ],
+    "a": 0
+  },
+  {
+    "cat": "Capitales",
+    "q": "¿Cuál es la capital de Haití?",
+    "opts": [
+      "Naipyidó",
+      "Montevideo",
+      "Yamena",
+      "Puerto Príncipe"
+    ],
+    "a": 3
+  },
+  {
+    "cat": "Capitales",
+    "q": "¿Cuál es la capital de Honduras?",
+    "opts": [
+      "Taskent",
+      "Tegucigalpa",
+      "Nueva Delhi",
+      "Canberra"
+    ],
+    "a": 1
+  },
+  {
+    "cat": "Capitales",
+    "q": "¿Cuál es la capital de Hungría?",
+    "opts": [
+      "Budapest",
+      "Asunción",
+      "Malabo",
+      "Georgetown"
+    ],
+    "a": 0
+  },
+  {
+    "cat": "Capitales",
+    "q": "¿Cuál es la capital de India?",
+    "opts": [
+      "Nueva Delhi",
+      "Hanói",
+      "Freetown",
+      "La Habana"
+    ],
+    "a": 0
+  },
+  {
+    "cat": "Capitales",
+    "q": "¿Cuál es la capital de Indonesia?",
+    "opts": [
+      "Yakarta",
+      "Kuala Lumpur",
+      "Port Moresby",
+      "Amán"
+    ],
+    "a": 0
+  },
+  {
+    "cat": "Capitales",
+    "q": "¿Cuál es la capital de Irak?",
+    "opts": [
+      "Bagdad",
+      "Asunción",
+      "San José",
+      "Nueva Delhi"
+    ],
+    "a": 0
+  },
+  {
+    "cat": "Capitales",
+    "q": "¿Cuál es la capital de Irán?",
+    "opts": [
+      "Estocolmo",
+      "Teherán",
+      "Mascate",
+      "Gitega"
+    ],
+    "a": 1
+  },
+  {
+    "cat": "Capitales",
+    "q": "¿Cuál es la capital de Irlanda?",
+    "opts": [
+      "Dublín",
+      "Biskek",
+      "Asmara",
+      "Puerto Príncipe"
+    ],
+    "a": 0
+  },
+  {
+    "cat": "Capitales",
+    "q": "¿Cuál es la capital de Islandia?",
+    "opts": [
+      "Sofía",
+      "Teherán",
+      "Nom Pen",
+      "Reikiavik"
+    ],
+    "a": 3
+  },
+  {
+    "cat": "Capitales",
+    "q": "¿Cuál es la capital de Islas Marshall?",
+    "opts": [
+      "Banjul",
+      "Vientián",
+      "Majuro",
+      "Santo Tomé"
+    ],
+    "a": 2
+  },
+  {
+    "cat": "Capitales",
+    "q": "¿Cuál es la capital de Islas Salomón?",
+    "opts": [
+      "Podgorica",
+      "Honiara",
+      "Niamey",
+      "Kingston"
+    ],
+    "a": 1
+  },
+  {
+    "cat": "Capitales",
+    "q": "¿Cuál es la capital de Israel?",
+    "opts": [
+      "Taipéi",
+      "Jerusalén",
+      "Amán",
+      "Ciudad de México"
+    ],
+    "a": 1
+  },
+  {
+    "cat": "Capitales",
+    "q": "¿Cuál es la capital de Italia?",
+    "opts": [
+      "Managua",
+      "Sucre / La Paz",
+      "Roma",
+      "Budapest"
+    ],
+    "a": 2
+  },
+  {
+    "cat": "Capitales",
+    "q": "¿Cuál es la capital de Jamaica?",
+    "opts": [
+      "Pionyang",
+      "Kingston",
+      "Teherán",
+      "Malé"
+    ],
+    "a": 1
+  },
+  {
+    "cat": "Capitales",
+    "q": "¿Cuál es la capital de Japón?",
+    "opts": [
+      "San José",
+      "Vaduz",
+      "Tokio",
+      "Nueva Delhi"
+    ],
+    "a": 2
+  },
+  {
+    "cat": "Capitales",
+    "q": "¿Cuál es la capital de Jordania?",
+    "opts": [
+      "Dusambé",
+      "Amán",
+      "Roma",
+      "Lusaka"
+    ],
+    "a": 1
+  },
+  {
+    "cat": "Capitales",
+    "q": "¿Cuál es la capital de Kazajistán?",
+    "opts": [
+      "Abu Dabi",
+      "Rabat",
+      "Astaná",
+      "Nicosia"
+    ],
+    "a": 2
+  },
+  {
+    "cat": "Capitales",
+    "q": "¿Cuál es la capital de Kenia?",
+    "opts": [
+      "Dublín",
+      "Nairobi",
+      "Timbu",
+      "Yakarta"
+    ],
+    "a": 1
+  },
+  {
+    "cat": "Capitales",
+    "q": "¿Cuál es la capital de Kirguistán?",
+    "opts": [
+      "Biskek",
+      "Lima",
+      "Santiago",
+      "Victoria"
+    ],
+    "a": 0
+  },
+  {
+    "cat": "Capitales",
+    "q": "¿Cuál es la capital de Kiribati?",
+    "opts": [
+      "Yamena",
+      "Tarawa",
+      "Londres",
+      "Praia"
+    ],
+    "a": 1
+  },
+  {
+    "cat": "Capitales",
+    "q": "¿Cuál es la capital de Kuwait?",
+    "opts": [
+      "Singapur",
+      "Trípoli",
+      "Kuwait",
+      "Saint John's"
+    ],
+    "a": 2
+  },
+  {
+    "cat": "Capitales",
+    "q": "¿Cuál es la capital de Laos?",
+    "opts": [
+      "Gaborone",
+      "Majuro",
+      "Bangkok",
+      "Vientián"
+    ],
+    "a": 3
+  },
+  {
+    "cat": "Capitales",
+    "q": "¿Cuál es la capital de Lesoto?",
+    "opts": [
+      "Maseru",
+      "Kingston",
+      "Kuala Lumpur",
+      "Sri Jayawardenepura Kotte"
+    ],
+    "a": 0
+  },
+  {
+    "cat": "Capitales",
+    "q": "¿Cuál es la capital de Letonia?",
+    "opts": [
+      "Kiev",
+      "Seúl",
+      "Riga",
+      "Berlín"
+    ],
+    "a": 2
+  },
+  {
+    "cat": "Capitales",
+    "q": "¿Cuál es la capital de Líbano?",
+    "opts": [
+      "Yaundé",
+      "Santo Domingo",
+      "Reikiavik",
+      "Beirut"
+    ],
+    "a": 3
+  },
+  {
+    "cat": "Capitales",
+    "q": "¿Cuál es la capital de Liberia?",
+    "opts": [
+      "Monrovia",
+      "Majuro",
+      "Ereván",
+      "Andorra la Vieja"
+    ],
+    "a": 0
+  },
+  {
+    "cat": "Capitales",
+    "q": "¿Cuál es la capital de Libia?",
+    "opts": [
+      "Teherán",
+      "Tiflis",
+      "Trípoli",
+      "Yuba"
+    ],
+    "a": 2
+  },
+  {
+    "cat": "Capitales",
+    "q": "¿Cuál es la capital de Liechtenstein?",
+    "opts": [
+      "Saint George's",
+      "Vaduz",
+      "Mascate",
+      "Belgrado"
+    ],
+    "a": 1
+  },
+  {
+    "cat": "Capitales",
+    "q": "¿Cuál es la capital de Lituania?",
+    "opts": [
+      "Gaborone",
+      "Port Moresby",
+      "Vilna",
+      "Berlín"
+    ],
+    "a": 2
+  },
+  {
+    "cat": "Capitales",
+    "q": "¿Cuál es la capital de Luxemburgo?",
+    "opts": [
+      "Chisináu",
+      "Luxemburgo",
+      "Kingstown",
+      "El Cairo"
+    ],
+    "a": 1
+  },
+  {
+    "cat": "Capitales",
+    "q": "¿Cuál es la capital de Macedonia del Norte?",
+    "opts": [
+      "Skopie",
+      "Luxemburgo",
+      "Naipyidó",
+      "Praga"
+    ],
+    "a": 0
+  },
+  {
+    "cat": "Capitales",
+    "q": "¿Cuál es la capital de Madagascar?",
+    "opts": [
+      "Antananarivo",
+      "Acra",
+      "Viena",
+      "Skopie"
+    ],
+    "a": 0
+  },
+  {
+    "cat": "Capitales",
+    "q": "¿Cuál es la capital de Malasia?",
+    "opts": [
+      "Ulán Bator",
+      "Kuala Lumpur",
+      "Jartum",
+      "Yuba"
+    ],
+    "a": 1
+  },
+  {
+    "cat": "Capitales",
+    "q": "¿Cuál es la capital de Malaui?",
+    "opts": [
+      "Yakarta",
+      "Lilongüe",
+      "Kingstown",
+      "Maputo"
+    ],
+    "a": 1
+  },
+  {
+    "cat": "Capitales",
+    "q": "¿Cuál es la capital de Maldivas?",
+    "opts": [
+      "Ereván",
+      "Mogadiscio",
+      "Suva",
+      "Malé"
+    ],
+    "a": 3
+  },
+  {
+    "cat": "Capitales",
+    "q": "¿Cuál es la capital de Malí?",
+    "opts": [
+      "Suva",
+      "Astaná",
+      "Windhoek",
+      "Bamako"
+    ],
+    "a": 3
+  },
+  {
+    "cat": "Capitales",
+    "q": "¿Cuál es la capital de Malta?",
+    "opts": [
+      "Montevideo",
+      "Saint George's",
+      "Mascate",
+      "La Valeta"
+    ],
+    "a": 3
+  },
+  {
+    "cat": "Capitales",
+    "q": "¿Cuál es la capital de Marruecos?",
+    "opts": [
+      "Rabat",
+      "Nasáu",
+      "Vilna",
+      "Santo Domingo"
+    ],
+    "a": 0
+  },
+  {
+    "cat": "Capitales",
+    "q": "¿Cuál es la capital de Mauricio?",
+    "opts": [
+      "Windhoek",
+      "Port Louis",
+      "Santo Tomé",
+      "Sarajevo"
+    ],
+    "a": 1
+  },
+  {
+    "cat": "Capitales",
+    "q": "¿Cuál es la capital de Mauritania?",
+    "opts": [
+      "Nuakchot",
+      "Amán",
+      "Yuba",
+      "Majuro"
+    ],
+    "a": 0
+  },
+  {
+    "cat": "Capitales",
+    "q": "¿Cuál es la capital de México?",
+    "opts": [
+      "París",
+      "Lusaka",
+      "Jerusalén Este / Ramala",
+      "Ciudad de México"
+    ],
+    "a": 3
+  },
+  {
+    "cat": "Capitales",
+    "q": "¿Cuál es la capital de Micronesia?",
+    "opts": [
+      "Abu Dabi",
+      "Argel",
+      "Kingstown",
+      "Palikir"
+    ],
+    "a": 3
+  },
+  {
+    "cat": "Capitales",
+    "q": "¿Cuál es la capital de Moldavia?",
+    "opts": [
+      "Chisináu",
+      "Kuala Lumpur",
+      "Ngerulmud",
+      "Wellington"
+    ],
+    "a": 0
+  },
+  {
+    "cat": "Capitales",
+    "q": "¿Cuál es la capital de Mónaco?",
+    "opts": [
+      "Acra",
+      "Mónaco",
+      "Katmandú",
+      "Ankara"
+    ],
+    "a": 1
+  },
+  {
+    "cat": "Capitales",
+    "q": "¿Cuál es la capital de Mongolia?",
+    "opts": [
+      "Ulán Bator",
+      "Riga",
+      "Astaná",
+      "Mbabane"
+    ],
+    "a": 0
+  },
+  {
+    "cat": "Capitales",
+    "q": "¿Cuál es la capital de Montenegro?",
+    "opts": [
+      "Yamena",
+      "Podgorica",
+      "Yaundé",
+      "Kampala"
+    ],
+    "a": 1
+  },
+  {
+    "cat": "Capitales",
+    "q": "¿Cuál es la capital de Mozambique?",
+    "opts": [
+      "Atenas",
+      "San José",
+      "Maputo",
+      "Bisáu"
+    ],
+    "a": 2
+  },
+  {
+    "cat": "Capitales",
+    "q": "¿Cuál es la capital de Namibia?",
+    "opts": [
+      "Windhoek",
+      "Nom Pen",
+      "Pionyang",
+      "Ciudad de México"
+    ],
+    "a": 0
+  },
+  {
+    "cat": "Capitales",
+    "q": "¿Cuál es la capital de Nauru?",
+    "opts": [
+      "Saná",
+      "Taipéi",
+      "Yaren",
+      "Zagreb"
+    ],
+    "a": 2
+  },
+  {
+    "cat": "Capitales",
+    "q": "¿Cuál es la capital de Nepal?",
+    "opts": [
+      "Lima",
+      "Katmandú",
+      "Bisáu",
+      "Argel"
+    ],
+    "a": 1
+  },
+  {
+    "cat": "Capitales",
+    "q": "¿Cuál es la capital de Nicaragua?",
+    "opts": [
+      "Chisináu",
+      "Sarajevo",
+      "Asunción",
+      "Managua"
+    ],
+    "a": 3
+  },
+  {
+    "cat": "Capitales",
+    "q": "¿Cuál es la capital de Níger?",
+    "opts": [
+      "Wellington",
+      "Niamey",
+      "Asjabad",
+      "Santiago"
+    ],
+    "a": 1
+  },
+  {
+    "cat": "Capitales",
+    "q": "¿Cuál es la capital de Nigeria?",
+    "opts": [
+      "Abuya",
+      "Daca",
+      "Gaborone",
+      "Kingston"
+    ],
+    "a": 0
+  },
+  {
+    "cat": "Capitales",
+    "q": "¿Cuál es la capital de Noruega?",
+    "opts": [
+      "Oslo",
+      "La Habana",
+      "Niamey",
+      "Bogotá"
+    ],
+    "a": 0
+  },
+  {
+    "cat": "Capitales",
+    "q": "¿Cuál es la capital de Nueva Zelanda?",
+    "opts": [
+      "Quito",
+      "Wellington",
+      "Adís Abeba",
+      "Pionyang"
+    ],
+    "a": 1
+  },
+  {
+    "cat": "Capitales",
+    "q": "¿Cuál es la capital de Omán?",
+    "opts": [
+      "Abu Dabi",
+      "Biskek",
+      "Ciudad del Vaticano",
+      "Mascate"
+    ],
+    "a": 3
+  },
+  {
+    "cat": "Capitales",
+    "q": "¿Cuál es la capital de Países Bajos?",
+    "opts": [
+      "Ciudad de México",
+      "Puerto España",
+      "Ámsterdam",
+      "Amán"
+    ],
+    "a": 2
+  },
+  {
+    "cat": "Capitales",
+    "q": "¿Cuál es la capital de Pakistán?",
+    "opts": [
+      "Kingstown",
+      "Maputo",
+      "Islamabad",
+      "Londres"
+    ],
+    "a": 2
+  },
+  {
+    "cat": "Capitales",
+    "q": "¿Cuál es la capital de Palaos?",
+    "opts": [
+      "Yibuti",
+      "Gitega",
+      "Ngerulmud",
+      "Minsk"
+    ],
+    "a": 2
+  },
+  {
+    "cat": "Capitales",
+    "q": "¿Cuál es la capital de Palestina?",
+    "opts": [
+      "El Cairo",
+      "Seúl",
+      "Gitega",
+      "Jerusalén Este / Ramala"
+    ],
+    "a": 3
+  },
+  {
+    "cat": "Capitales",
+    "q": "¿Cuál es la capital de Panamá?",
+    "opts": [
+      "Argel",
+      "Ciudad de Panamá",
+      "Varsovia",
+      "Santiago"
+    ],
+    "a": 1
+  },
+  {
+    "cat": "Capitales",
+    "q": "¿Cuál es la capital de Papúa Nueva Guinea?",
+    "opts": [
+      "Beirut",
+      "Podgorica",
+      "Berlín",
+      "Port Moresby"
+    ],
+    "a": 3
+  },
+  {
+    "cat": "Capitales",
+    "q": "¿Cuál es la capital de Paraguay?",
+    "opts": [
+      "Asunción",
+      "Windhoek",
+      "Sofía",
+      "Doha"
+    ],
+    "a": 0
+  },
+  {
+    "cat": "Capitales",
+    "q": "¿Cuál es la capital de Perú?",
+    "opts": [
+      "Lima",
+      "Nuakchot",
+      "Tarawa",
+      "Tokio"
+    ],
+    "a": 0
+  },
+  {
+    "cat": "Capitales",
+    "q": "¿Cuál es la capital de Polonia?",
+    "opts": [
+      "Varsovia",
+      "Taipéi",
+      "París",
+      "Yibuti"
+    ],
+    "a": 0
+  },
+  {
+    "cat": "Capitales",
+    "q": "¿Cuál es la capital de Portugal?",
+    "opts": [
+      "Lisboa",
+      "Islamabad",
+      "Asunción",
+      "Jerusalén"
+    ],
+    "a": 0
+  },
+  {
+    "cat": "Capitales",
+    "q": "¿Cuál es la capital de Puerto Rico?",
+    "opts": [
+      "Moscú",
+      "Minsk",
+      "San Juan",
+      "Ereván"
+    ],
+    "a": 2
+  },
+  {
+    "cat": "Capitales",
+    "q": "¿Cuál es la capital de Reino Unido?",
+    "opts": [
+      "Bangui",
+      "Sofía",
+      "Vientián",
+      "Londres"
+    ],
+    "a": 3
+  },
+  {
+    "cat": "Capitales",
+    "q": "¿Cuál es la capital de República Centroafricana?",
+    "opts": [
+      "Saint John's",
+      "Bangui",
+      "Port Moresby",
+      "Nicosia"
+    ],
+    "a": 1
+  },
+  {
+    "cat": "Capitales",
+    "q": "¿Cuál es la capital de República Checa?",
+    "opts": [
+      "Bandar Seri Begawan",
+      "Praga",
+      "Sarajevo",
+      "Riga"
+    ],
+    "a": 1
+  },
+  {
+    "cat": "Capitales",
+    "q": "¿Cuál es la capital de República del Congo?",
+    "opts": [
+      "Viena",
+      "Brazzaville",
+      "Hanói",
+      "Luanda"
+    ],
+    "a": 1
+  },
+  {
+    "cat": "Capitales",
+    "q": "¿Cuál es la capital de República Democrática del Congo?",
+    "opts": [
+      "Montevideo",
+      "Ankara",
+      "Kinsasa",
+      "Reikiavik"
+    ],
+    "a": 2
+  },
+  {
+    "cat": "Capitales",
+    "q": "¿Cuál es la capital de República Dominicana?",
+    "opts": [
+      "Bagdad",
+      "Adís Abeba",
+      "Ankara",
+      "Santo Domingo"
+    ],
+    "a": 3
+  },
+  {
+    "cat": "Capitales",
+    "q": "¿Cuál es la capital de Ruanda?",
+    "opts": [
+      "Kigali",
+      "Monrovia",
+      "Adís Abeba",
+      "Wellington"
+    ],
+    "a": 0
+  },
+  {
+    "cat": "Capitales",
+    "q": "¿Cuál es la capital de Rumania?",
+    "opts": [
+      "Apia",
+      "Yaren",
+      "Bucarest",
+      "Helsinki"
+    ],
+    "a": 2
+  },
+  {
+    "cat": "Capitales",
+    "q": "¿Cuál es la capital de Rusia?",
+    "opts": [
+      "Ulán Bator",
+      "Gitega",
+      "Kigali",
+      "Moscú"
+    ],
+    "a": 3
+  },
+  {
+    "cat": "Capitales",
+    "q": "¿Cuál es la capital de Samoa?",
+    "opts": [
+      "Apia",
+      "Asmara",
+      "Vientián",
+      "Managua"
+    ],
+    "a": 0
+  },
+  {
+    "cat": "Capitales",
+    "q": "¿Cuál es la capital de San Cristóbal y Nieves?",
+    "opts": [
+      "Doha",
+      "Basseterre",
+      "Malabo",
+      "Adís Abeba"
+    ],
+    "a": 1
+  },
+  {
+    "cat": "Capitales",
+    "q": "¿Cuál es la capital de San Marino?",
+    "opts": [
+      "Kinsasa",
+      "Taskent",
+      "San Marino",
+      "Riad"
+    ],
+    "a": 2
+  },
+  {
+    "cat": "Capitales",
+    "q": "¿Cuál es la capital de San Vicente y las Granadinas?",
+    "opts": [
+      "Praia",
+      "Kingstown",
+      "Ngerulmud",
+      "Londres"
+    ],
+    "a": 1
+  },
+  {
+    "cat": "Capitales",
+    "q": "¿Cuál es la capital de Santa Lucía?",
+    "opts": [
+      "Pionyang",
+      "Ciudad de México",
+      "Varsovia",
+      "Castries"
+    ],
+    "a": 3
+  },
+  {
+    "cat": "Capitales",
+    "q": "¿Cuál es la capital de Santo Tomé y Príncipe?",
+    "opts": [
+      "Santo Tomé",
+      "Tirana",
+      "Luxemburgo",
+      "Monrovia"
+    ],
+    "a": 0
+  },
+  {
+    "cat": "Capitales",
+    "q": "¿Cuál es la capital de Senegal?",
+    "opts": [
+      "Dakar",
+      "Banjul",
+      "Saná",
+      "Pionyang"
+    ],
+    "a": 0
+  },
+  {
+    "cat": "Capitales",
+    "q": "¿Cuál es la capital de Serbia?",
+    "opts": [
+      "Belgrado",
+      "París",
+      "Ereván",
+      "Moroni"
+    ],
+    "a": 0
+  },
+  {
+    "cat": "Capitales",
+    "q": "¿Cuál es la capital de Seychelles?",
+    "opts": [
+      "Victoria",
+      "Estocolmo",
+      "Lima",
+      "Rabat"
+    ],
+    "a": 0
+  },
+  {
+    "cat": "Capitales",
+    "q": "¿Cuál es la capital de Sierra Leona?",
+    "opts": [
+      "Wellington",
+      "Freetown",
+      "Buenos Aires",
+      "Victoria"
+    ],
+    "a": 1
+  },
+  {
+    "cat": "Capitales",
+    "q": "¿Cuál es la capital de Singapur?",
+    "opts": [
+      "Singapur",
+      "Bakú",
+      "Sarajevo",
+      "Conakri"
+    ],
+    "a": 0
+  },
+  {
+    "cat": "Capitales",
+    "q": "¿Cuál es la capital de Siria?",
+    "opts": [
+      "El Cairo",
+      "Atenas",
+      "Damasco",
+      "Tirana"
+    ],
+    "a": 2
+  },
+  {
+    "cat": "Capitales",
+    "q": "¿Cuál es la capital de Somalia?",
+    "opts": [
+      "Mogadiscio",
+      "Mónaco",
+      "Belmopán",
+      "Libreville"
+    ],
+    "a": 0
+  },
+  {
+    "cat": "Capitales",
+    "q": "¿Cuál es la capital de Sri Lanka?",
+    "opts": [
+      "Sri Jayawardenepura Kotte",
+      "Nasáu",
+      "Katmandú",
+      "Port Moresby"
+    ],
+    "a": 0
+  },
+  {
+    "cat": "Capitales",
+    "q": "¿Cuál es la capital de Suazilandia (Esuatini)?",
+    "opts": [
+      "Manila",
+      "Sucre / La Paz",
+      "Mbabane",
+      "Palikir"
+    ],
+    "a": 2
+  },
+  {
+    "cat": "Capitales",
+    "q": "¿Cuál es la capital de Sudáfrica?",
+    "opts": [
+      "Lisboa",
+      "Vientián",
+      "Sucre / La Paz",
+      "Pretoria"
+    ],
+    "a": 3
+  },
+  {
+    "cat": "Capitales",
+    "q": "¿Cuál es la capital de Sudán?",
+    "opts": [
+      "Pionyang",
+      "Jartum",
+      "Moroni",
+      "Tallin"
+    ],
+    "a": 1
+  },
+  {
+    "cat": "Capitales",
+    "q": "¿Cuál es la capital de Sudán del Sur?",
+    "opts": [
+      "Mogadiscio",
+      "Monrovia",
+      "Yuba",
+      "Atenas"
+    ],
+    "a": 2
+  },
+  {
+    "cat": "Capitales",
+    "q": "¿Cuál es la capital de Suecia?",
+    "opts": [
+      "Estocolmo",
+      "Luanda",
+      "Porto-Novo",
+      "Jerusalén"
+    ],
+    "a": 0
+  },
+  {
+    "cat": "Capitales",
+    "q": "¿Cuál es la capital de Suiza?",
+    "opts": [
+      "Berna",
+      "Dili",
+      "Ulán Bator",
+      "Pekín"
+    ],
+    "a": 0
+  },
+  {
+    "cat": "Capitales",
+    "q": "¿Cuál es la capital de Surinam?",
+    "opts": [
+      "Doha",
+      "Paramaribo",
+      "Gitega",
+      "Lima"
+    ],
+    "a": 1
+  },
+  {
+    "cat": "Capitales",
+    "q": "¿Cuál es la capital de Tailandia?",
+    "opts": [
+      "Lomé",
+      "Managua",
+      "Victoria",
+      "Bangkok"
+    ],
+    "a": 3
+  },
+  {
+    "cat": "Capitales",
+    "q": "¿Cuál es la capital de Taiwán?",
+    "opts": [
+      "Taipéi",
+      "Tokio",
+      "Naipyidó",
+      "Wellington"
+    ],
+    "a": 0
+  },
+  {
+    "cat": "Capitales",
+    "q": "¿Cuál es la capital de Tanzania?",
+    "opts": [
+      "Tarawa",
+      "Tallin",
+      "Dodoma",
+      "Gitega"
+    ],
+    "a": 2
+  },
+  {
+    "cat": "Capitales",
+    "q": "¿Cuál es la capital de Tayikistán?",
+    "opts": [
+      "Jerusalén Este / Ramala",
+      "Hanói",
+      "Dusambé",
+      "Tegucigalpa"
+    ],
+    "a": 2
+  },
+  {
+    "cat": "Capitales",
+    "q": "¿Cuál es la capital de Timor Oriental?",
+    "opts": [
+      "Seúl",
+      "Taskent",
+      "Asjabad",
+      "Dili"
+    ],
+    "a": 3
+  },
+  {
+    "cat": "Capitales",
+    "q": "¿Cuál es la capital de Togo?",
+    "opts": [
+      "Manila",
+      "Lomé",
+      "Mónaco",
+      "Yuba"
+    ],
+    "a": 1
+  },
+  {
+    "cat": "Capitales",
+    "q": "¿Cuál es la capital de Tonga?",
+    "opts": [
+      "Nukualofa",
+      "Bruselas",
+      "Nom Pen",
+      "Uagadugú"
+    ],
+    "a": 0
+  },
+  {
+    "cat": "Capitales",
+    "q": "¿Cuál es la capital de Trinidad y Tobago?",
+    "opts": [
+      "Puerto España",
+      "Suva",
+      "Vaduz",
+      "Santiago"
+    ],
+    "a": 0
+  },
+  {
+    "cat": "Capitales",
+    "q": "¿Cuál es la capital de Túnez?",
+    "opts": [
+      "Freetown",
+      "Túnez",
+      "Kuwait",
+      "Pekín"
+    ],
+    "a": 1
+  },
+  {
+    "cat": "Capitales",
+    "q": "¿Cuál es la capital de Turkmenistán?",
+    "opts": [
+      "Teherán",
+      "Madrid",
+      "Gaborone",
+      "Asjabad"
+    ],
+    "a": 3
+  },
+  {
+    "cat": "Capitales",
+    "q": "¿Cuál es la capital de Turquía?",
+    "opts": [
+      "Saint George's",
+      "Ankara",
+      "Bamako",
+      "La Valeta"
+    ],
+    "a": 1
+  },
+  {
+    "cat": "Capitales",
+    "q": "¿Cuál es la capital de Tuvalu?",
+    "opts": [
+      "Port Vila",
+      "Vilna",
+      "Dakar",
+      "Funafuti"
+    ],
+    "a": 3
+  },
+  {
+    "cat": "Capitales",
+    "q": "¿Cuál es la capital de Ucrania?",
+    "opts": [
+      "Bandar Seri Begawan",
+      "Kingstown",
+      "Kiev",
+      "Pionyang"
+    ],
+    "a": 2
+  },
+  {
+    "cat": "Capitales",
+    "q": "¿Cuál es la capital de Uganda?",
+    "opts": [
+      "Túnez",
+      "Malabo",
+      "Dili",
+      "Kampala"
+    ],
+    "a": 3
+  },
+  {
+    "cat": "Capitales",
+    "q": "¿Cuál es la capital de Uruguay?",
+    "opts": [
+      "Madrid",
+      "Brasilia",
+      "Moroni",
+      "Montevideo"
+    ],
+    "a": 3
+  },
+  {
+    "cat": "Capitales",
+    "q": "¿Cuál es la capital de Uzbekistán?",
+    "opts": [
+      "Mogadiscio",
+      "Taskent",
+      "Beirut",
+      "Ciudad de Panamá"
+    ],
+    "a": 1
+  },
+  {
+    "cat": "Capitales",
+    "q": "¿Cuál es la capital de Vanuatu?",
+    "opts": [
+      "Port Moresby",
+      "Port Vila",
+      "Ciudad de Panamá",
+      "Tarawa"
+    ],
+    "a": 1
+  },
+  {
+    "cat": "Capitales",
+    "q": "¿Cuál es la capital de Venezuela?",
+    "opts": [
+      "Seúl",
+      "Caracas",
+      "Manila",
+      "Oslo"
+    ],
+    "a": 1
+  },
+  {
+    "cat": "Capitales",
+    "q": "¿Cuál es la capital de Vietnam?",
+    "opts": [
+      "Bisáu",
+      "Lilongüe",
+      "Hanói",
+      "Pionyang"
+    ],
+    "a": 2
+  },
+  {
+    "cat": "Capitales",
+    "q": "¿Cuál es la capital de Yemen?",
+    "opts": [
+      "Saná",
+      "Managua",
+      "Bangkok",
+      "Freetown"
+    ],
+    "a": 0
+  },
+  {
+    "cat": "Capitales",
+    "q": "¿Cuál es la capital de Yibuti?",
+    "opts": [
+      "Montevideo",
+      "Ereván",
+      "Yibuti",
+      "Moscú"
+    ],
+    "a": 2
+  },
+  {
+    "cat": "Capitales",
+    "q": "¿Cuál es la capital de Zambia?",
+    "opts": [
+      "Vilna",
+      "Liubliana",
+      "Lusaka",
+      "Dodoma"
+    ],
+    "a": 2
+  },
+  {
+    "cat": "Capitales",
+    "q": "¿Cuál es la capital de Zimbabue?",
+    "opts": [
+      "Maseru",
+      "Harare",
+      "Roma",
+      "Hanói"
+    ],
+    "a": 1
+  }
+]
