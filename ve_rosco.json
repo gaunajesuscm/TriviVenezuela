@@ -1,0 +1,248 @@
+[
+  {
+    "l": "A",
+    "type": "Empieza por",
+    "clue": "Alimento redondo de maíz precocido, rey del desayuno venezolano.",
+    "ans": "arepa"
+  },
+  {
+    "l": "A",
+    "type": "Empieza por",
+    "clue": "Árbol nacional de Venezuela de flores amarillas.",
+    "ans": "araguaney"
+  },
+  {
+    "l": "A",
+    "type": "Empieza por",
+    "clue": "Canto navideño tradicional venezolano de diciembre.",
+    "ans": "aguinaldo"
+  },
+  {
+    "l": "B",
+    "type": "Empieza por",
+    "clue": "Apellido del Libertador Simón _____.",
+    "ans": "bolivar"
+  },
+  {
+    "l": "B",
+    "type": "Empieza por",
+    "clue": "Ciudad capital del estado Lara.",
+    "ans": "barquisimeto"
+  },
+  {
+    "l": "B",
+    "type": "Empieza por",
+    "clue": "Deporte más popular de Venezuela jugado en la LVBP.",
+    "ans": "beisbol"
+  },
+  {
+    "l": "C",
+    "type": "Empieza por",
+    "clue": "Instrumento musical venezolano de cuatro cuerdas.",
+    "ans": "cuatro"
+  },
+  {
+    "l": "C",
+    "type": "Empieza por",
+    "clue": "Capital de Venezuela.",
+    "ans": "caracas"
+  },
+  {
+    "l": "C",
+    "type": "Empieza por",
+    "clue": "Tortilla gruesa hecha de maíz tierno molido.",
+    "ans": "cachapa"
+  },
+  {
+    "l": "C",
+    "type": "Empieza por",
+    "clue": "Estado donde se libró la batalla final de la independencia en 1821.",
+    "ans": "carabobo"
+  },
+  {
+    "l": "D",
+    "type": "Contiene la",
+    "clue": "Bebida navideña cremosa a base de huevo, leche y licor.",
+    "ans": "ponche de crema"
+  },
+  {
+    "l": "D",
+    "type": "Empieza por",
+    "clue": "Apellido del famoso director de orquesta venezolano Gustavo.",
+    "ans": "dudamel"
+  },
+  {
+    "l": "E",
+    "type": "Empieza por",
+    "clue": "Territorio en reclamación ubicado al este del río del mismo nombre.",
+    "ans": "esequibo"
+  },
+  {
+    "l": "E",
+    "type": "Empieza por",
+    "clue": "Masa frita doblada en media luna rellena de queso o carne.",
+    "ans": "empanada"
+  },
+  {
+    "l": "F",
+    "type": "Empieza por",
+    "clue": "Estado donde se encuentra la ciudad de Coro y los Médanos.",
+    "ans": "falcon"
+  },
+  {
+    "l": "F",
+    "type": "Empieza por",
+    "clue": "Instrumento de fricción indispensable en la gaita zuliana.",
+    "ans": "furro"
+  },
+  {
+    "l": "G",
+    "type": "Empieza por",
+    "clue": "Género musical navideño tradicional del estado Zulia.",
+    "ans": "gaita"
+  },
+  {
+    "l": "G",
+    "type": "Empieza por",
+    "clue": "Pan dulce enrollado con papelón, anís y queso.",
+    "ans": "golfeado"
+  },
+  {
+    "l": "H",
+    "type": "Empieza por",
+    "clue": "Plato típico navideño envuelto en hojas de plátano.",
+    "ans": "hallaca"
+  },
+  {
+    "l": "I",
+    "type": "Contiene la",
+    "clue": "Cantante conocido como 'El Tío Simón' (apellido).",
+    "ans": "diaz"
+  },
+  {
+    "l": "J",
+    "type": "Empieza por",
+    "clue": "Baile y música tradicional de los llanos venezolanos.",
+    "ans": "joropo"
+  },
+  {
+    "l": "L",
+    "type": "Empieza por",
+    "clue": "Equipo de béisbol de Caracas con mascota felina.",
+    "ans": "leones"
+  },
+  {
+    "l": "L",
+    "type": "Empieza por",
+    "clue": "Gran masa de agua dulce y salobre ubicada en el estado Zulia.",
+    "ans": "lago de maracaibo"
+  },
+  {
+    "l": "M",
+    "type": "Empieza por",
+    "clue": "Ciudad capital del estado Zulia.",
+    "ans": "maracaibo"
+  },
+  {
+    "l": "M",
+    "type": "Empieza por",
+    "clue": "Equipo de béisbol cuya sede es Valencia.",
+    "ans": "magallanes"
+  },
+  {
+    "l": "M",
+    "type": "Empieza por",
+    "clue": "Isla más grande de Venezuela en el mar Caribe.",
+    "ans": "margarita"
+  },
+  {
+    "l": "N",
+    "type": "Empieza por",
+    "clue": "Época del año celebrada el 25 de diciembre.",
+    "ans": "navidad"
+  },
+  {
+    "l": "O",
+    "type": "Empieza por",
+    "clue": "Flor nacional de Venezuela.",
+    "ans": "orquidea"
+  },
+  {
+    "l": "O",
+    "type": "Empieza por",
+    "clue": "Río más largo e importante de Venezuela.",
+    "ans": "orinoco"
+  },
+  {
+    "l": "O",
+    "type": "Empieza por",
+    "clue": "Ingrediente natural que da color amarillo a la masa de la hallaca.",
+    "ans": "onoto"
+  },
+  {
+    "l": "P",
+    "type": "Empieza por",
+    "clue": "Famoso pan relleno de jamón, tocineta, pasas y aceitunas.",
+    "ans": "pan de jamon"
+  },
+  {
+    "l": "P",
+    "type": "Empieza por",
+    "clue": "Plato típico con arroz, caraotas, carne mechada y tajadas.",
+    "ans": "pabellon"
+  },
+  {
+    "l": "Q",
+    "type": "Contiene la",
+    "clue": "Pasapalo venezolano de queso envuelto en masa frita.",
+    "ans": "tequeno"
+  },
+  {
+    "l": "R",
+    "type": "Empieza por",
+    "clue": "Tepuy majestuoso de la Gran Sabana en el estado Bolívar.",
+    "ans": "roraima"
+  },
+  {
+    "l": "S",
+    "type": "Empieza por",
+    "clue": "Catarata más alta del mundo ubicada en Bolívar.",
+    "ans": "salto angel"
+  },
+  {
+    "l": "T",
+    "type": "Empieza por",
+    "clue": "Ave nacional de Venezuela de colores naranja y negro.",
+    "ans": "turpial"
+  },
+  {
+    "l": "T",
+    "type": "Empieza por",
+    "clue": "Equipo de béisbol de Maracay, estado Aragua.",
+    "ans": "tigres"
+  },
+  {
+    "l": "V",
+    "type": "Empieza por",
+    "clue": "Ciudad capital del estado Carabobo.",
+    "ans": "valencia"
+  },
+  {
+    "l": "V",
+    "type": "Empieza por",
+    "clue": "Apodo de la selección nacional de fútbol de Venezuela.",
+    "ans": "vinotinto"
+  },
+  {
+    "l": "Y",
+    "type": "Contiene la",
+    "clue": "Árbol nacional de Venezuela de flores amarillas.",
+    "ans": "araguaney"
+  },
+  {
+    "l": "Z",
+    "type": "Empieza por",
+    "clue": "Estado petrolero y cuna de la gaita.",
+    "ans": "zulia"
+  }
+]

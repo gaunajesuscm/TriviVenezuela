@@ -6,6 +6,7 @@
   <title>TriviVenezuela / TriviMundo - Edición Pro</title>
   <script src="https://cdn.tailwindcss.com"></script>
   <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.9.3/dist/confetti.browser.min.js"></script>
   <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
   <style>
     body {
@@ -416,6 +417,32 @@
     </section>
 
   </main>
+
+  <!-- ROSCO COMPLETE CELEBRATION MODAL -->
+  <div id="modal-rosco-complete" class="hidden fixed inset-0 bg-black/80 backdrop-blur-md z-50 flex items-center justify-center p-4">
+    <div class="glass rounded-3xl max-w-md w-full p-8 text-center border-2 border-yellow-400 shadow-2xl space-y-5 animate-bounce-once">
+      <div class="text-6xl">🎉🏆🎉</div>
+      <h2 class="text-3xl sm:text-4xl font-display font-bold text-yellow-400">¡Rosco Completado!</h2>
+      <p id="rosco-complete-player" class="text-lg font-bold text-white"></p>
+      <div class="grid grid-cols-3 gap-3 bg-slate-900/70 p-4 rounded-2xl border border-white/10">
+        <div>
+          <div id="rc-correct" class="text-3xl font-bold text-green-400">0</div>
+          <div class="text-[11px] uppercase tracking-wider text-slate-300">Aciertos</div>
+        </div>
+        <div>
+          <div id="rc-wrong" class="text-3xl font-bold text-red-400">0</div>
+          <div class="text-[11px] uppercase tracking-wider text-slate-300">Fallos</div>
+        </div>
+        <div>
+          <div id="rc-pts" class="text-3xl font-bold text-yellow-400">0</div>
+          <div class="text-[11px] uppercase tracking-wider text-slate-300">Puntos</div>
+        </div>
+      </div>
+      <button onclick="closeRoscoCompleteAndNext()" class="w-full py-3.5 rounded-2xl bg-gradient-to-r from-yellow-400 to-orange-500 text-slate-950 font-display text-lg font-bold shadow-lg hover:scale-[1.02] transition">
+        Siguiente Turno →
+      </button>
+    </div>
+  </div>
 
   <!-- LEADERBOARD MODAL -->
   <div id="modal-leaderboard" class="hidden fixed inset-0 bg-black/70 backdrop-blur-sm z-50 flex items-center justify-center p-4">
@@ -1327,13 +1354,28 @@
     // ---------- PASAPALABRA (120s) ----------
     let roscoState = []; let roscoIdx = 0;
     function normalize(s) { return s.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '').trim(); }
-    let roscoOffset = 0;
+    let roscoUsedClues = { ve: new Set(), intl: new Set() };
     function initRosco() {
-      const base = roscoBank[region].slice();
-      // Rotate starting point for each player/team so they never get the exact same order
-      const rotated = base.slice(roscoOffset % base.length).concat(base.slice(0, roscoOffset % base.length));
-      roscoOffset += 5;
-      roscoState = shuffle(rotated).map(x => ({ ...x, status: 'pending' }));
+      const all = roscoBank[region].slice();
+      // Group by letter so each rosco has distinct letters with varied clues
+      const byLetter = {};
+      all.forEach(item => {
+        if (!byLetter[item.l]) byLetter[item.l] = [];
+        byLetter[item.l].push(item);
+      });
+      const picked = [];
+      Object.keys(byLetter).forEach(letter => {
+        const candidates = byLetter[letter];
+        let unused = candidates.filter(c => !roscoUsedClues[region].has(c.clue));
+        if (unused.length === 0) {
+          candidates.forEach(c => roscoUsedClues[region].delete(c.clue));
+          unused = candidates;
+        }
+        const chosen = unused[Math.floor(Math.random() * unused.length)];
+        roscoUsedClues[region].add(chosen.clue);
+        picked.push({ ...chosen, status: 'pending' });
+      });
+      roscoState = shuffle(picked);
       roscoIdx = 0;
       document.getElementById('rosco-feedback').innerText = '';
       renderRosco();
@@ -1354,16 +1396,50 @@
         if (i === roscoIdx) cls = 'rosco-active';
         return `<div class="rosco-letter ${cls}" style="left:${c + r * Math.cos(a)}px; top:${c + r * Math.sin(a)}px;">${item.l}</div>`;
       }).join('');
-      const cur = roscoState[roscoIdx];
-      document.getElementById('rosco-clue-type').innerText = `${cur.type} "${cur.l}"`;
-      document.getElementById('rosco-clue-text').innerText = cur.clue;
-      document.getElementById('rosco-progress').innerText = `${roscoState.filter(x => x.status === 'correct' || x.status === 'wrong').length}/${roscoState.length}`;
+      const doneCount = roscoState.filter(x => x.status === 'correct' || x.status === 'wrong').length;
+      document.getElementById('rosco-progress').innerText = `${doneCount}/${roscoState.length}`;
+      if (roscoIdx >= 0 && roscoState[roscoIdx]) {
+        const cur = roscoState[roscoIdx];
+        document.getElementById('rosco-clue-type').innerText = `${cur.type} "${cur.l}"`;
+        document.getElementById('rosco-clue-text').innerText = cur.clue;
+      } else {
+        document.getElementById('rosco-clue-type').innerText = 'COMPLETADO';
+        document.getElementById('rosco-clue-text').innerText = '¡Excelente partida! Has respondido todas las letras del rosco.';
+      }
       document.getElementById('rosco-answer-input').value = '';
     }
+    function closeRoscoCompleteAndNext() {
+      document.getElementById('modal-rosco-complete').classList.add('hidden');
+      advanceTurn();
+    }
+
+    function celebrateRoscoComplete() {
+      const correctCount = roscoState.filter(x => x.status === 'correct').length;
+      const wrongCount = roscoState.filter(x => x.status === 'wrong').length;
+      document.getElementById('rosco-complete-player').innerText = participants[currentIdx].name;
+      document.getElementById('rc-correct').innerText = correctCount;
+      document.getElementById('rc-wrong').innerText = wrongCount;
+      document.getElementById('rc-pts').innerText = correctCount * 15;
+      document.getElementById('modal-rosco-complete').classList.remove('hidden');
+
+      playTone(523, 0.15);
+      setTimeout(() => playTone(659, 0.15), 140);
+      setTimeout(() => playTone(784, 0.35), 280);
+
+      if (typeof confetti === 'function') {
+        confetti({ particleCount: 120, spread: 80, origin: { y: 0.6 } });
+        setTimeout(() => confetti({ particleCount: 80, angle: 60, spread: 60, origin: { x: 0 } }), 250);
+        setTimeout(() => confetti({ particleCount: 80, angle: 120, spread: 60, origin: { x: 1 } }), 400);
+      }
+    }
+
     function advanceRosco() {
       if (!roscoState.some(x => x.status === 'pending' || x.status === 'pass')) {
         stopTimer();
+        roscoIdx = -1; // so no letter stays highlighted yellow
+        renderRosco();
         document.getElementById('rosco-feedback').innerHTML = `<span class="text-yellow-300">¡Rosco completado! 🎉</span>`;
+        setTimeout(celebrateRoscoComplete, 350);
         return;
       }
       do { roscoIdx = (roscoIdx + 1) % roscoState.length; } while (roscoState[roscoIdx].status === 'correct' || roscoState[roscoIdx].status === 'wrong');
@@ -1661,6 +1737,26 @@
                 existing.add(item.q);
               }
             });
+          });
+        } catch (e) {}
+      }
+
+      const roscoFiles = [
+        { url: 've_rosco.json', region: 've' },
+        { url: 'intl_rosco.json', region: 'intl' }
+      ];
+      for (const f of roscoFiles) {
+        try {
+          const res = await fetch(f.url);
+          if (!res.ok) continue;
+          const data = await res.json();
+          if (!Array.isArray(data)) continue;
+          const existing = new Set(roscoBank[f.region].map(x => x.clue));
+          data.forEach(item => {
+            if (item && item.l && item.clue && item.ans && !existing.has(item.clue)) {
+              roscoBank[f.region].push(item);
+              existing.add(item.clue);
+            }
           });
         } catch (e) {}
       }

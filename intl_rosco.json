@@ -1,0 +1,248 @@
+[
+  {
+    "l": "A",
+    "type": "Empieza por",
+    "clue": "Continente donde se encuentran Brasil y Venezuela.",
+    "ans": "america"
+  },
+  {
+    "l": "A",
+    "type": "Empieza por",
+    "clue": "País cuya capital es Buenos Aires.",
+    "ans": "argentina"
+  },
+  {
+    "l": "A",
+    "type": "Empieza por",
+    "clue": "País y continente famoso por los canguros.",
+    "ans": "australia"
+  },
+  {
+    "l": "A",
+    "type": "Empieza por",
+    "clue": "País europeo cuya capital es Berlín.",
+    "ans": "alemania"
+  },
+  {
+    "l": "B",
+    "type": "Empieza por",
+    "clue": "País de Sudamérica con más mundiales de fútbol.",
+    "ans": "brasil"
+  },
+  {
+    "l": "B",
+    "type": "Empieza por",
+    "clue": "Ciudad famosa por el muro que cayó en 1989.",
+    "ans": "berlin"
+  },
+  {
+    "l": "B",
+    "type": "Empieza por",
+    "clue": "Compositor alemán de la Novena Sinfonía.",
+    "ans": "beethoven"
+  },
+  {
+    "l": "C",
+    "type": "Empieza por",
+    "clue": "País asiático famoso por la Gran Muralla.",
+    "ans": "china"
+  },
+  {
+    "l": "C",
+    "type": "Empieza por",
+    "clue": "País norteamericano cuya capital es Ottawa.",
+    "ans": "canada"
+  },
+  {
+    "l": "C",
+    "type": "Empieza por",
+    "clue": "País sudamericano cuya capital es Santiago.",
+    "ans": "chile"
+  },
+  {
+    "l": "D",
+    "type": "Empieza por",
+    "clue": "País europeo cuya capital es Copenhague.",
+    "ans": "dinamarca"
+  },
+  {
+    "l": "E",
+    "type": "Empieza por",
+    "clue": "País africano donde están las famosas pirámides.",
+    "ans": "egipto"
+  },
+  {
+    "l": "E",
+    "type": "Empieza por",
+    "clue": "País europeo cuya capital es Madrid.",
+    "ans": "espana"
+  },
+  {
+    "l": "E",
+    "type": "Empieza por",
+    "clue": "Montaña más alta del mundo sobre el nivel del mar.",
+    "ans": "everest"
+  },
+  {
+    "l": "F",
+    "type": "Empieza por",
+    "clue": "País europeo donde está la Torre Eiffel.",
+    "ans": "francia"
+  },
+  {
+    "l": "F",
+    "type": "Empieza por",
+    "clue": "País nórdico hogar oficial de Santa Claus.",
+    "ans": "finlandia"
+  },
+  {
+    "l": "G",
+    "type": "Contiene la",
+    "clue": "País donde nacieron los Juegos Olímpicos.",
+    "ans": "grecia"
+  },
+  {
+    "l": "G",
+    "type": "Empieza por",
+    "clue": "Isla más grande del mundo.",
+    "ans": "groenlandia"
+  },
+  {
+    "l": "H",
+    "type": "Empieza por",
+    "clue": "País europeo cuya capital es Budapest.",
+    "ans": "hungria"
+  },
+  {
+    "l": "I",
+    "type": "Empieza por",
+    "clue": "País europeo con forma de bota.",
+    "ans": "italia"
+  },
+  {
+    "l": "I",
+    "type": "Empieza por",
+    "clue": "País asiático donde se encuentra el Taj Mahal.",
+    "ans": "india"
+  },
+  {
+    "l": "J",
+    "type": "Empieza por",
+    "clue": "País conocido como la tierra del sol naciente.",
+    "ans": "japon"
+  },
+  {
+    "l": "J",
+    "type": "Empieza por",
+    "clue": "Planeta más grande del sistema solar.",
+    "ans": "jupiter"
+  },
+  {
+    "l": "L",
+    "type": "Empieza por",
+    "clue": "Capital de Inglaterra.",
+    "ans": "londres"
+  },
+  {
+    "l": "L",
+    "type": "Empieza por",
+    "clue": "Capital de Perú.",
+    "ans": "lima"
+  },
+  {
+    "l": "M",
+    "type": "Empieza por",
+    "clue": "Planeta conocido como el planeta rojo.",
+    "ans": "marte"
+  },
+  {
+    "l": "M",
+    "type": "Empieza por",
+    "clue": "País cuya capital es Ciudad de México.",
+    "ans": "mexico"
+  },
+  {
+    "l": "N",
+    "type": "Empieza por",
+    "clue": "Río más famoso de Egipto.",
+    "ans": "nilo"
+  },
+  {
+    "l": "N",
+    "type": "Empieza por",
+    "clue": "País europeo cuya capital es Oslo.",
+    "ans": "noruega"
+  },
+  {
+    "l": "O",
+    "type": "Empieza por",
+    "clue": "Gran masa de agua salada que cubre el planeta.",
+    "ans": "oceano"
+  },
+  {
+    "l": "P",
+    "type": "Empieza por",
+    "clue": "Capital de Francia.",
+    "ans": "paris"
+  },
+  {
+    "l": "P",
+    "type": "Empieza por",
+    "clue": "País cuya capital es Lisboa.",
+    "ans": "portugal"
+  },
+  {
+    "l": "P",
+    "type": "Empieza por",
+    "clue": "Pastel navideño tradicional de Italia.",
+    "ans": "panettone"
+  },
+  {
+    "l": "R",
+    "type": "Empieza por",
+    "clue": "País más grande del mundo por superficie.",
+    "ans": "rusia"
+  },
+  {
+    "l": "R",
+    "type": "Empieza por",
+    "clue": "Capital de Italia.",
+    "ans": "roma"
+  },
+  {
+    "l": "S",
+    "type": "Empieza por",
+    "clue": "País europeo famoso por sus relojes, bancos y chocolates.",
+    "ans": "suiza"
+  },
+  {
+    "l": "S",
+    "type": "Empieza por",
+    "clue": "País europeo cuya capital es Estocolmo.",
+    "ans": "suecia"
+  },
+  {
+    "l": "T",
+    "type": "Empieza por",
+    "clue": "Capital de Japón.",
+    "ans": "tokio"
+  },
+  {
+    "l": "T",
+    "type": "Empieza por",
+    "clue": "País cuya capital es Bangkok.",
+    "ans": "tailandia"
+  },
+  {
+    "l": "U",
+    "type": "Empieza por",
+    "clue": "País sudamericano cuya capital es Montevideo.",
+    "ans": "uruguay"
+  },
+  {
+    "l": "V",
+    "type": "Empieza por",
+    "clue": "País más pequeño del mundo.",
+    "ans": "vaticano"
+  }
+]
