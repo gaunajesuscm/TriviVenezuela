@@ -285,7 +285,10 @@
 
     <!-- V/F VIEW -->
     <section id="view-vf" class="hidden max-w-3xl mx-auto glass rounded-3xl p-6 sm:p-8 shadow-2xl text-center">
-      <span id="vf-cat" class="inline-block px-3 py-1 rounded-full bg-emerald-600/40 border border-emerald-400/40 text-xs font-bold mb-4"></span>
+      <div class="flex justify-center items-center gap-2 mb-4">
+        <span id="vf-cat" class="inline-block px-3 py-1 rounded-full bg-emerald-600/40 border border-emerald-400/40 text-xs font-bold"></span>
+        <span id="vf-remaining" class="px-2.5 py-0.5 rounded-full bg-white/10 text-[11px] font-semibold text-yellow-300"></span>
+      </div>
       <h2 id="vf-question" class="text-xl sm:text-2xl font-bold mb-8 leading-snug"></h2>
       <div class="grid grid-cols-2 gap-4 max-w-md mx-auto">
         <button id="vf-btn-true" onclick="answerVF(true)" class="py-5 rounded-2xl bg-green-600 hover:bg-green-500 font-display text-2xl font-bold shadow-lg transition">VERDADERO</button>
@@ -681,7 +684,17 @@
           { cat: 'Historia', q: 'La capital de Venezuela es Maracaibo.', a: false },
           { cat: 'Cultura', q: 'El tequeño es un pasapalo típico relleno de queso.', a: true },
           { cat: 'Deportes', q: 'El béisbol es uno de los deportes más populares de Venezuela.', a: true },
-          { cat: 'Cultura', q: 'El Araguaney es el ave nacional de Venezuela.', a: false }
+          { cat: 'Cultura', q: 'El Araguaney es el ave nacional de Venezuela.', a: false },
+          { cat: 'Navidad', q: 'La gaita zuliana es un género musical típico de diciembre en Venezuela.', a: true },
+          { cat: 'Cultura', q: 'La arepa venezolana tradicionalmente se hace con harina de trigo.', a: false },
+          { cat: 'Historia', q: 'El Salto Ángel es la caída de agua más alta del mundo.', a: true },
+          { cat: 'Música', q: 'El cuatro venezolano tiene cuatro cuerdas.', a: true },
+          { cat: 'Deportes', q: 'A la selección de fútbol de Venezuela se le llama La Vinotinto.', a: true },
+          { cat: 'Historia', q: 'Simón Bolívar nació en la ciudad de Valencia.', a: false },
+          { cat: 'Cultura', q: 'La orquídea es la flor nacional de Venezuela.', a: true },
+          { cat: 'Navidad', q: 'El pan de jamón tradicional lleva aceitunas y uvas pasas.', a: true },
+          { cat: 'Cultura', q: 'El turpial es el árbol nacional de Venezuela.', a: false },
+          { cat: 'Historia', q: 'Valencia es la capital del estado Carabobo.', a: true }
         ],
         adultos: [
           { cat: 'Deportes', q: 'Luis Aparicio es el único venezolano exaltado al Salón de la Fama de Cooperstown.', a: true },
@@ -692,7 +705,43 @@
           { cat: 'Deportes', q: 'Andrés Galarraga ganó el premio MVP de la Liga Nacional en 1996.', a: false },
           { cat: 'Música', q: 'Simón Díaz ganó un Grammy Latino a la Trayectoria en 2008.', a: true },
           { cat: 'Historia', q: 'El estado más extenso de Venezuela es Amazonas.', a: false },
-          { cat: 'Navidad', q: 'La "Misa de Aguinaldo" en Venezuela se celebra tradicionalmente al amanecer en diciembre.', a: true }
+          { cat: 'Navidad', q: 'La "Misa de Aguinaldo" en Venezuela se celebra tradicionalmente al amanecer en diciembre.', a: true },
+          { cat: 'Deportes', q: 'Miguel Cabrera ganó la Triple Corona de la MLB en el año 2012.', a: true },
+          { cat: 'Deportes', q: 'Yulimar Rojas rompió el récord mundial de salto triple en los Juegos Olímpicos de Tokio 2020.', a: true },
+          { cat: 'Deportes', q: 'El estadio de los Navegantes del Magallanes en Valencia se llama Estadio Universitario.', a: false },
+          { cat: 'Deportes', q: 'Pastor Maldonado ganó el Gran Premio de España de Fórmula 1 en 2012.', a: true },
+          { cat: 'Deportes', q: 'Tiburones de La Guaira ganó la Serie del Caribe de 2024 en Miami.', a: true },
+          { cat: 'Deportes', q: 'Carl Herrera fue el primer venezolano en jugar y ser campeón en la NBA.', a: true },
+          { cat: 'Deportes', q: 'Johan Santana ganó tres premios Cy Young en su carrera en Grandes Ligas.', a: false },
+          { cat: 'Deportes', q: 'Ronald Acuña Jr. logró una temporada histórica de 40 jonrones y 70 bases robadas en 2023.', a: true },
+          { cat: 'Deportes', q: 'Omar Vizquel ganó 11 Guantes de Oro como campocorto en la MLB.', a: true },
+          { cat: 'Deportes', q: 'Rubén Limardo ganó medalla de oro en natación en Londres 2012.', a: false },
+          { cat: 'Música', q: 'Hugo Blanco compuso tanto "Moliendo Café" como "El Burrito Sabanero".', a: true },
+          { cat: 'Música', q: "Oscar D'León nació en Maracaibo, estado Zulia.", a: false },
+          { cat: 'Música', q: 'Aldemaro Romero fue el creador del género musical conocido como "Onda Nueva".', a: true },
+          { cat: 'Música', q: 'La agrupación Guaco es originaria de la ciudad de Barquisimeto.', a: false },
+          { cat: 'Música', q: 'La canción "Caballo Viejo" fue compuesta por Chelique Sarabia.', a: false },
+          { cat: 'Música', q: 'Gustavo Dudamel nació en Barquisimeto, estado Lara.', a: true },
+          { cat: 'Música', q: 'La letra del Himno Nacional "Gloria al Bravo Pueblo" fue escrita por Vicente Salias.', a: true },
+          { cat: 'Cultura', q: 'Rómulo Gallegos escribió la novela "Doña Bárbara" en 1929.', a: true },
+          { cat: 'Cultura', q: 'Carlos Cruz-Diez diseñó el famoso piso cromático del Aeropuerto de Maiquetía.', a: true },
+          { cat: 'Cultura', q: 'Jacinto Convit ganó el Premio Nobel de Medicina en 1980.', a: false },
+          { cat: 'Cultura', q: 'Baruj Benacerraf fue el venezolano que ganó el Premio Nobel de Medicina en 1980.', a: true },
+          { cat: 'Cultura', q: 'Venezuela logró el histórico "Back-to-Back" en Miss Universo en 2008 y 2009.', a: true },
+          { cat: 'Cultura', q: 'El chigüire es el roedor más grande del mundo.', a: true },
+          { cat: 'Cultura', q: 'Humberto Fernández-Morán inventó el bisturí de punta de diamante.', a: true },
+          { cat: 'Historia', q: 'El río Orinoco es el río más largo e importante de Venezuela.', a: true },
+          { cat: 'Historia', q: 'El Puente General Rafael Urdaneta cruza el río Orinoco.', a: false },
+          { cat: 'Historia', q: 'La capital del estado Nueva Esparta es Porlamar.', a: false },
+          { cat: 'Historia', q: 'La Cueva del Guácharo se encuentra en el estado Monagas.', a: true },
+          { cat: 'Historia', q: 'El Acuerdo de Ginebra sobre el Esequibo se firmó en 1966.', a: true },
+          { cat: 'Historia', q: 'Cumaná fue fundada antes que Caracas.', a: true },
+          { cat: 'Historia', q: 'El Parque Nacional Morrocoy está ubicado en el estado Carabobo.', a: false },
+          { cat: 'Navidad', q: 'El Ponche Crema fue inventado en Venezuela en el año 1900 por Eliodoro González P.', a: true },
+          { cat: 'Navidad', q: 'La festividad de "Las Zaragozas" en Sanare se celebra cada 28 de diciembre.', a: true },
+          { cat: 'Navidad', q: 'La "Paradura del Niño" es una tradición navideña típica del oriente venezolano.', a: false },
+          { cat: 'Navidad', q: 'La hallaca andina se caracteriza por llevar garbanzos en su guiso.', a: true },
+          { cat: 'Navidad', q: 'El Día de la Chinita en Maracaibo se celebra cada 18 de noviembre.', a: true }
         ]
       },
       intl: {
@@ -700,7 +749,13 @@
           { cat: 'Cultura', q: 'El sol es una estrella.', a: true },
           { cat: 'Historia', q: 'La Gran Muralla está ubicada en Japón.', a: false },
           { cat: 'Deportes', q: 'Un partido de fútbol dura 90 minutos reglamentarios.', a: true },
-          { cat: 'Cultura', q: 'Los pingüinos viven de forma natural en el Polo Norte.', a: false }
+          { cat: 'Cultura', q: 'Los pingüinos viven de forma natural en el Polo Norte.', a: false },
+          { cat: 'Cultura', q: 'Júpiter es el planeta más grande del sistema solar.', a: true },
+          { cat: 'Historia', q: 'La Torre Eiffel se encuentra en la ciudad de París.', a: true },
+          { cat: 'Cultura', q: 'El océano Atlántico es más grande que el océano Pacífico.', a: false },
+          { cat: 'Deportes', q: 'En un equipo de fútbol juegan 11 personas en la cancha.', a: true },
+          { cat: 'Cultura', q: 'Las ballenas son peces.', a: false },
+          { cat: 'Navidad', q: 'En Australia la Navidad se celebra en verano.', a: true }
         ],
         adultos: [
           { cat: 'Historia', q: 'El río Nilo se encuentra en Sudamérica.', a: false },
@@ -710,7 +765,35 @@
           { cat: 'Deportes', q: 'El baloncesto fue inventado por el profesor James Naismith en 1891.', a: true },
           { cat: 'Música', q: 'Freddie Mercury nació en Inglaterra.', a: false },
           { cat: 'Historia', q: 'La capital de Canadá es Toronto.', a: false },
-          { cat: 'Cultura', q: 'El sonido viaja más rápido en el agua que en el aire.', a: true }
+          { cat: 'Cultura', q: 'El sonido viaja más rápido en el agua que en el aire.', a: true },
+          { cat: 'Historia', q: 'El Muro de Berlín cayó en el año 1989.', a: true },
+          { cat: 'Historia', q: 'La capital de Australia es Sídney.', a: false },
+          { cat: 'Historia', q: 'Machu Picchu fue construido por los incas en el siglo XV.', a: true },
+          { cat: 'Historia', q: 'La Primera Guerra Mundial comenzó en 1914.', a: true },
+          { cat: 'Historia', q: 'La ciudad de Estambul se llamaba anteriormente Constantinopla.', a: true },
+          { cat: 'Historia', q: 'El desierto del Sahara se encuentra en Asia.', a: false },
+          { cat: 'Historia', q: 'La Ciudad del Vaticano es el país más pequeño del mundo.', a: true },
+          { cat: 'Historia', q: 'El Canal de Panamá conecta el océano Atlántico con el océano Índico.', a: false },
+          { cat: 'Cultura', q: 'El símbolo químico del oro es "Au".', a: true },
+          { cat: 'Cultura', q: 'El hueso más largo del cuerpo humano es el fémur.', a: true },
+          { cat: 'Cultura', q: 'Gabriel García Márquez escribió "Cien años de soledad".', a: true },
+          { cat: 'Cultura', q: 'El oxígeno es el gas más abundante en la atmósfera de la Tierra.', a: false },
+          { cat: 'Cultura', q: 'La pintura "La Mona Lisa" se exhibe en el Museo del Louvre en París.', a: true },
+          { cat: 'Cultura', q: 'La moneda oficial de Japón es el yuan.', a: false },
+          { cat: 'Cultura', q: 'El páncreas es el órgano humano que produce la insulina.', a: true },
+          { cat: 'Deportes', q: 'Brasil es el país con más Copas Mundiales de Fútbol masculino.', a: true },
+          { cat: 'Deportes', q: 'Rafael Nadal ganó 14 títulos de Roland Garros en su carrera.', a: true },
+          { cat: 'Deportes', q: 'Los primeros Juegos Olímpicos modernos se celebraron en Londres en 1896.', a: false },
+          { cat: 'Deportes', q: 'Un partido reglamentario de la NBA dura 48 minutos.', a: true },
+          { cat: 'Deportes', q: 'El torneo de tenis de Wimbledon se juega sobre superficie de arcilla.', a: false },
+          { cat: 'Música', q: 'La banda The Beatles se formó en Liverpool.', a: true },
+          { cat: 'Música', q: 'El álbum "Thriller" de Michael Jackson es el más vendido de la historia.', a: true },
+          { cat: 'Música', q: 'Un violín estándar tiene 6 cuerdas.', a: false },
+          { cat: 'Música', q: 'Wolfgang Amadeus Mozart nació en Austria.', a: true },
+          { cat: 'Navidad', q: 'La tradición del árbol de Navidad decorado se originó en Alemania.', a: true },
+          { cat: 'Navidad', q: 'En Japón es muy común cenar KFC (pollo frito) en Navidad.', a: true },
+          { cat: 'Navidad', q: 'La canción "Jingle Bells" fue la primera en ser interpretada en el espacio.', a: true },
+          { cat: 'Navidad', q: 'El pastel navideño tradicional de Italia se llama Panettone.', a: true }
         ]
       }
     };
@@ -1175,6 +1258,8 @@
       const pool = filterCat(vfBank[region][difficulty]);
       curVF = nextFromQueue('vf', pool);
       document.getElementById('vf-cat').innerText = `${curVF.cat} • ${difficulty.toUpperCase()}`;
+      const vfRem = document.getElementById('vf-remaining');
+      if (vfRem) vfRem.innerText = `Quedan ${getRemainingCount('vf', pool)} sin usar`;
       document.getElementById('vf-question').innerText = curVF.q;
       document.getElementById('vf-feedback').innerText = '';
       document.getElementById('vf-next-btn').classList.add('hidden');
@@ -1478,7 +1563,29 @@
           // Silently fallback to built-in bank if file not present or offline
         }
       }
-    }
+    
+      const vfFiles = [
+        { url: 've_vf.json', region: 've' },
+        { url: 'intl_vf.json', region: 'intl' }
+      ];
+      for (const f of vfFiles) {
+        try {
+          const res = await fetch(f.url);
+          if (!res.ok) continue;
+          const data = await res.json();
+          if (!Array.isArray(data)) continue;
+          ['adultos', 'familiar'].forEach(diff => {
+            const existing = new Set(vfBank[f.region][diff].map(item => item.q));
+            data.forEach(item => {
+              if (item && item.q && !existing.has(item.q)) {
+                vfBank[f.region][diff].push(item);
+                existing.add(item.q);
+              }
+            });
+          });
+        } catch (e) {}
+      }
+}
     loadExternalBanks();
 
     // ---------- INIT ----------

@@ -1,0 +1,502 @@
+[
+  {
+    "cat": "Deportes",
+    "q": "El estadio de fútbol Monumental de Maturín tiene capacidad para más de 50.000 espectadores.",
+    "a": true
+  },
+  {
+    "cat": "Deportes",
+    "q": "Los Tigres de Aragua tienen su sede en el estadio José Pérez Colmenares de Maracay.",
+    "a": true
+  },
+  {
+    "cat": "Deportes",
+    "q": "Salomón Rondón es el máximo goleador histórico de la selección Vinotinto masculina.",
+    "a": true
+  },
+  {
+    "cat": "Deportes",
+    "q": "El equipo de béisbol Cardenales de Lara juega en la ciudad de Maracaibo.",
+    "a": false
+  },
+  {
+    "cat": "Deportes",
+    "q": "Félix Hernández lanzó un juego perfecto en la MLB con los Marineros de Seattle en 2012.",
+    "a": true
+  },
+  {
+    "cat": "Deportes",
+    "q": "Alejandro 'Patón' Carrasquel fue el primer venezolano en debutar en Grandes Ligas.",
+    "a": true
+  },
+  {
+    "cat": "Deportes",
+    "q": "Luis Arráez ganó tres títulos de bateo consecutivos en la MLB entre 2022 y 2024.",
+    "a": true
+  },
+  {
+    "cat": "Deportes",
+    "q": "El clásico del fútbol venezolano se disputa entre Caracas FC y Zamora FC.",
+    "a": false
+  },
+  {
+    "cat": "Deportes",
+    "q": "Daniel Dhers ganó medalla de plata en BMX Freestyle en los Juegos Olímpicos de Tokio 2020.",
+    "a": true
+  },
+  {
+    "cat": "Deportes",
+    "q": "Keydomar Vallenilla ganó medalla olímpica en halterofilia en Tokio 2020.",
+    "a": true
+  },
+  {
+    "cat": "Deportes",
+    "q": "Oswaldo Guillén fue el primer mánager venezolano en ganar una Serie Mundial.",
+    "a": true
+  },
+  {
+    "cat": "Deportes",
+    "q": "El equipo de baloncesto Trotamundos de Carabobo juega en el Fórum de Valencia.",
+    "a": true
+  },
+  {
+    "cat": "Deportes",
+    "q": "David Concepción ganó múltiples Guantes de Oro jugando como primera base.",
+    "a": false
+  },
+  {
+    "cat": "Deportes",
+    "q": "Francisco 'K-Rod' Rodríguez impuso el récord de 62 juegos salvados en una temporada de la MLB en 2008.",
+    "a": true
+  },
+  {
+    "cat": "Deportes",
+    "q": "Deyna Castellanos nació en Maracay, estado Aragua.",
+    "a": true
+  },
+  {
+    "cat": "Deportes",
+    "q": "Rafael Vidal ganó medalla de bronce olímpica en natación en Los Ángeles 1984.",
+    "a": true
+  },
+  {
+    "cat": "Deportes",
+    "q": "El estadio Alfonso 'Chico' Carrasquel se encuentra en la ciudad de Cumaná.",
+    "a": false
+  },
+  {
+    "cat": "Deportes",
+    "q": "Miguel Cabrera superó tanto los 3.000 hits como los 500 cuadrangulares en la MLB.",
+    "a": true
+  },
+  {
+    "cat": "Deportes",
+    "q": "Águilas del Zulia es el equipo de béisbol conocido como 'La Tribu'.",
+    "a": false
+  },
+  {
+    "cat": "Deportes",
+    "q": "Venezuela fue campeona del Campeonato FIBA Américas 2015 celebrado en México.",
+    "a": true
+  },
+  {
+    "cat": "Navidad",
+    "q": "El furro es un instrumento de fricción esencial en la gaita zuliana.",
+    "a": true
+  },
+  {
+    "cat": "Navidad",
+    "q": "La canción 'Faltan cinco pa' las doce' fue popularizada por Néstor Zavarce.",
+    "a": true
+  },
+  {
+    "cat": "Navidad",
+    "q": "El dulce de lechosa navideño venezolano se prepara tradicionalmente con lechosa madura.",
+    "a": false
+  },
+  {
+    "cat": "Navidad",
+    "q": "El onoto es el ingrediente que da color amarillo-rojizo a la masa de la hallaca.",
+    "a": true
+  },
+  {
+    "cat": "Navidad",
+    "q": "La Cruz del Ávila en Caracas se enciende tradicionalmente el 1 de diciembre.",
+    "a": true
+  },
+  {
+    "cat": "Navidad",
+    "q": "Los 'Locos de La Vela' es una tradición decembrina originaria del estado Falcón.",
+    "a": true
+  },
+  {
+    "cat": "Navidad",
+    "q": "El pan de jamón venezolano fue creado originalmente en la ciudad de Maracaibo.",
+    "a": false
+  },
+  {
+    "cat": "Navidad",
+    "q": "La 'Rondallita' fue el grupo infantil que popularizó 'El Burrito Sabanero'.",
+    "a": true
+  },
+  {
+    "cat": "Navidad",
+    "q": "El aguinaldo 'Niño Lindo' fue recopilado por Vicente Emilio Sojo.",
+    "a": true
+  },
+  {
+    "cat": "Navidad",
+    "q": "En Venezuela es costumbre comer 12 uvas a la medianoche del 31 de diciembre.",
+    "a": true
+  },
+  {
+    "cat": "Navidad",
+    "q": "La ensalada de gallina venezolana lleva tradicionalmente papas, zanahorias y mayonesa.",
+    "a": true
+  },
+  {
+    "cat": "Navidad",
+    "q": "Ricardo Aguirre es conocido en la historia de la gaita como 'El Monumental'.",
+    "a": true
+  },
+  {
+    "cat": "Navidad",
+    "q": "La 'Hallaca Angostureña' se caracteriza por llevar huevos sancochados en su interior.",
+    "a": true
+  },
+  {
+    "cat": "Navidad",
+    "q": "El Día de los Reyes Magos en Venezuela se celebra el 14 de enero.",
+    "a": false
+  },
+  {
+    "cat": "Navidad",
+    "q": "Los bollitos navideños se preparan comúnmente con los restos de la masa y el guiso de las hallacas.",
+    "a": true
+  },
+  {
+    "cat": "Navidad",
+    "q": "La 'Feria de la Chinita' se celebra en Maracaibo en el mes de noviembre.",
+    "a": true
+  },
+  {
+    "cat": "Navidad",
+    "q": "Las patinatas navideñas eran una tradición clásica para asistir a las Misas de Aguinaldo.",
+    "a": true
+  },
+  {
+    "cat": "Navidad",
+    "q": "El 'Billo's Caracas Boys' es una orquesta zuliana fundada en Maracaibo.",
+    "a": false
+  },
+  {
+    "cat": "Navidad",
+    "q": "En Venezuela se suele dar la vuelta a la cuadra con maletas el 31 de diciembre para atraer viajes.",
+    "a": true
+  },
+  {
+    "cat": "Navidad",
+    "q": "La charrasca es un instrumento de metal rayado muy usado en la gaita y parrandas.",
+    "a": true
+  },
+  {
+    "cat": "Música",
+    "q": "La agrupación vocal Voz Veis es originaria de Maracaibo, estado Zulia.",
+    "a": true
+  },
+  {
+    "cat": "Música",
+    "q": "El tema 'Ansiedad' fue compuesto por el venezolano Chelique Sarabia.",
+    "a": true
+  },
+  {
+    "cat": "Música",
+    "q": "El maestro José Antonio Abreu fundó El Sistema Nacional de Orquestas en Venezuela.",
+    "a": true
+  },
+  {
+    "cat": "Música",
+    "q": "La banda de rock Caramelos de Cianuro está liderada por Horacio Blanco.",
+    "a": false
+  },
+  {
+    "cat": "Música",
+    "q": "El éxito 'Por Estas Calles' fue interpretado por el cantautor Yordano.",
+    "a": true
+  },
+  {
+    "cat": "Música",
+    "q": "La canción 'Alma Llanera' lleva música de Pedro Elías Gutiérrez.",
+    "a": true
+  },
+  {
+    "cat": "Música",
+    "q": "El dúo Chino y Nacho alcanzó fama internacional con el tema 'Mi Niña Bonita'.",
+    "a": true
+  },
+  {
+    "cat": "Música",
+    "q": "Canserbero, uno de los mayores exponentes del rap en español, nació en Valencia.",
+    "a": false
+  },
+  {
+    "cat": "Música",
+    "q": "Desorden Público es una emblemática banda venezolana de música ska.",
+    "a": true
+  },
+  {
+    "cat": "Música",
+    "q": "La banda Rawayana fusiona géneros como reggae, funk y ritmos caribeños.",
+    "a": true
+  },
+  {
+    "cat": "Música",
+    "q": "Reyna Lucero es conocida en el folclore como 'La Reina de la Canción Llanera'.",
+    "a": true
+  },
+  {
+    "cat": "Música",
+    "q": "El cantante Ilan Chester es famoso por el tema 'Canto a Caracas'.",
+    "a": true
+  },
+  {
+    "cat": "Música",
+    "q": "La orquesta de salsa Dimensión Latina fue fundada en 1972.",
+    "a": true
+  },
+  {
+    "cat": "Música",
+    "q": "Los Melódicos fue fundada por el maestro Renato Capriles.",
+    "a": true
+  },
+  {
+    "cat": "Música",
+    "q": "La canción 'Una Fan Enamorada' fue un éxito del dúo Servando y Florentino.",
+    "a": true
+  },
+  {
+    "cat": "Música",
+    "q": "Gualberto Ibarreto es un cantautor originario del estado Zulia.",
+    "a": false
+  },
+  {
+    "cat": "Música",
+    "q": "La banda La Vida Bohème ganó un Latin Grammy por su álbum 'Será' en 2013.",
+    "a": true
+  },
+  {
+    "cat": "Música",
+    "q": "El éxito 'Colgando en tus manos' es interpretado por Carlos Baute y Marta Sánchez.",
+    "a": true
+  },
+  {
+    "cat": "Música",
+    "q": "C4 Trío es una agrupación venezolana destacada por el virtuosismo en el arpa.",
+    "a": false
+  },
+  {
+    "cat": "Música",
+    "q": "Franco de Vita es el autor de éxitos como 'Te Amo' y 'No Basta'.",
+    "a": true
+  },
+  {
+    "cat": "Cultura",
+    "q": "La diseñadora Carolina Herrera es de origen venezolano.",
+    "a": true
+  },
+  {
+    "cat": "Cultura",
+    "q": "La arepa 'Reina Pepiada' lleva relleno de pollo, aguacate y mayonesa.",
+    "a": true
+  },
+  {
+    "cat": "Cultura",
+    "q": "El arquitecto Carlos Raúl Villanueva diseñó la Ciudad Universitaria de Caracas (UCV).",
+    "a": true
+  },
+  {
+    "cat": "Cultura",
+    "q": "La novela 'Ifigenia' fue escrita por Teresa de la Parra.",
+    "a": true
+  },
+  {
+    "cat": "Cultura",
+    "q": "El pintor Armando Reverón es conocido como 'El pintor de la luz'.",
+    "a": true
+  },
+  {
+    "cat": "Cultura",
+    "q": "La primera venezolana en ganar Miss Universo fue Irene Sáez en 1979.",
+    "a": false
+  },
+  {
+    "cat": "Cultura",
+    "q": "El 'Pabellón Criollo' está compuesto por arroz, caraotas negras, carne mechada y tajadas.",
+    "a": true
+  },
+  {
+    "cat": "Cultura",
+    "q": "La 'Mandoca' es un dulce frito en forma de aro típico del estado Zulia.",
+    "a": true
+  },
+  {
+    "cat": "Cultura",
+    "q": "El 'Golfeado' es un pan dulce enrollado con papelón, queso y anís.",
+    "a": true
+  },
+  {
+    "cat": "Cultura",
+    "q": "La expresión venezolana 'estar limpio' significa no tener dinero.",
+    "a": true
+  },
+  {
+    "cat": "Cultura",
+    "q": "El científico Jacinto Convit desarrolló la vacuna contra la lepra.",
+    "a": true
+  },
+  {
+    "cat": "Cultura",
+    "q": "José Gregorio Hernández nació en el estado Mérida.",
+    "a": false
+  },
+  {
+    "cat": "Cultura",
+    "q": "La película venezolana 'Desde allá' ganó el León de Oro en Venecia en 2015.",
+    "a": true
+  },
+  {
+    "cat": "Cultura",
+    "q": "La película 'Azul y no tan rosa' ganó el Premio Goya a Mejor Película Iberoamericana en 2014.",
+    "a": true
+  },
+  {
+    "cat": "Cultura",
+    "q": "El juego de 'Bolas criollas' consiste en acercar bolas de colores a una bola pequeña llamada 'mingo'.",
+    "a": true
+  },
+  {
+    "cat": "Cultura",
+    "q": "Andrés Eloy Blanco fue el autor del poema 'Píntame angelitos negros'.",
+    "a": true
+  },
+  {
+    "cat": "Cultura",
+    "q": "La Esfera Caracas es una obra cinética creada por Carlos Cruz-Diez.",
+    "a": false
+  },
+  {
+    "cat": "Cultura",
+    "q": "A Benjamín Rausseo se le conoce humorísticamente como 'El Conde del Guácharo'.",
+    "a": true
+  },
+  {
+    "cat": "Cultura",
+    "q": "La chicha criolla tradicional venezolana se prepara a base de arroz o pasta, leche y canela.",
+    "a": true
+  },
+  {
+    "cat": "Cultura",
+    "q": "Venezuela ha ganado el certamen Miss Universo 7 veces hasta el año 2024.",
+    "a": true
+  },
+  {
+    "cat": "Historia",
+    "q": "La Independencia de Venezuela se declaró el 5 de julio de 1811.",
+    "a": true
+  },
+  {
+    "cat": "Historia",
+    "q": "La Batalla de Carabobo se libró el 24 de junio de 1821.",
+    "a": true
+  },
+  {
+    "cat": "Historia",
+    "q": "El estado más extenso de Venezuela en superficie territorial es Bolívar.",
+    "a": true
+  },
+  {
+    "cat": "Historia",
+    "q": "El Parque Nacional Canaima está ubicado en el estado Amazonas.",
+    "a": false
+  },
+  {
+    "cat": "Historia",
+    "q": "El nombre indígena pemón del Salto Ángel es Kerepakupai Vená.",
+    "a": true
+  },
+  {
+    "cat": "Historia",
+    "q": "Francisco de Miranda fue el creador del diseño de la bandera tricolor venezolana.",
+    "a": true
+  },
+  {
+    "cat": "Historia",
+    "q": "La Batalla Naval del Lago de Maracaibo ocurrió en 1823.",
+    "a": true
+  },
+  {
+    "cat": "Historia",
+    "q": "La capital del estado Lara es Barquisimeto.",
+    "a": true
+  },
+  {
+    "cat": "Historia",
+    "q": "La capital del estado Anzoátegui es Puerto La Cruz.",
+    "a": false
+  },
+  {
+    "cat": "Historia",
+    "q": "La capital del estado Miranda es Los Teques.",
+    "a": true
+  },
+  {
+    "cat": "Historia",
+    "q": "Simón Bolívar murió en la ciudad de Santa Marta, Colombia.",
+    "a": true
+  },
+  {
+    "cat": "Historia",
+    "q": "Valencia fue fundada en 1555 con el nombre de 'Nueva Valencia del Rey'.",
+    "a": true
+  },
+  {
+    "cat": "Historia",
+    "q": "Venezuela tiene fronteras terrestres con Colombia, Brasil y Guyana.",
+    "a": true
+  },
+  {
+    "cat": "Historia",
+    "q": "El Relámpago del Catatumbo ocurre en el sur del Lago de Maracaibo.",
+    "a": true
+  },
+  {
+    "cat": "Historia",
+    "q": "La isla de Margarita es la isla más grande de Venezuela.",
+    "a": true
+  },
+  {
+    "cat": "Historia",
+    "q": "José Antonio Páez fue el primer presidente de Venezuela tras la disolución de la Gran Colombia.",
+    "a": true
+  },
+  {
+    "cat": "Historia",
+    "q": "El Metro de Caracas fue inaugurado en el año 1983.",
+    "a": true
+  },
+  {
+    "cat": "Historia",
+    "q": "La ciudad de Barquisimeto es conocida como 'La Ciudad de los Crepúsculos'.",
+    "a": true
+  },
+  {
+    "cat": "Historia",
+    "q": "Santa Ana de Coro fue declarada Patrimonio de la Humanidad por la UNESCO en 1993.",
+    "a": true
+  },
+  {
+    "cat": "Historia",
+    "q": "Antonio José de Sucre fue conocido como el 'Gran Mariscal de Ayacucho'.",
+    "a": true
+  }
+]

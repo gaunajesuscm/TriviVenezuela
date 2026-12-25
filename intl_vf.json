@@ -1,0 +1,502 @@
+[
+  {
+    "cat": "Deportes",
+    "q": "Usain Bolt ostenta el récord mundial masculino de los 100 metros planos (9.58 s).",
+    "a": true
+  },
+  {
+    "cat": "Deportes",
+    "q": "Boston Celtics y Los Angeles Lakers son los equipos más ganadores en la historia de la NBA.",
+    "a": true
+  },
+  {
+    "cat": "Deportes",
+    "q": "El término 'Birdie' se utiliza en el deporte del tenis.",
+    "a": false
+  },
+  {
+    "cat": "Deportes",
+    "q": "Lionel Messi es el máximo goleador histórico de la selección de Argentina.",
+    "a": true
+  },
+  {
+    "cat": "Deportes",
+    "q": "España ganó su primera Copa Mundial de Fútbol en Sudáfrica 2010.",
+    "a": true
+  },
+  {
+    "cat": "Deportes",
+    "q": "Lewis Hamilton ha ganado 7 campeonatos mundiales de Fórmula 1.",
+    "a": true
+  },
+  {
+    "cat": "Deportes",
+    "q": "El deporte del judo se originó en China.",
+    "a": false
+  },
+  {
+    "cat": "Deportes",
+    "q": "Argentina ganó el Mundial de Fútbol de Catar 2022.",
+    "a": true
+  },
+  {
+    "cat": "Deportes",
+    "q": "El estadio del Real Madrid se llama Camp Nou.",
+    "a": false
+  },
+  {
+    "cat": "Deportes",
+    "q": "Michael Phelps es el atleta con más medallas olímpicas en la historia.",
+    "a": true
+  },
+  {
+    "cat": "Deportes",
+    "q": "En un partido de voleibol hay 6 jugadores por equipo en la cancha.",
+    "a": true
+  },
+  {
+    "cat": "Deportes",
+    "q": "El boxeador Muhammad Ali era conocido como 'The Greatest'.",
+    "a": true
+  },
+  {
+    "cat": "Deportes",
+    "q": "España ganó la Eurocopa 2024 celebrada en Alemania.",
+    "a": true
+  },
+  {
+    "cat": "Deportes",
+    "q": "Un campo de béisbol reglamentario tiene 4 bases (incluyendo el home).",
+    "a": true
+  },
+  {
+    "cat": "Deportes",
+    "q": "Miguel Induráin ganó 5 Tours de Francia de forma consecutiva.",
+    "a": true
+  },
+  {
+    "cat": "Deportes",
+    "q": "Un partido de fútbol americano de la NFL dura 4 cuartos de 15 minutos cada uno.",
+    "a": true
+  },
+  {
+    "cat": "Deportes",
+    "q": "El torneo de tenis US Open se juega sobre superficie de arcilla.",
+    "a": false
+  },
+  {
+    "cat": "Deportes",
+    "q": "La maratón olímpica tiene una distancia oficial de 42,195 kilómetros.",
+    "a": true
+  },
+  {
+    "cat": "Deportes",
+    "q": "El fútbol sala se juega con 5 jugadores por equipo en la cancha.",
+    "a": true
+  },
+  {
+    "cat": "Deportes",
+    "q": "Diego Maradona anotó el gol conocido como 'La Mano de Dios' contra Inglaterra en 1986.",
+    "a": true
+  },
+  {
+    "cat": "Navidad",
+    "q": "Charles Dickens publicó 'Cuento de Navidad' en el año 1843.",
+    "a": true
+  },
+  {
+    "cat": "Navidad",
+    "q": "La ciudad de Rovaniemi, hogar oficial de Santa Claus, está en Finlandia.",
+    "a": true
+  },
+  {
+    "cat": "Navidad",
+    "q": "El reno Rodolfo es famoso por tener una nariz roja brillante.",
+    "a": true
+  },
+  {
+    "cat": "Navidad",
+    "q": "Antes del siglo XX, las representaciones de Santa Claus a menudo usaban trajes verdes o azules.",
+    "a": true
+  },
+  {
+    "cat": "Navidad",
+    "q": "La Befana es una figura tradicional que reparte regalos en Italia el 6 de enero.",
+    "a": true
+  },
+  {
+    "cat": "Navidad",
+    "q": "El sorteo de lotería navideña 'El Gordo' es una tradición de España.",
+    "a": true
+  },
+  {
+    "cat": "Navidad",
+    "q": "El Krampus es una figura del folclore alpino que asusta a los niños que se portan mal.",
+    "a": true
+  },
+  {
+    "cat": "Navidad",
+    "q": "Mariah Carey lanzó el éxito 'All I Want for Christmas Is You' en 1994.",
+    "a": true
+  },
+  {
+    "cat": "Navidad",
+    "q": "El nombre original en alemán de 'Noche de Paz' es 'Stille Nacht'.",
+    "a": true
+  },
+  {
+    "cat": "Navidad",
+    "q": "La tradición de 'Las Posadas' se celebra durante 9 noches en México.",
+    "a": true
+  },
+  {
+    "cat": "Navidad",
+    "q": "La flor de Nochebuena (Poinsettia) es originaria de Japón.",
+    "a": false
+  },
+  {
+    "cat": "Navidad",
+    "q": "En la película 'Mi Pobre Angelito', el niño protagonista se llama Kevin McCallister.",
+    "a": true
+  },
+  {
+    "cat": "Navidad",
+    "q": "El famoso árbol de Navidad gigante de Nueva York se instala en el Rockefeller Center.",
+    "a": true
+  },
+  {
+    "cat": "Navidad",
+    "q": "Incluyendo a Rodolfo, son 9 los renos que tiran del trineo de Santa Claus.",
+    "a": true
+  },
+  {
+    "cat": "Navidad",
+    "q": "El muérdago es una planta asociada tradicionalmente a darse un beso en Navidad.",
+    "a": true
+  },
+  {
+    "cat": "Navidad",
+    "q": "El 'Bûche de Noël' (tronco de Navidad) es un postre tradicional de Francia.",
+    "a": true
+  },
+  {
+    "cat": "Navidad",
+    "q": "En Alemania son muy famosos los mercados navideños llamados 'Weihnachtsmarkt'.",
+    "a": true
+  },
+  {
+    "cat": "Navidad",
+    "q": "La película animada 'El Grinch' se basa en un libro del Dr. Seuss.",
+    "a": true
+  },
+  {
+    "cat": "Navidad",
+    "q": "El turrón de almendras es un dulce navideño muy típico de España.",
+    "a": true
+  },
+  {
+    "cat": "Navidad",
+    "q": "El 25 de diciembre es verano en el hemisferio norte.",
+    "a": false
+  },
+  {
+    "cat": "Música",
+    "q": "Ludwig van Beethoven compuso la famosa 'Sinfonía n.º 9'.",
+    "a": true
+  },
+  {
+    "cat": "Música",
+    "q": "Freddie Mercury fue el vocalista principal de la banda británica Queen.",
+    "a": true
+  },
+  {
+    "cat": "Música",
+    "q": "A Elvis Presley se le conoce como 'El Rey del Rock and Roll'.",
+    "a": true
+  },
+  {
+    "cat": "Música",
+    "q": "Un piano estándar tiene 88 teclas en total.",
+    "a": true
+  },
+  {
+    "cat": "Música",
+    "q": "La cantante Shakira nació en Barranquilla, Colombia.",
+    "a": true
+  },
+  {
+    "cat": "Música",
+    "q": "La canción 'Bohemian Rhapsody' fue lanzada por Queen en 1975.",
+    "a": true
+  },
+  {
+    "cat": "Música",
+    "q": "El éxito 'Despacito' es interpretado por Luis Fonsi junto a Daddy Yankee.",
+    "a": true
+  },
+  {
+    "cat": "Música",
+    "q": "Taylor Swift se convirtió en la primera artista en ganar 4 veces el Grammy a Álbum del Año.",
+    "a": true
+  },
+  {
+    "cat": "Música",
+    "q": "El género musical reggae nació en la isla de Jamaica.",
+    "a": true
+  },
+  {
+    "cat": "Música",
+    "q": "La canción 'Smells Like Teen Spirit' pertenece a la banda Nirvana.",
+    "a": true
+  },
+  {
+    "cat": "Música",
+    "q": "El nombre real del cantante Bad Bunny es Benito Antonio Martínez Ocasio.",
+    "a": true
+  },
+  {
+    "cat": "Música",
+    "q": "A Madonna se le conoce en la industria como 'La Reina del Pop'.",
+    "a": true
+  },
+  {
+    "cat": "Música",
+    "q": "Coldplay es una banda de rock originaria de Estados Unidos.",
+    "a": false
+  },
+  {
+    "cat": "Música",
+    "q": "El grupo de K-Pop BTS es originario de Corea del Sur.",
+    "a": true
+  },
+  {
+    "cat": "Música",
+    "q": "Louis Armstrong fue el intérprete clásico de 'What a Wonderful World'.",
+    "a": true
+  },
+  {
+    "cat": "Música",
+    "q": "Daft Punk es un dúo de música electrónica originario de Francia.",
+    "a": true
+  },
+  {
+    "cat": "Música",
+    "q": "Una guitarra acústica estándar tiene 6 cuerdas.",
+    "a": true
+  },
+  {
+    "cat": "Música",
+    "q": "El compositor Antonio Vivaldi creó la obra 'Las cuatro estaciones'.",
+    "a": true
+  },
+  {
+    "cat": "Música",
+    "q": "Michael Jackson fue conocido mundialmente como 'El Rey del Pop'.",
+    "a": true
+  },
+  {
+    "cat": "Música",
+    "q": "La banda The Rolling Stones es originaria de Londres, Inglaterra.",
+    "a": true
+  },
+  {
+    "cat": "Cultura",
+    "q": "Vincent van Gogh pintó la famosa obra 'La noche estrellada'.",
+    "a": true
+  },
+  {
+    "cat": "Cultura",
+    "q": "El aluminio es el metal más abundante en la corteza terrestre.",
+    "a": true
+  },
+  {
+    "cat": "Cultura",
+    "q": "Un hexágono es una figura geométrica de 8 lados.",
+    "a": false
+  },
+  {
+    "cat": "Cultura",
+    "q": "La ballena azul es el mamífero más grande del planeta Tierra.",
+    "a": true
+  },
+  {
+    "cat": "Cultura",
+    "q": "J.K. Rowling es la autora de la saga de libros de Harry Potter.",
+    "a": true
+  },
+  {
+    "cat": "Cultura",
+    "q": "Mercurio es el planeta más cercano al Sol en el sistema solar.",
+    "a": true
+  },
+  {
+    "cat": "Cultura",
+    "q": "El nitrógeno compone aproximadamente el 78% de la atmósfera terrestre.",
+    "a": true
+  },
+  {
+    "cat": "Cultura",
+    "q": "James Cameron dirigió tanto 'Titanic' como 'Avatar'.",
+    "a": true
+  },
+  {
+    "cat": "Cultura",
+    "q": "El papel fue inventado originalmente en China hace casi 2.000 años.",
+    "a": true
+  },
+  {
+    "cat": "Cultura",
+    "q": "El símbolo químico del sodio es 'Na'.",
+    "a": true
+  },
+  {
+    "cat": "Cultura",
+    "q": "El ser humano adulto tiene normalmente 206 huesos.",
+    "a": true
+  },
+  {
+    "cat": "Cultura",
+    "q": "El idioma con más hablantes nativos en el mundo es el inglés.",
+    "a": false
+  },
+  {
+    "cat": "Cultura",
+    "q": "Albert Einstein propuso la teoría de la relatividad general.",
+    "a": true
+  },
+  {
+    "cat": "Cultura",
+    "q": "El agua hierve a 100 grados Celsius a nivel del mar.",
+    "a": true
+  },
+  {
+    "cat": "Cultura",
+    "q": "El corazón humano tiene 4 cámaras (dos aurículas y dos ventrículos).",
+    "a": true
+  },
+  {
+    "cat": "Cultura",
+    "q": "Pablo Picasso fue el creador de la pintura 'Guernica'.",
+    "a": true
+  },
+  {
+    "cat": "Cultura",
+    "q": "El leopardo es el animal terrestre más rápido del mundo.",
+    "a": false
+  },
+  {
+    "cat": "Cultura",
+    "q": "La fotosíntesis es el proceso mediante el cual las plantas convierten la luz solar en energía.",
+    "a": true
+  },
+  {
+    "cat": "Cultura",
+    "q": "El escritor Miguel de Cervantes es el autor de 'Don Quijote de la Mancha'.",
+    "a": true
+  },
+  {
+    "cat": "Cultura",
+    "q": "El avestruz es el ave más grande y pesada que existe actualmente.",
+    "a": true
+  },
+  {
+    "cat": "Historia",
+    "q": "Rusia es el país más grande del mundo por superficie territorial.",
+    "a": true
+  },
+  {
+    "cat": "Historia",
+    "q": "El Faro de Alejandría fue una de las Siete Maravillas del Mundo Antiguo.",
+    "a": true
+  },
+  {
+    "cat": "Historia",
+    "q": "Cristóbal Colón llegó a América en el año 1492.",
+    "a": true
+  },
+  {
+    "cat": "Historia",
+    "q": "El Monte Everest es la montaña más alta del mundo sobre el nivel del mar.",
+    "a": true
+  },
+  {
+    "cat": "Historia",
+    "q": "El río Sena atraviesa la ciudad de París.",
+    "a": true
+  },
+  {
+    "cat": "Historia",
+    "q": "La antigua ciudad de Petra, excavada en roca, se encuentra en Jordania.",
+    "a": true
+  },
+  {
+    "cat": "Historia",
+    "q": "Martin Luther King Jr. pronunció el famoso discurso 'Tengo un sueño'.",
+    "a": true
+  },
+  {
+    "cat": "Historia",
+    "q": "La Segunda Guerra Mundial terminó en el año 1945.",
+    "a": true
+  },
+  {
+    "cat": "Historia",
+    "q": "La moneda oficial de España antes del euro era la peseta.",
+    "a": true
+  },
+  {
+    "cat": "Historia",
+    "q": "Neil Armstrong fue el primer ser humano en pisar la Luna en 1969.",
+    "a": true
+  },
+  {
+    "cat": "Historia",
+    "q": "El río Amazonas atraviesa principalmente países de Sudamérica.",
+    "a": true
+  },
+  {
+    "cat": "Historia",
+    "q": "Francia es el país con más husos horarios del mundo si se incluyen sus territorios de ultramar.",
+    "a": true
+  },
+  {
+    "cat": "Historia",
+    "q": "El Imperio Romano fue gobernado por Julio César como dictador.",
+    "a": true
+  },
+  {
+    "cat": "Historia",
+    "q": "El muro más famoso construido para proteger a la antigua China se llama la Gran Muralla.",
+    "a": true
+  },
+  {
+    "cat": "Historia",
+    "q": "La capital de Japón es la ciudad de Kioto.",
+    "a": false
+  },
+  {
+    "cat": "Historia",
+    "q": "Nelson Mandela fue el primer presidente negro de Sudáfrica.",
+    "a": true
+  },
+  {
+    "cat": "Historia",
+    "q": "La torre inclinada de Pisa se encuentra en Italia.",
+    "a": true
+  },
+  {
+    "cat": "Historia",
+    "q": "El Taj Mahal está ubicado en la India.",
+    "a": true
+  },
+  {
+    "cat": "Historia",
+    "q": "La Revolución Francesa comenzó en el año 1789.",
+    "a": true
+  },
+  {
+    "cat": "Historia",
+    "q": "La isla de Groenlandia es la isla más grande del mundo.",
+    "a": true
+  }
+]
