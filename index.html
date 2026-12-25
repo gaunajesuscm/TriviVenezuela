@@ -2,7 +2,9 @@
 <html lang="es">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="mobile-web-app-capable" content="yes" />
   <title>TriviVenezuela / TriviMundo - Edición Pro</title>
   <script src="https://cdn.tailwindcss.com"></script>
   <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
@@ -66,6 +68,22 @@
       100% { transform: scale(1); opacity: 1; }
     }
     .animate-pop-timeout { animation: popTimeout 0.4s cubic-bezier(0.16, 1, 0.3, 1); }
+
+    body.is-fullscreen header { padding-top: 0.75rem; padding-bottom: 0.5rem; }
+    .tv-scale h2 { font-size: clamp(1.75rem, 3vw, 2.75rem); }
+    .tv-scale .glass { padding: clamp(1.5rem, 3vw, 3rem); }
+    @media (min-width: 1280px) {
+      #view-trivia, #view-vf, #view-ahorcado { max-width: 1100px; }
+      #view-pasapalabra { max-width: 1360px; }
+      #trivia-question, #vf-question { font-size: 2.1rem; line-height: 1.25; }
+      #trivia-options button { font-size: 1.25rem; padding: 1.35rem 1.5rem; }
+      .rosco-container { width: 500px; height: 500px; }
+      .rosco-letter { width: 48px; height: 48px; font-size: 1.15rem; }
+      #rosco-clue-text { font-size: 1.5rem; line-height: 1.35; }
+      #hangman-word { font-size: 3rem; }
+      #hangman-keyboard button { width: 3.1rem; height: 3.1rem; font-size: 1.05rem; }
+    }
+
   </style>
 </head>
 <body class="theme-ve flex flex-col">
@@ -84,6 +102,9 @@
     </div>
 
     <div class="flex items-center gap-2">
+      <button onclick="toggleFullscreenMode()" id="btn-fullscreen" class="px-3.5 py-2 rounded-xl bg-cyan-500/90 hover:bg-cyan-400 text-slate-950 font-bold text-sm shadow-lg transition flex items-center gap-1.5" title="Pantalla completa">
+        ⛶ <span class="hidden md:inline">Pantalla</span>
+      </button>
       <button onclick="toggleLeaderboard()" class="px-4 py-2 rounded-xl bg-yellow-400 hover:bg-yellow-300 text-slate-950 font-bold text-sm shadow-lg transition flex items-center gap-2">
         🏆 <span class="hidden sm:inline">Posiciones</span>
       </button>
@@ -92,7 +113,7 @@
     </div>
   </header>
 
-  <main class="flex-1 w-full max-w-6xl mx-auto px-4 py-4">
+  <main class="flex-1 w-full max-w-[1600px] mx-auto px-4 sm:px-8 py-4 tv-scale">
 
     <!-- STEP 1: PLAYERS, MODE & ROUNDS -->
     <section id="view-step1" class="max-w-3xl mx-auto glass rounded-3xl p-6 sm:p-8 shadow-2xl mt-2 space-y-6">
@@ -2724,6 +2745,38 @@
       }
 }
     loadExternalBanks();
+
+
+    function toggleFullscreenMode() {
+      const doc = document;
+      const root = document.documentElement;
+      const isFs = doc.fullscreenElement || doc.webkitFullscreenElement;
+      if (!isFs) {
+        const req = root.requestFullscreen || root.webkitRequestFullscreen || root.msRequestFullscreen;
+        if (req) {
+          req.call(root).catch(() => {});
+        }
+      } else {
+        const exit = doc.exitFullscreen || doc.webkitExitFullscreen || doc.msExitFullscreen;
+        if (exit) {
+          exit.call(doc).catch(() => {});
+        }
+      }
+    }
+
+    function syncFullscreenButton() {
+      const isFs = !!(document.fullscreenElement || document.webkitFullscreenElement);
+      document.body.classList.toggle('is-fullscreen', isFs);
+      const btn = document.getElementById('btn-fullscreen');
+      if (btn) {
+        btn.innerHTML = isFs
+          ? '🗗 <span class="hidden md:inline">Salir</span>'
+          : '⛶ <span class="hidden md:inline">Pantalla</span>';
+      }
+    }
+
+    document.addEventListener('fullscreenchange', syncFullscreenButton);
+    document.addEventListener('webkitfullscreenchange', syncFullscreenButton);
 
     // ---------- INIT ----------
     const params = new URLSearchParams(window.location.search);
