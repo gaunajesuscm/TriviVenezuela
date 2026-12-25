@@ -24,6 +24,24 @@
     "ans": "alemania"
   },
   {
+    "l": "A",
+    "type": "Empieza por",
+    "clue": "Capital de Grecia.",
+    "ans": "atenas"
+  },
+  {
+    "l": "A",
+    "type": "Empieza por",
+    "clue": "Río más largo y caudaloso de Sudamérica.",
+    "ans": "amazonas"
+  },
+  {
+    "l": "A",
+    "type": "Empieza por",
+    "clue": "Continente helado situado en el Polo Sur.",
+    "ans": "antartida"
+  },
+  {
     "l": "B",
     "type": "Empieza por",
     "clue": "País de Sudamérica con más mundiales de fútbol.",
@@ -40,6 +58,18 @@
     "type": "Empieza por",
     "clue": "Compositor alemán de la Novena Sinfonía.",
     "ans": "beethoven"
+  },
+  {
+    "l": "B",
+    "type": "Empieza por",
+    "clue": "País cuya capital es Bruselas.",
+    "ans": "belgica"
+  },
+  {
+    "l": "B",
+    "type": "Empieza por",
+    "clue": "Mamífero marino más grande del planeta Tierra.",
+    "ans": "ballena"
   },
   {
     "l": "C",
@@ -60,10 +90,34 @@
     "ans": "chile"
   },
   {
+    "l": "C",
+    "type": "Empieza por",
+    "clue": "País cuya capital es Bogotá.",
+    "ans": "colombia"
+  },
+  {
+    "l": "C",
+    "type": "Empieza por",
+    "clue": "Anfiteatro romano icónico de Italia.",
+    "ans": "coliseo"
+  },
+  {
     "l": "D",
     "type": "Empieza por",
     "clue": "País europeo cuya capital es Copenhague.",
     "ans": "dinamarca"
+  },
+  {
+    "l": "D",
+    "type": "Empieza por",
+    "clue": "Mineral más duro del mundo compuesto de carbono.",
+    "ans": "diamante"
+  },
+  {
+    "l": "D",
+    "type": "Empieza por",
+    "clue": "Capital de Irlanda.",
+    "ans": "dublin"
   },
   {
     "l": "E",
@@ -84,6 +138,18 @@
     "ans": "everest"
   },
   {
+    "l": "E",
+    "type": "Empieza por",
+    "clue": "Físico que formuló la teoría de la relatividad.",
+    "ans": "einstein"
+  },
+  {
+    "l": "E",
+    "type": "Empieza por",
+    "clue": "País sudamericano cuya capital es Quito.",
+    "ans": "ecuador"
+  },
+  {
     "l": "F",
     "type": "Empieza por",
     "clue": "País europeo donde está la Torre Eiffel.",
@@ -94,6 +160,18 @@
     "type": "Empieza por",
     "clue": "País nórdico hogar oficial de Santa Claus.",
     "ans": "finlandia"
+  },
+  {
+    "l": "F",
+    "type": "Empieza por",
+    "clue": "Hueso más largo del cuerpo humano.",
+    "ans": "femur"
+  },
+  {
+    "l": "F",
+    "type": "Empieza por",
+    "clue": "Deporte más popular del mundo con 11 jugadores por equipo.",
+    "ans": "futbol"
   },
   {
     "l": "G",
@@ -108,10 +186,28 @@
     "ans": "groenlandia"
   },
   {
+    "l": "G",
+    "type": "Empieza por",
+    "clue": "Deporte en el que se usa el término 'Birdie'.",
+    "ans": "golf"
+  },
+  {
     "l": "H",
     "type": "Empieza por",
     "clue": "País europeo cuya capital es Budapest.",
     "ans": "hungria"
+  },
+  {
+    "l": "H",
+    "type": "Empieza por",
+    "clue": "Capital de Finlandia.",
+    "ans": "helsinki"
+  },
+  {
+    "l": "H",
+    "type": "Empieza por",
+    "clue": "Capital de Cuba, La _____.",
+    "ans": "habana"
   },
   {
     "l": "I",
@@ -126,6 +222,18 @@
     "ans": "india"
   },
   {
+    "l": "I",
+    "type": "Empieza por",
+    "clue": "País insular cuya capital es Reikiavik.",
+    "ans": "islandia"
+  },
+  {
+    "l": "I",
+    "type": "Empieza por",
+    "clue": "Hormona producida por el páncreas.",
+    "ans": "insulina"
+  },
+  {
     "l": "J",
     "type": "Empieza por",
     "clue": "País conocido como la tierra del sol naciente.",
@@ -136,6 +244,12 @@
     "type": "Empieza por",
     "clue": "Planeta más grande del sistema solar.",
     "ans": "jupiter"
+  },
+  {
+    "l": "J",
+    "type": "Empieza por",
+    "clue": "País donde se encuentra la antigua ciudad de Petra.",
+    "ans": "jordania"
   },
   {
     "l": "L",
@@ -150,6 +264,18 @@
     "ans": "lima"
   },
   {
+    "l": "L",
+    "type": "Empieza por",
+    "clue": "Capital de Portugal.",
+    "ans": "lisboa"
+  },
+  {
+    "l": "L",
+    "type": "Empieza por",
+    "clue": "Museo de París donde está la Mona Lisa.",
+    "ans": "louvre"
+  },
+  {
     "l": "M",
     "type": "Empieza por",
     "clue": "Planeta conocido como el planeta rojo.",
@@ -160,6 +286,24 @@
     "type": "Empieza por",
     "clue": "País cuya capital es Ciudad de México.",
     "ans": "mexico"
+  },
+  {
+    "l": "M",
+    "type": "Empieza por",
+    "clue": "Capital de España.",
+    "ans": "madrid"
+  },
+  {
+    "l": "M",
+    "type": "Empieza por",
+    "clue": "Capital de Rusia.",
+    "ans": "moscu"
+  },
+  {
+    "l": "M",
+    "type": "Empieza por",
+    "clue": "Planeta más cercano al Sol.",
+    "ans": "mercurio"
   },
   {
     "l": "N",
@@ -174,10 +318,28 @@
     "ans": "noruega"
   },
   {
+    "l": "N",
+    "type": "Empieza por",
+    "clue": "Gas que compone cerca del 78% de la atmósfera terrestre.",
+    "ans": "nitrogeno"
+  },
+  {
     "l": "O",
     "type": "Empieza por",
     "clue": "Gran masa de agua salada que cubre el planeta.",
     "ans": "oceano"
+  },
+  {
+    "l": "O",
+    "type": "Empieza por",
+    "clue": "Capital de Canadá.",
+    "ans": "ottawa"
+  },
+  {
+    "l": "O",
+    "type": "Empieza por",
+    "clue": "Capital de Noruega.",
+    "ans": "oslo"
   },
   {
     "l": "P",
@@ -198,6 +360,12 @@
     "ans": "panettone"
   },
   {
+    "l": "P",
+    "type": "Empieza por",
+    "clue": "Océano más grande del planeta Tierra.",
+    "ans": "pacifico"
+  },
+  {
     "l": "R",
     "type": "Empieza por",
     "clue": "País más grande del mundo por superficie.",
@@ -208,6 +376,12 @@
     "type": "Empieza por",
     "clue": "Capital de Italia.",
     "ans": "roma"
+  },
+  {
+    "l": "R",
+    "type": "Empieza por",
+    "clue": "Género musical nacido en Jamaica popularizado por Bob Marley.",
+    "ans": "reggae"
   },
   {
     "l": "S",
@@ -222,6 +396,18 @@
     "ans": "suecia"
   },
   {
+    "l": "S",
+    "type": "Empieza por",
+    "clue": "Río que atraviesa la ciudad de París.",
+    "ans": "sena"
+  },
+  {
+    "l": "S",
+    "type": "Empieza por",
+    "clue": "Desierto cálido más grande del mundo ubicado en África.",
+    "ans": "sahara"
+  },
+  {
     "l": "T",
     "type": "Empieza por",
     "clue": "Capital de Japón.",
@@ -234,15 +420,39 @@
     "ans": "tailandia"
   },
   {
+    "l": "T",
+    "type": "Empieza por",
+    "clue": "Álbum más vendido de la historia de la música.",
+    "ans": "thriller"
+  },
+  {
     "l": "U",
     "type": "Empieza por",
     "clue": "País sudamericano cuya capital es Montevideo.",
     "ans": "uruguay"
   },
   {
+    "l": "U",
+    "type": "Empieza por",
+    "clue": "País europeo cuya capital es Kiev.",
+    "ans": "ucrania"
+  },
+  {
     "l": "V",
     "type": "Empieza por",
     "clue": "País más pequeño del mundo.",
     "ans": "vaticano"
+  },
+  {
+    "l": "V",
+    "type": "Empieza por",
+    "clue": "Capital de Austria.",
+    "ans": "viena"
+  },
+  {
+    "l": "V",
+    "type": "Empieza por",
+    "clue": "Capital de Polonia.",
+    "ans": "varsovia"
   }
 ]

@@ -1,0 +1,252 @@
+[
+  {
+    "cat": "Navidad",
+    "word": "HALLACA",
+    "hint": "Plato navideño en hoja de plátano"
+  },
+  {
+    "cat": "Navidad",
+    "word": "GAITA",
+    "hint": "Música navideña típica del Zulia"
+  },
+  {
+    "cat": "Navidad",
+    "word": "AGUINALDO",
+    "hint": "Canto tradicional decembrino"
+  },
+  {
+    "cat": "Navidad",
+    "word": "FURRO",
+    "hint": "Instrumento de fricción de la gaita"
+  },
+  {
+    "cat": "Navidad",
+    "word": "TAMBORA",
+    "hint": "Instrumento de percusión en la gaita y parranda"
+  },
+  {
+    "cat": "Navidad",
+    "word": "CHARRASCA",
+    "hint": "Instrumento metálico rayado de la gaita"
+  },
+  {
+    "cat": "Navidad",
+    "word": "PONCHE",
+    "hint": "Bebida cremosa tradicional de diciembre"
+  },
+  {
+    "cat": "Navidad",
+    "word": "PERNIL",
+    "hint": "Cerdo horneado de la cena navideña"
+  },
+  {
+    "cat": "Navidad",
+    "word": "PARADURA",
+    "hint": "Tradición andina dedicada al Niño Jesús"
+  },
+  {
+    "cat": "Navidad",
+    "word": "PATINATA",
+    "hint": "Tradición caraqueña rumbo a misa de aguinaldo"
+  },
+  {
+    "cat": "Deportes",
+    "word": "VINOTINTO",
+    "hint": "Selección de fútbol de Venezuela"
+  },
+  {
+    "cat": "Deportes",
+    "word": "MAGALLANES",
+    "hint": "Equipo de béisbol de Valencia"
+  },
+  {
+    "cat": "Deportes",
+    "word": "LEONES",
+    "hint": "Equipo de béisbol de Caracas"
+  },
+  {
+    "cat": "Deportes",
+    "word": "CARDENALES",
+    "hint": "Equipo de béisbol de Lara"
+  },
+  {
+    "cat": "Deportes",
+    "word": "TIBURONES",
+    "hint": "Equipo de béisbol de La Guaira"
+  },
+  {
+    "cat": "Deportes",
+    "word": "AGUILAS",
+    "hint": "Equipo de béisbol del Zulia"
+  },
+  {
+    "cat": "Deportes",
+    "word": "CARIBES",
+    "hint": "La Tribu de Anzoátegui en la LVBP"
+  },
+  {
+    "cat": "Deportes",
+    "word": "TIGRES",
+    "hint": "Equipo de béisbol de Aragua"
+  },
+  {
+    "cat": "Deportes",
+    "word": "TROTAMUNDOS",
+    "hint": "Equipo de baloncesto de Carabobo"
+  },
+  {
+    "cat": "Deportes",
+    "word": "COOPERSTOWN",
+    "hint": "Salón de la Fama donde está Luis Aparicio"
+  },
+  {
+    "cat": "Música",
+    "word": "CUATRO",
+    "hint": "Instrumento nacional de cuatro cuerdas"
+  },
+  {
+    "cat": "Música",
+    "word": "JOROPO",
+    "hint": "Baile y música de los llanos"
+  },
+  {
+    "cat": "Música",
+    "word": "GUACO",
+    "hint": "La Superbanda de Venezuela"
+  },
+  {
+    "cat": "Música",
+    "word": "CANSERBERO",
+    "hint": "Leyenda del rap venezolano de Maracay"
+  },
+  {
+    "cat": "Música",
+    "word": "RAWAYANA",
+    "hint": "Banda venezolana de reggae y funk"
+  },
+  {
+    "cat": "Música",
+    "word": "DUDAMEL",
+    "hint": "Director de orquesta barquisimetano"
+  },
+  {
+    "cat": "Música",
+    "word": "YORDANO",
+    "hint": "Cantautor de 'Por Estas Calles'"
+  },
+  {
+    "cat": "Música",
+    "word": "MELODICOS",
+    "hint": "Famosa orquesta fundada por Renato Capriles"
+  },
+  {
+    "cat": "Cultura",
+    "word": "ARAGUANEY",
+    "hint": "Árbol nacional de flores amarillas"
+  },
+  {
+    "cat": "Cultura",
+    "word": "TURPIAL",
+    "hint": "Ave nacional naranja y negro"
+  },
+  {
+    "cat": "Cultura",
+    "word": "ORQUIDEA",
+    "hint": "Flor nacional (Cattleya mossiae)"
+  },
+  {
+    "cat": "Cultura",
+    "word": "AREPA",
+    "hint": "Alimento redondo de maíz precocido"
+  },
+  {
+    "cat": "Cultura",
+    "word": "CACHAPA",
+    "hint": "Tortilla gruesa de maíz tierno"
+  },
+  {
+    "cat": "Cultura",
+    "word": "TEQUENO",
+    "hint": "Pasapalo de queso envuelto en masa"
+  },
+  {
+    "cat": "Cultura",
+    "word": "PABELLON",
+    "hint": "Plato criollo con arroz, caraotas y mechada"
+  },
+  {
+    "cat": "Cultura",
+    "word": "MANDOCA",
+    "hint": "Dulce frito zuliano en forma de aro"
+  },
+  {
+    "cat": "Cultura",
+    "word": "GOLFEADO",
+    "hint": "Pan dulce con papelón y anís"
+  },
+  {
+    "cat": "Cultura",
+    "word": "CHIGUIRE",
+    "hint": "Roedor más grande del mundo"
+  },
+  {
+    "cat": "Cultura",
+    "word": "REVERON",
+    "hint": "Pintor venezolano de la luz"
+  },
+  {
+    "cat": "Cultura",
+    "word": "QUESILLO",
+    "hint": "Postre venezolano con caramelo"
+  },
+  {
+    "cat": "Historia",
+    "word": "CARABOBO",
+    "hint": "Batalla decisiva de 1821"
+  },
+  {
+    "cat": "Historia",
+    "word": "ESEQUIBO",
+    "hint": "Territorio en reclamación al este"
+  },
+  {
+    "cat": "Historia",
+    "word": "RORAIMA",
+    "hint": "Tepuy emblemático de la Gran Sabana"
+  },
+  {
+    "cat": "Historia",
+    "word": "ANGOSTURA",
+    "hint": "Antiguo nombre de Ciudad Bolívar"
+  },
+  {
+    "cat": "Historia",
+    "word": "ORINOCO",
+    "hint": "Río más largo de Venezuela"
+  },
+  {
+    "cat": "Historia",
+    "word": "CANAIMA",
+    "hint": "Parque Nacional donde está el Salto Ángel"
+  },
+  {
+    "cat": "Historia",
+    "word": "MORROCOY",
+    "hint": "Parque Nacional de cayos en Falcón"
+  },
+  {
+    "cat": "Historia",
+    "word": "CATATUMBO",
+    "hint": "Relámpago famoso del sur del Lago"
+  },
+  {
+    "cat": "Historia",
+    "word": "VALENCIA",
+    "hint": "Capital industrial de Carabobo"
+  },
+  {
+    "cat": "Historia",
+    "word": "MARACAIBO",
+    "hint": "Capital del estado Zulia"
+  }
+]

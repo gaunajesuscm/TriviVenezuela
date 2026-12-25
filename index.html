@@ -1354,10 +1354,11 @@
     // ---------- PASAPALABRA (120s) ----------
     let roscoState = []; let roscoIdx = 0;
     function normalize(s) { return s.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '').trim(); }
-    let roscoUsedClues = { ve: new Set(), intl: new Set() };
     function initRosco() {
+      const bucket = `rosco_${region}`;
+      if (!usedHistory[bucket]) usedHistory[bucket] = [];
       const all = roscoBank[region].slice();
-      // Group by letter so each rosco has distinct letters with varied clues
+      // Group by letter so each rosco has distinct letters with non-repeating clues (persisted in localStorage)
       const byLetter = {};
       all.forEach(item => {
         if (!byLetter[item.l]) byLetter[item.l] = [];
@@ -1366,15 +1367,17 @@
       const picked = [];
       Object.keys(byLetter).forEach(letter => {
         const candidates = byLetter[letter];
-        let unused = candidates.filter(c => !roscoUsedClues[region].has(c.clue));
+        let unused = candidates.filter(c => !usedHistory[bucket].includes(c.clue));
         if (unused.length === 0) {
-          candidates.forEach(c => roscoUsedClues[region].delete(c.clue));
+          // Reset only this letter's used clues once all variants have been played
+          usedHistory[bucket] = usedHistory[bucket].filter(clue => !candidates.some(c => c.clue === clue));
           unused = candidates;
         }
         const chosen = unused[Math.floor(Math.random() * unused.length)];
-        roscoUsedClues[region].add(chosen.clue);
+        usedHistory[bucket].push(chosen.clue);
         picked.push({ ...chosen, status: 'pending' });
       });
+      saveUsedHistory();
       roscoState = shuffle(picked);
       roscoIdx = 0;
       document.getElementById('rosco-feedback').innerText = '';
@@ -1756,6 +1759,48 @@
             if (item && item.l && item.clue && item.ans && !existing.has(item.clue)) {
               roscoBank[f.region].push(item);
               existing.add(item.clue);
+            }
+          });
+        } catch (e) {}
+      }
+
+      const hangmanFiles = [
+        { url: 've_ahorcado.json', region: 've' },
+        { url: 'intl_ahorcado.json', region: 'intl' }
+      ];
+      for (const f of hangmanFiles) {
+        try {
+          const res = await fetch(f.url);
+          if (!res.ok) continue;
+          const data = await res.json();
+          if (!Array.isArray(data)) continue;
+          ['adultos', 'familiar'].forEach(diff => {
+            const existing = new Set(hangmanBank[f.region][diff].map(x => x.word));
+            data.forEach(item => {
+              if (item && item.word && !existing.has(item.word)) {
+                hangmanBank[f.region][diff].push(item);
+                existing.add(item.word);
+              }
+            });
+          });
+        } catch (e) {}
+      }
+
+      const sopaFiles = [
+        { url: 've_sopa.json', region: 've' },
+        { url: 'intl_sopa.json', region: 'intl' }
+      ];
+      for (const f of sopaFiles) {
+        try {
+          const res = await fetch(f.url);
+          if (!res.ok) continue;
+          const data = await res.json();
+          if (!Array.isArray(data)) continue;
+          const existing = new Set(sopaSets[f.region].map(x => x.join('|')));
+          data.forEach(arr => {
+            if (Array.isArray(arr) && !existing.has(arr.join('|'))) {
+              sopaSets[f.region].push(arr);
+              existing.add(arr.join('|'));
             }
           });
         } catch (e) {}
