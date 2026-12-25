@@ -270,7 +270,10 @@
     <section id="view-trivia" class="hidden max-w-3xl mx-auto glass rounded-3xl p-6 sm:p-8 shadow-2xl">
       <div class="flex justify-between items-center mb-4">
         <span id="trivia-cat" class="px-3 py-1 rounded-full bg-blue-600/40 border border-blue-400/40 text-xs font-bold"></span>
-        <span class="text-xs text-slate-300">+10 puntos</span>
+        <div class="flex items-center gap-2">
+          <span id="trivia-remaining" class="px-2.5 py-0.5 rounded-full bg-white/10 text-[11px] font-semibold text-yellow-300"></span>
+          <span class="text-xs text-slate-300">+10 puntos</span>
+        </div>
       </div>
       <h2 id="trivia-question" class="text-xl sm:text-2xl font-bold mb-6 leading-snug"></h2>
       <div id="trivia-options" class="grid grid-cols-1 sm:grid-cols-2 gap-3"></div>
@@ -475,7 +478,7 @@
     function clearUsedHistory() {
       usedHistory = {};
       try { localStorage.removeItem(USED_STORAGE_KEY); } catch (e) {}
-      resetQueues();
+      resetQueues(); Object.keys(sessionUsed).forEach(k => sessionUsed[k].clear());
       alert('✅ Historial de preguntas reiniciado. Todas las preguntas volverán a salir.');
     }
     const queues = {
@@ -531,18 +534,45 @@
       return a;
     }
 
+    // Global session tracker shared across ALL players/teams in this match
+    const sessionUsed = { trivia: new Set(), vf: new Set(), hangman: new Set(), sopa: new Set() };
+
+    function getRemainingCount(key, pool) {
+      const bucket = `${key}_${region}`;
+      const persisted = usedHistory[bucket] || [];
+      return pool.filter(item => {
+        const sig = getItemSignature(item);
+        return !persisted.includes(sig) && (!sessionUsed[key] || !sessionUsed[key].has(sig));
+      }).length;
+    }
+
     function nextFromQueue(key, pool) {
-      const bucket = `${key}_${region}_${difficulty}`;
+      const bucket = `${key}_${region}`;
       if (!usedHistory[bucket]) usedHistory[bucket] = [];
-      let unused = pool.filter(item => !usedHistory[bucket].includes(getItemSignature(item)));
+      if (!sessionUsed[key]) sessionUsed[key] = new Set();
+
+      // Strictly exclude anything already used in THIS session OR persisted in localStorage
+      let unused = pool.filter(item => {
+        const sig = getItemSignature(item);
+        return !usedHistory[bucket].includes(sig) && !sessionUsed[key].has(sig);
+      });
+
       if (unused.length === 0) {
-        // Solo si ya salieron TODAS las preguntas del banco, reiniciamos este mazo
-        usedHistory[bucket] = [];
-        unused = pool.slice();
+        // Fallback 1: at least avoid repeating within the current session if possible
+        unused = pool.filter(item => !sessionUsed[key].has(getItemSignature(item)));
+        if (unused.length === 0) {
+          // Only when 100% of the entire bank has been played
+          usedHistory[bucket] = [];
+          sessionUsed[key].clear();
+          unused = pool.slice();
+        }
       }
+
       const shuffled = shuffle(unused);
       const picked = shuffled[0];
-      usedHistory[bucket].push(getItemSignature(picked));
+      const sig = getItemSignature(picked);
+      usedHistory[bucket].push(sig);
+      sessionUsed[key].add(sig);
       saveUsedHistory();
       return picked;
     }
@@ -1107,6 +1137,8 @@
       const pool = filterCat(triviaBank[region][difficulty]);
       curTrivia = nextFromQueue('trivia', pool);
       document.getElementById('trivia-cat').innerText = `${curTrivia.cat} • ${difficulty.toUpperCase()}`;
+      const remEl = document.getElementById('trivia-remaining');
+      if (remEl) remEl.innerText = `Quedan ${getRemainingCount('trivia', pool)} sin usar`;
       document.getElementById('trivia-question').innerText = curTrivia.q;
       document.getElementById('trivia-feedback').innerText = '';
       document.getElementById('trivia-next-btn').classList.add('hidden');
@@ -1173,8 +1205,13 @@
     // ---------- PASAPALABRA (120s) ----------
     let roscoState = []; let roscoIdx = 0;
     function normalize(s) { return s.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '').trim(); }
+    let roscoOffset = 0;
     function initRosco() {
-      roscoState = shuffle(roscoBank[region]).map(x => ({ ...x, status: 'pending' }));
+      const base = roscoBank[region].slice();
+      // Rotate starting point for each player/team so they never get the exact same order
+      const rotated = base.slice(roscoOffset % base.length).concat(base.slice(0, roscoOffset % base.length));
+      roscoOffset += 5;
+      roscoState = shuffle(rotated).map(x => ({ ...x, status: 'pending' }));
       roscoIdx = 0;
       document.getElementById('rosco-feedback').innerText = '';
       renderRosco();
@@ -1405,6 +1442,44 @@
       `).join('');
     }
     function adjustScore(idx, d) { participants[idx].score = Math.max(0, participants[idx].score + d); renderLeaderboard(); }
+
+
+    // ---------- EXTERNAL JSON LOADER (VE & INTL) ----------
+    async function loadExternalBanks() {
+      const files = [
+        { url: 've_deportes.json', region: 've' },
+        { url: 've_navidad.json', region: 've' },
+        { url: 've_musica.json', region: 've' },
+        { url: 've_cultura.json', region: 've' },
+        { url: 've_historia.json', region: 've' },
+        { url: 'intl_deportes.json', region: 'intl' },
+        { url: 'intl_navidad.json', region: 'intl' },
+        { url: 'intl_musica.json', region: 'intl' },
+        { url: 'intl_cultura.json', region: 'intl' },
+        { url: 'intl_historia.json', region: 'intl' }
+      ];
+      for (const f of files) {
+        try {
+          const res = await fetch(f.url);
+          if (!res.ok) continue;
+          const data = await res.json();
+          if (!Array.isArray(data)) continue;
+          // Merge into both familiar & adultos without duplicating existing question text
+          ['adultos', 'familiar'].forEach(diff => {
+            const existing = new Set(triviaBank[f.region][diff].map(item => item.q));
+            data.forEach(item => {
+              if (item && item.q && !existing.has(item.q)) {
+                triviaBank[f.region][diff].push(item);
+                existing.add(item.q);
+              }
+            });
+          });
+        } catch (e) {
+          // Silently fallback to built-in bank if file not present or offline
+        }
+      }
+    }
+    loadExternalBanks();
 
     // ---------- INIT ----------
     const params = new URLSearchParams(window.location.search);
