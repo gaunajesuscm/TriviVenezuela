@@ -139,12 +139,16 @@
           <span class="text-sm font-bold text-slate-200">🔁 Rondas por jugador / equipo:</span>
           <span id="rounds-badge" class="px-3 py-1 rounded-full bg-yellow-400 text-slate-950 font-bold text-xs">10 rondas c/u</span>
         </div>
-        <div class="flex flex-wrap gap-2">
+        <div class="flex flex-wrap items-center gap-2">
           <button onclick="setRounds(3)" id="rd-3" class="px-4 py-2 rounded-xl text-xs font-bold border border-white/15 bg-slate-800">3</button>
           <button onclick="setRounds(5)" id="rd-5" class="px-4 py-2 rounded-xl text-xs font-bold border border-white/15 bg-slate-800">5</button>
           <button onclick="setRounds(10)" id="rd-10" class="px-4 py-2 rounded-xl text-xs font-bold border-2 border-yellow-400 bg-yellow-400/20">10</button>
           <button onclick="setRounds(15)" id="rd-15" class="px-4 py-2 rounded-xl text-xs font-bold border border-white/15 bg-slate-800">15</button>
           <button onclick="setRounds(20)" id="rd-20" class="px-4 py-2 rounded-xl text-xs font-bold border border-white/15 bg-slate-800">20</button>
+          <div class="flex items-center gap-1.5 ml-auto bg-slate-950/60 px-2.5 py-1 rounded-xl border border-white/15">
+            <span class="text-[11px] text-slate-300 font-semibold">Otro:</span>
+            <input id="custom-rounds-input" type="number" min="1" max="100" value="10" onchange="setRounds(Math.max(1, Math.min(100, parseInt(this.value) || 1)))" oninput="if(this.value && parseInt(this.value)>=1) setRounds(Math.max(1, Math.min(100, parseInt(this.value))))" class="w-14 px-2 py-1 rounded-lg bg-slate-800 text-yellow-300 text-xs font-bold text-center focus:outline-none focus:ring-1 focus:ring-yellow-400" />
+          </div>
         </div>
       </div>
 
@@ -287,21 +291,23 @@
           </div>
         </div>
 
-        <!-- Límite de puntos para ganar -->
+        <!-- Meta de rondas ganadas (Sets) -->
         <div class="mt-3 bg-slate-900/60 p-4 rounded-2xl border border-white/10">
           <div class="flex flex-wrap items-center justify-between gap-2 mb-2">
-            <span class="text-xs font-bold uppercase tracking-wider text-slate-300">🎯 Meta de puntos para ganar (opcional):</span>
-            <span id="target-score-badge" class="px-2.5 py-0.5 rounded-full bg-yellow-400/20 text-yellow-300 font-bold text-[11px]">Solo por rondas</span>
+            <span class="text-xs font-bold uppercase tracking-wider text-slate-300">🏆 Rondas ganadas para ser campeón:</span>
+            <span id="target-rounds-badge" class="px-2.5 py-0.5 rounded-full bg-yellow-400/20 text-yellow-300 font-bold text-[11px]">Primero en ganar 3 rondas</span>
           </div>
-          <div class="flex flex-wrap gap-1.5">
-            <button type="button" onclick="setTargetScore(0)" id="ts-0" class="px-3 py-1.5 rounded-xl text-xs font-bold border-2 border-yellow-400 bg-yellow-400/20">Sin límite</button>
-            <button type="button" onclick="setTargetScore(50)" id="ts-50" class="px-3 py-1.5 rounded-xl text-xs font-bold border border-white/15 bg-slate-800">50 pts</button>
-            <button type="button" onclick="setTargetScore(100)" id="ts-100" class="px-3 py-1.5 rounded-xl text-xs font-bold border border-white/15 bg-slate-800">100 pts</button>
-            <button type="button" onclick="setTargetScore(150)" id="ts-150" class="px-3 py-1.5 rounded-xl text-xs font-bold border border-white/15 bg-slate-800">150 pts</button>
-            <button type="button" onclick="setTargetScore(200)" id="ts-200" class="px-3 py-1.5 rounded-xl text-xs font-bold border border-white/15 bg-slate-800">200 pts</button>
-            <button type="button" onclick="setTargetScore(300)" id="ts-300" class="px-3 py-1.5 rounded-xl text-xs font-bold border border-white/15 bg-slate-800">300 pts</button>
+          <div class="flex flex-wrap items-center gap-2">
+            <button type="button" onclick="setTargetRounds(2)" id="trw-2" class="px-4 py-1.5 rounded-xl text-xs font-bold border border-white/15 bg-slate-800">2 rondas</button>
+            <button type="button" onclick="setTargetRounds(3)" id="trw-3" class="px-4 py-1.5 rounded-xl text-xs font-bold border-2 border-yellow-400 bg-yellow-400/20">3 rondas</button>
+            <button type="button" onclick="setTargetRounds(4)" id="trw-4" class="px-4 py-1.5 rounded-xl text-xs font-bold border border-white/15 bg-slate-800">4 rondas</button>
+            <button type="button" onclick="setTargetRounds(5)" id="trw-5" class="px-4 py-1.5 rounded-xl text-xs font-bold border border-white/15 bg-slate-800">5 rondas</button>
+            <div class="flex items-center gap-1.5 ml-auto bg-slate-950/60 px-2.5 py-1 rounded-xl border border-white/15">
+              <span class="text-[11px] text-slate-300 font-semibold">Otro:</span>
+              <input id="custom-trw-input" type="number" min="1" max="50" value="3" onchange="setTargetRounds(Math.max(1, Math.min(50, parseInt(this.value) || 1)))" oninput="if(this.value && parseInt(this.value)>=1) setTargetRounds(Math.max(1, Math.min(50, parseInt(this.value))))" class="w-14 px-2 py-1 rounded-lg bg-slate-800 text-yellow-300 text-xs font-bold text-center focus:outline-none focus:ring-1 focus:ring-yellow-400" />
+            </div>
           </div>
-          <p class="text-[11px] text-slate-400 mt-2">Referencia: Trivia (+10 pts) • V/F (+10 pts) • Pasapalabra (+15 c/u) • Ahorcado (+15 pts) • Sopa (+10 por palabra)</p>
+          <p class="text-[11px] text-slate-400 mt-2">Al terminar cada vuelta completa, quien hizo más puntos en esa ronda se lleva ⭐ 1 ronda ganada y todos vuelven a 0 pts para la siguiente.</p>
         </div>
       </div>
 
@@ -354,6 +360,7 @@
       </div>
       <div class="flex items-center gap-2 sm:gap-3">
         <span id="global-timer" class="font-mono font-bold text-xl text-yellow-400">⏱ --s</span>
+        <button onclick="openQRModal()" class="px-3 py-1.5 rounded-xl bg-cyan-500/90 hover:bg-cyan-400 text-slate-950 text-xs font-bold transition">📱 QR</button>
         <button onclick="togglePauseGame()" id="btn-pause-game" class="px-3 py-1.5 rounded-xl bg-orange-500/90 hover:bg-orange-400 text-slate-950 text-xs font-bold transition">⏸ Pausa</button>
         <button onclick="goToStep(3)" class="px-3 py-1.5 rounded-xl bg-blue-600/80 hover:bg-blue-500 text-xs font-bold transition">↩ Menú</button>
         <button onclick="advanceTurn()" class="px-3 py-1.5 rounded-xl bg-white/10 hover:bg-white/20 text-xs font-bold transition">Saltar →</button>
@@ -512,6 +519,23 @@
 
   </main>
 
+  <!-- PASAPALABRA MODE CHOICE MODAL (TV vs QR) -->
+  <div id="modal-rosco-choice" class="hidden fixed inset-0 bg-black/85 backdrop-blur-md z-50 flex items-center justify-center p-4">
+    <div class="glass rounded-3xl max-w-md w-full p-8 text-center border-2 border-cyan-400 shadow-2xl space-y-6 animate-pop-timeout">
+      <div class="text-6xl">🔤</div>
+      <h2 class="text-3xl font-display font-bold text-cyan-300">¿Cómo quieren jugar Pasapalabra?</h2>
+      <p class="text-sm text-slate-300">Elige si van a responder desde esta pantalla o desde el teléfono escaneando el código QR.</p>
+      <div class="space-y-3 pt-2">
+        <button onclick="startRoscoWithChoice('qr')" class="w-full py-4 rounded-2xl bg-gradient-to-r from-blue-600 to-cyan-500 hover:from-blue-500 hover:to-cyan-400 text-white font-display text-lg font-bold shadow-lg hover:scale-[1.02] transition">
+          📱 Jugar desde el teléfono (QR)
+        </button>
+        <button onclick="startRoscoWithChoice('screen')" class="w-full py-4 rounded-2xl bg-gradient-to-r from-yellow-400 to-orange-500 hover:from-yellow-300 hover:to-orange-400 text-slate-950 font-display text-lg font-bold shadow-lg hover:scale-[1.02] transition">
+          🖥️ Jugar aquí en la pantalla
+        </button>
+      </div>
+    </div>
+  </div>
+
   <!-- GAME PAUSE OVERLAY MODAL -->
   <div id="modal-game-pause" class="hidden fixed inset-0 bg-black/80 backdrop-blur-md z-50 flex items-center justify-center p-4">
     <div class="glass rounded-3xl max-w-sm w-full p-8 text-center border-2 border-orange-400 shadow-2xl space-y-5">
@@ -597,6 +621,19 @@
           ✓ Quedarme con estos puntos
         </button>
       </div>
+    </div>
+  </div>
+
+  <!-- ROUND WINNER SUMMARY MODAL -->
+  <div id="modal-round-summary" class="hidden fixed inset-0 bg-black/85 backdrop-blur-md z-50 flex items-center justify-center p-4">
+    <div class="glass rounded-3xl max-w-md w-full p-8 text-center border-2 border-yellow-400 shadow-2xl space-y-5 animate-pop-timeout">
+      <div class="text-6xl">⭐🏆⭐</div>
+      <h2 id="rs-title" class="text-3xl font-display font-bold text-yellow-400">¡Ronda Terminada!</h2>
+      <p id="rs-subtitle" class="text-sm text-slate-200"></p>
+      <div id="rs-standings" class="space-y-2 text-left max-h-60 overflow-y-auto"></div>
+      <button onclick="startNextGlobalRound()" class="w-full py-3.5 rounded-2xl bg-gradient-to-r from-green-500 to-emerald-600 hover:from-green-400 hover:to-emerald-500 text-white font-display text-lg font-bold shadow-lg transition">
+        ▶ Siguiente Ronda
+      </button>
     </div>
   </div>
 
@@ -727,7 +764,7 @@
         }
       }
     }
-    let targetScore = 0; // 0 = por rondas (sin límite), o 50 / 100 / 150 / 200 / 300 pts
+    let targetRoundsToWin = 3; // Primero en ganar X rondas (sets)
     let gameTimes = {
       trivia: 20,
       vf: 15,
@@ -1278,21 +1315,28 @@
       renderGamesGrid();
     }
 
-    function setTargetScore(pts) {
-      targetScore = pts;
-      const badge = document.getElementById('target-score-badge');
-      if (badge) badge.innerText = pts > 0 ? `Gana quien llegue a ${pts} pts` : 'Solo por rondas';
-      [0, 50, 100, 150, 200, 300].forEach(k => {
-        const el = document.getElementById(`ts-${k}`);
-        if (el) el.className = `px-3 py-1.5 rounded-xl text-xs font-bold ${k === pts ? 'border-2 border-yellow-400 bg-yellow-400/20' : 'border border-white/15 bg-slate-800'}`;
+    function setTargetRounds(n) {
+      n = Math.max(1, Math.min(50, parseInt(n) || 1));
+      targetRoundsToWin = n;
+      const badge = document.getElementById('target-rounds-badge');
+      if (badge) badge.innerText = `Primero en ganar ${n} rondas`;
+      const customInp = document.getElementById('custom-trw-input');
+      if (customInp && document.activeElement !== customInp) customInp.value = n;
+      [2, 3, 4, 5].forEach(k => {
+        const el = document.getElementById(`trw-${k}`);
+        if (el) el.className = `px-4 py-1.5 rounded-xl text-xs font-bold ${k === n ? 'border-2 border-yellow-400 bg-yellow-400/20' : 'border border-white/15 bg-slate-800'}`;
       });
     }
 
     function setRounds(n) {
+      n = Math.max(1, Math.min(100, parseInt(n) || 1));
       totalRoundsPerPlayer = n;
       document.getElementById('rounds-badge').innerText = `${n} rondas c/u`;
+      const customInp = document.getElementById('custom-rounds-input');
+      if (customInp && document.activeElement !== customInp) customInp.value = n;
       [3, 5, 10, 15, 20].forEach(k => {
-        document.getElementById(`rd-${k}`).className = `px-4 py-2 rounded-xl text-xs font-bold ${k === n ? 'border-2 border-yellow-400 bg-yellow-400/20' : 'border border-white/15 bg-slate-800'}`;
+        const el = document.getElementById(`rd-${k}`);
+        if (el) el.className = `px-4 py-2 rounded-xl text-xs font-bold ${k === n ? 'border-2 border-yellow-400 bg-yellow-400/20' : 'border border-white/15 bg-slate-800'}`;
       });
     }
 
@@ -1447,7 +1491,7 @@
     function startSelectedMatch() {
       if (selectedGames.length === 0) selectedGames = ['trivia'];
       if (selectedCategories.length === 0) selectedCategories = catsByRegion[region].map(c => c.id);
-      participants.forEach(p => { p.score = 0; p.turns = 0; p.activeQueue = []; p.currentMember = ''; if (!p.usedMembers) p.usedMembers = []; });
+      participants.forEach(p => { p.score = 0; p.turns = 0; p.roundsWon = 0; p.activeQueue = []; p.currentMember = ''; if (!p.usedMembers) p.usedMembers = []; });
       currentIdx = 0;
       resetQueues();
       if (selectedGames.length > 1) {
@@ -1461,7 +1505,7 @@
     }
 
     function restartMatch() {
-      participants.forEach(p => { p.score = 0; p.turns = 0; p.activeQueue = []; p.currentMember = ''; if (!p.usedMembers) p.usedMembers = []; });
+      participants.forEach(p => { p.score = 0; p.turns = 0; p.roundsWon = 0; p.activeQueue = []; p.currentMember = ''; if (!p.usedMembers) p.usedMembers = []; });
       currentIdx = 0;
       resetQueues();
       if (isRuletaMode) spinRuleta();
@@ -1542,14 +1586,12 @@
 
     function advanceTurn() {
       stopTimer();
-      // Check if someone reached the target score limit
-      if (targetScore > 0 && participants.some(p => p.score >= targetScore)) {
-        showGameOver(`¡Se alcanzó la meta de ${targetScore} puntos!`);
+      // Check if all participants finished this full round
+      const allDone = participants.every(p => p.turns >= totalRoundsPerPlayer);
+      if (allDone) {
+        evaluateGlobalRoundWinner();
         return;
       }
-      // Check if all finished
-      const allDone = participants.every(p => p.turns >= totalRoundsPerPlayer);
-      if (allDone) { showGameOver('Se completaron todas las rondas configuradas'); return; }
 
       // Keep same player/team until they finish all their consecutive rounds
       const curP = participants[currentIdx];
@@ -1576,6 +1618,48 @@
       activeGameMode = pendingGameMode;
       p.turns++;
       launchMode(activeGameMode);
+    }
+
+
+    function evaluateGlobalRoundWinner() {
+      const maxPts = Math.max(...participants.map(p => p.score));
+      const winners = participants.filter(p => p.score === maxPts);
+      const isTie = winners.length > 1;
+      if (!isTie && maxPts > 0) {
+        winners[0].roundsWon = (winners[0].roundsWon || 0) + 1;
+      }
+
+      // Check if someone reached targetRoundsToWin
+      const champion = participants.find(p => (p.roundsWon || 0) >= targetRoundsToWin);
+      if (champion) {
+        showGameOver(`🏆 ¡${champion.name} ganó ${targetRoundsToWin} rondas y es el campeón!`);
+        return;
+      }
+
+      document.getElementById('rs-title').innerText = isTie ? '🤝 ¡Empate en la Ronda!' : `⭐ ¡${winners[0].name} gana la ronda!`;
+      document.getElementById('rs-subtitle').innerText = isTie
+        ? `Nadie suma ronda ganada. Todos vuelven a 0 pts para el desempate.`
+        : `Sumó ${maxPts} pts en esta ronda (+1 ronda ganada). Todos vuelven a 0 pts para la siguiente.`;
+
+      const sorted = participants.slice().sort((a, b) => (b.roundsWon || 0) - (a.roundsWon || 0));
+      document.getElementById('rs-standings').innerHTML = sorted.map(p => `
+        <div class="flex items-center justify-between px-4 py-2.5 rounded-xl bg-slate-900/70 border border-white/10">
+          <span class="font-bold text-sm">${p.name}</span>
+          <span class="text-yellow-400 font-bold text-sm">⭐ ${p.roundsWon || 0}/${targetRoundsToWin} rondas</span>
+        </div>
+      `).join('');
+
+      document.getElementById('modal-round-summary').classList.remove('hidden');
+      if (typeof confetti === 'function') confetti({ particleCount: 90, spread: 70, origin: { y: 0.6 } });
+      playTone(660, 0.2); setTimeout(() => playTone(880, 0.3), 180);
+    }
+
+    function startNextGlobalRound() {
+      document.getElementById('modal-round-summary').classList.add('hidden');
+      participants.forEach(p => { p.score = 0; p.turns = 0; p.activeQueue = []; p.currentMember = ''; });
+      currentIdx = 0;
+      if (isRuletaMode) spinRuleta();
+      else { pendingGameMode = activeGameMode; showPauseScreen(); }
     }
 
     function showGameOver(reasonMsg) {
@@ -1775,12 +1859,23 @@
       roscoIdx = 0;
       document.getElementById('rosco-feedback').innerText = '';
       renderRosco();
+      // Show choice modal BEFORE starting the timer so players can pick QR or Screen
+      const choiceModal = document.getElementById('modal-rosco-choice');
+      if (choiceModal) choiceModal.classList.remove('hidden');
+    }
+
+    function startRoscoWithChoice(mode) {
+      const choiceModal = document.getElementById('modal-rosco-choice');
+      if (choiceModal) choiceModal.classList.add('hidden');
       startTimer(gameTimes.pasapalabra, () => {
         document.getElementById('rosco-feedback').innerHTML = `<span class="text-red-400">⏰ ¡Se acabó el tiempo del Rosco!</span>`;
         const _c = roscoState.filter(x => x.status === 'correct').length;
         const _p = roscoState.filter(x => x.status === 'pending' || x.status === 'pass').length;
         showTimeoutAnimation(`Acertaste ${_c} letras. Te quedaron ${_p} pendientes.`, _p > 0);
       });
+      if (mode === 'qr') {
+        openQRModal();
+      }
     }
     function renderRosco() {
       const box = document.getElementById('rosco-circle');
@@ -2195,6 +2290,7 @@
           <div class="flex items-center gap-3"><span class="text-xl">${medals[rank] || `#${rank + 1}`}</span><span class="font-bold">${p.name}</span></div>
           <div class="flex items-center gap-2">
             <button onclick="adjustScore(${p.origIdx}, -1)" class="w-7 h-7 rounded-lg bg-red-600/40 hover:bg-red-600 text-xs font-bold">-1</button>
+            <span class="text-xs text-cyan-300 font-bold mr-1">⭐${p.roundsWon || 0}</span>
             <span class="font-mono font-bold text-yellow-400 w-12 text-center">${p.score}</span>
             <button onclick="adjustScore(${p.origIdx}, 1)" class="w-7 h-7 rounded-lg bg-green-600/40 hover:bg-green-600 text-xs font-bold">+1</button>
           </div>
