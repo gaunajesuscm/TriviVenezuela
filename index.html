@@ -524,6 +524,55 @@
       </div>
     </section>
 
+    <!-- UNIVERSAL LIVE MOBILE CONTROLLER (SYNCED TO CURRENT SCREEN GAME) -->
+    <section id="view-mobile-controller" class="hidden max-w-md mx-auto glass rounded-3xl p-6 shadow-2xl mt-4 space-y-4">
+      <div class="text-center">
+        <span id="mc-mode-badge" class="inline-block px-3 py-1 rounded-full bg-cyan-500/20 text-cyan-300 text-xs font-bold mb-1">📱 Control en Vivo</span>
+        <h2 id="mc-player-title" class="text-2xl font-bold">Conectando...</h2>
+        <p id="mc-status" class="text-xs text-yellow-300 mt-0.5">⏳ Vinculando con la pantalla...</p>
+      </div>
+
+      <div class="bg-slate-900/70 rounded-2xl p-4 border border-white/10 text-center space-y-3">
+        <div id="mc-cat" class="inline-block px-3 py-0.5 rounded-full bg-blue-600/40 text-xs font-bold"></div>
+        <div id="mc-flag-box" class="hidden flex justify-center">
+          <img id="mc-flag-img" src="" alt="Bandera" class="h-24 rounded-xl border border-white/20 object-contain" />
+        </div>
+        <p id="mc-question" class="text-base font-bold leading-snug"></p>
+      </div>
+
+      <!-- Trivia options -->
+      <div id="mc-trivia-box" class="hidden grid grid-cols-1 gap-2"></div>
+
+      <!-- V/F buttons -->
+      <div id="mc-vf-box" class="hidden grid grid-cols-2 gap-3">
+        <button onclick="mobileSendAction('VF', true)" class="py-4 rounded-2xl bg-green-600 hover:bg-green-500 font-display text-xl font-bold">VERDADERO</button>
+        <button onclick="mobileSendAction('VF', false)" class="py-4 rounded-2xl bg-red-600 hover:bg-red-500 font-display text-xl font-bold">FALSO</button>
+      </div>
+
+      <!-- Rosco controls -->
+      <div id="mc-rosco-box" class="hidden space-y-2.5">
+        <input id="mc-rosco-input" type="text" placeholder="Escribe la respuesta del rosco..." class="w-full px-4 py-3 rounded-xl bg-slate-900 border border-white/20 text-white text-center font-semibold" onkeypress="if(event.key==='Enter') mobileSendRoscoAnswer()" />
+        <div class="grid grid-cols-2 gap-2">
+          <button onclick="mobileSendRoscoAnswer()" class="py-3 rounded-xl bg-green-600 hover:bg-green-500 font-bold text-sm">✓ Responder</button>
+          <button onclick="mobileSendAction('ROSCOPASS')" class="py-3 rounded-xl bg-orange-500 hover:bg-orange-400 font-bold text-sm">↻ Pasapalabra</button>
+        </div>
+      </div>
+
+      <!-- Hangman keyboard -->
+      <div id="mc-hangman-box" class="hidden space-y-2">
+        <p id="mc-hm-word" class="text-center font-mono text-xl font-bold tracking-widest text-yellow-300"></p>
+        <div id="mc-hm-keys" class="flex flex-wrap justify-center gap-1.5"></div>
+      </div>
+
+      <!-- Sopa words & controls -->
+      <div id="mc-sopa-box" class="hidden space-y-3 text-center">
+        <div id="mc-sopa-words" class="flex flex-wrap justify-center gap-1.5"></div>
+        <button onclick="mobileSendAction('SOPANEXT')" class="w-full py-3 rounded-xl bg-yellow-400 text-slate-950 font-bold text-sm">Terminar turno de Sopa →</button>
+      </div>
+
+      <div id="mc-feedback" class="text-center text-sm font-bold min-h-[22px] text-cyan-300"></div>
+    </section>
+
   </main>
 
   <!-- PASAPALABRA MODE CHOICE MODAL (TV vs QR) -->
@@ -1262,7 +1311,7 @@
     // ---------- NAVIGATION ----------
     function hideAll() {
       stopTimer();
-      ['view-step1', 'view-step2', 'view-step3', 'view-pause', 'view-gameover', 'view-trivia', 'view-vf', 'view-pasapalabra', 'view-ahorcado', 'view-sopa', 'view-mobile-pasapalabra'].forEach(id => {
+      ['view-step1', 'view-step2', 'view-step3', 'view-pause', 'view-gameover', 'view-trivia', 'view-vf', 'view-pasapalabra', 'view-ahorcado', 'view-sopa', 'view-mobile-pasapalabra', 'view-mobile-controller'].forEach(id => {
         document.getElementById(id).classList.add('hidden');
       });
     }
@@ -1592,8 +1641,9 @@
     }
 
     function beginCurrentTurnWithQR() {
+      autoQRForTurn = true;
       beginCurrentTurn();
-      openQRModal();
+      openQRModal(true);
     }
 
     function advanceTurn() {
@@ -1733,6 +1783,11 @@
       if (mode === 'pasapalabra') { updateTurnBar('Pasapalabra'); initRosco(); document.getElementById('view-pasapalabra').classList.remove('hidden'); }
       if (mode === 'ahorcado') { updateTurnBar('El Ahorcado'); initHangman(); document.getElementById('view-ahorcado').classList.remove('hidden'); }
       if (mode === 'sopa') { updateTurnBar('Sopa de Letras'); initSopa(); document.getElementById('view-sopa').classList.remove('hidden'); }
+      resetHostPeerForTurn();
+      if (autoQRForTurn) {
+        autoQRForTurn = false;
+        setTimeout(() => openQRModal(true), 200);
+      }
     }
 
     function filterCat(list) {
@@ -1790,6 +1845,7 @@
         playTone(220, 0.3, 'sawtooth');
       }
       document.getElementById('trivia-next-btn').classList.remove('hidden');
+      broadcastGameStateToMobile();
     }
 
     // ---------- V/F (15s) ----------
@@ -1838,6 +1894,7 @@
         playTone(220, 0.25, 'sawtooth');
       }
       document.getElementById('vf-next-btn').classList.remove('hidden');
+      broadcastGameStateToMobile();
     }
 
     // ---------- PASAPALABRA (120s) ----------
@@ -2011,12 +2068,64 @@
     function passRoscoLetter() { roscoState[roscoIdx].status = 'pass'; document.getElementById('rosco-feedback').innerHTML = `<span class="text-orange-400">Pasapalabra ↻</span>`; advanceRosco(); }
     function revealRoscoAnswer() { const cur = roscoState[roscoIdx]; cur.status = 'wrong'; document.getElementById('rosco-feedback').innerHTML = `<span class="text-red-300">Era: ${cur.ans.toUpperCase()}</span>`; advanceRosco(); }
 
-    // ---------- QR & MOBILE (LIVE SYNC WITH HOST ROSCO) ----------
+    // ---------- QR & MOBILE (FRESH ROOM + FULL GAME MIRROR) ----------
     let hostPeer = null;
     let hostConn = null;
     let hostRoomId = null;
     let mobilePeer = null;
     let mobileConn = null;
+    let autoQRForTurn = false;
+
+    function buildCurrentGameSnapshot() {
+      const p = participants[currentIdx] || { name: 'Jugador', score: 0 };
+      const snap = {
+        mode: activeGameMode,
+        region: region,
+        playerName: getActiveMemberLabel(p),
+        score: p.score,
+        round: `${p.turns}/${totalRoundsPerPlayer}`
+      };
+
+      if (activeGameMode === 'trivia' && curTrivia) {
+        snap.cat = curTrivia.cat;
+        snap.q = curTrivia.q;
+        snap.opts = curTrivia.opts;
+        snap.flag = curTrivia.flag || null;
+        snap.emoji = curTrivia.emoji || null;
+      } else if (activeGameMode === 'vf' && curVF) {
+        snap.cat = curVF.cat;
+        snap.q = curVF.q;
+        snap.flag = curVF.flag || null;
+        snap.emoji = curVF.emoji || null;
+      } else if (activeGameMode === 'pasapalabra' && roscoState.length > 0) {
+        const cur = roscoIdx >= 0 ? roscoState[roscoIdx] : null;
+        snap.cat = 'Pasapalabra';
+        snap.q = cur ? `${cur.type} "${cur.l}": ${cur.clue}` : '¡Rosco completado!';
+        snap.roscoState = roscoState;
+        snap.roscoIdx = roscoIdx;
+      } else if (activeGameMode === 'ahorcado') {
+        snap.cat = document.getElementById('hangman-cat')?.innerText || 'Ahorcado';
+        snap.q = document.getElementById('hangman-hint')?.innerText || '';
+        snap.hmWord = hmWord;
+        snap.hmGuessed = hmGuessed;
+      } else if (activeGameMode === 'sopa') {
+        snap.cat = 'Sopa de Letras';
+        snap.q = 'Encuentra estas palabras en la pantalla principal:';
+        snap.sopaWords = curSopaWords;
+        snap.sopaFound = sopaFound;
+      }
+      return snap;
+    }
+
+    function broadcastGameStateToMobile() {
+      const snap = buildCurrentGameSnapshot();
+      if (hostConn && hostConn.open) {
+        hostConn.send({ type: 'GAME_STATE', state: snap });
+      }
+      if (activeGameMode === 'pasapalabra') {
+        broadcastRoscoStateToMobile();
+      }
+    }
 
     function broadcastRoscoStateToMobile() {
       if (hostConn && hostConn.open && roscoState.length > 0) {
@@ -2030,40 +2139,62 @@
       }
     }
 
-    function openQRModal() {
+    function resetHostPeerForTurn() {
+      try { if (hostConn) hostConn.close(); } catch (e) {}
+      try { if (hostPeer) hostPeer.destroy(); } catch (e) {}
+      hostConn = null;
+      hostPeer = null;
+      // Fresh room ID every turn so the QR matches the active game & turn
+      hostRoomId = `trivi-${activeGameMode}-${Math.random().toString(36).substring(2, 7)}`;
+    }
+
+    function openQRModal(forceNewRoom) {
+      if (forceNewRoom || !hostRoomId || !hostRoomId.includes(`-${activeGameMode}-`)) {
+        resetHostPeerForTurn();
+      }
       document.getElementById('modal-qr').classList.remove('hidden');
       const box = document.getElementById('qr-code-box');
       const statusEl = document.getElementById('qr-sync-status');
+      const titleEl = document.querySelector('#modal-qr h3');
+      if (titleEl) titleEl.innerText = `📱 QR en Vivo • ${modeLabels[activeGameMode] || 'Juego'}`;
       box.innerHTML = '';
-
-      if (!hostRoomId) {
-        hostRoomId = 'trivi-' + Math.random().toString(36).substring(2, 8);
-      }
 
       if (typeof Peer === 'function' && !hostPeer) {
         try {
           hostPeer = new Peer(hostRoomId);
-          hostPeer.on('open', (id) => {
-            if (statusEl) statusEl.innerHTML = '<span class="text-cyan-300">📱 Escanea para vincular tu teléfono al rosco</span>';
+          hostPeer.on('open', () => {
+            if (statusEl) statusEl.innerHTML = `<span class="text-cyan-300">📱 Escanea para jugar <strong>${activeGameMode.toUpperCase()}</strong> en tu teléfono</span>`;
           });
           hostPeer.on('connection', (conn) => {
             hostConn = conn;
             if (statusEl) statusEl.innerHTML = '<span class="text-green-400">✅ ¡Teléfono conectado en vivo!</span>';
             conn.on('open', () => {
-              broadcastRoscoStateToMobile();
+              broadcastGameStateToMobile();
             });
             conn.on('data', (msg) => {
-              if (msg && msg.type === 'ANSWER' && roscoIdx >= 0 && roscoState[roscoIdx]) {
+              if (!msg) return;
+              if (msg.type === 'TRIVIA' && activeGameMode === 'trivia') {
+                answerTrivia(msg.value);
+                broadcastGameStateToMobile();
+              } else if (msg.type === 'VF' && activeGameMode === 'vf') {
+                answerVF(Boolean(msg.value));
+                broadcastGameStateToMobile();
+              } else if (msg.type === 'HANGMAN' && activeGameMode === 'ahorcado') {
+                guessLetter(msg.value);
+                broadcastGameStateToMobile();
+              } else if (msg.type === 'SOPANEXT' && activeGameMode === 'sopa') {
+                advanceTurn();
+              } else if (msg.type === 'ANSWER' && activeGameMode === 'pasapalabra' && roscoIdx >= 0 && roscoState[roscoIdx]) {
                 const inp = document.getElementById('rosco-answer-input');
                 if (inp) inp.value = msg.value;
                 checkRoscoAnswer();
-                broadcastRoscoStateToMobile();
-              } else if (msg && msg.type === 'PASS' && roscoIdx >= 0) {
+                broadcastGameStateToMobile();
+              } else if (msg.type === 'PASS' && activeGameMode === 'pasapalabra' && roscoIdx >= 0) {
                 passRoscoLetter();
-                broadcastRoscoStateToMobile();
-              } else if (msg && msg.type === 'REVEAL' && roscoIdx >= 0) {
+                broadcastGameStateToMobile();
+              } else if (msg.type === 'REVEAL' && activeGameMode === 'pasapalabra' && roscoIdx >= 0) {
                 revealRoscoAnswer();
-                broadcastRoscoStateToMobile();
+                broadcastGameStateToMobile();
               }
             });
           });
@@ -2072,7 +2203,7 @@
         }
       }
 
-      const url = `${window.location.href.split('?')[0]}?mode=pasapalabra-mobile&region=${region}&room=${hostRoomId}`;
+      const url = `${window.location.href.split('?')[0]}?mode=controller-mobile&game=${activeGameMode}&region=${region}&room=${hostRoomId}`;
       new QRCode(box, { text: url, width: 180, height: 180 });
     }
 
@@ -2081,79 +2212,118 @@
     let mIdx = 0; let mScore = 0;
     let mRemoteState = null;
 
-    function openMobileSimulation(remoteRoom) {
+    function openMobileSimulation(remoteRoom, gameHint) {
       closeQRModal(); hideAll();
       document.getElementById('active-turn-bar').classList.add('hidden');
-      document.getElementById('view-mobile-pasapalabra').classList.remove('hidden');
+      const ctrlSec = document.getElementById('view-mobile-controller');
+      if (!ctrlSec) return;
+      ctrlSec.classList.remove('hidden');
 
-      const fb = document.getElementById('mobile-feedback');
+      const st = document.getElementById('mc-status');
+      if (gameHint) {
+        document.getElementById('mc-mode-badge').innerText = `📱 Control • ${gameHint.toUpperCase()}`;
+      }
       if (remoteRoom && typeof Peer === 'function') {
-        if (fb) fb.innerHTML = '<span class="text-yellow-300">⏳ Conectando con la pantalla principal...</span>';
+        if (st) st.innerHTML = '<span class="text-yellow-300">⏳ Conectando con la pantalla principal...</span>';
         mobilePeer = new Peer();
         mobilePeer.on('open', () => {
           mobileConn = mobilePeer.connect(remoteRoom);
           mobileConn.on('open', () => {
-            if (fb) fb.innerHTML = '<span class="text-green-400">✅ ¡Conectado al rosco de la pantalla!</span>';
+            if (st) st.innerHTML = '<span class="text-green-400">✅ ¡Conectado en vivo con la pantalla!</span>';
           });
           mobileConn.on('data', (msg) => {
-            if (msg && msg.type === 'SYNC_STATE') {
+            if (msg && msg.type === 'GAME_STATE' && msg.state) {
+              renderMobileControllerState(msg.state);
+            } else if (msg && msg.type === 'SYNC_STATE') {
               mRemoteState = msg.roscoState;
               mIdx = msg.roscoIdx;
               mScore = msg.score;
-              renderMobileRosco();
+              renderMobileControllerState({
+                mode: 'pasapalabra',
+                playerName: msg.playerName || 'Jugador',
+                cat: 'Pasapalabra',
+                q: mIdx >= 0 && mRemoteState[mIdx] ? `${mRemoteState[mIdx].type} "${mRemoteState[mIdx].l}": ${mRemoteState[mIdx].clue}` : '¡Rosco completado!'
+              });
             }
           });
         });
       } else {
-        renderMobileRosco();
+        renderMobileControllerState(buildCurrentGameSnapshot());
       }
     }
 
-    function renderMobileRosco() {
-      const list = mRemoteState || roscoBank[region];
-      if (!list || list.length === 0) return;
-      if (mIdx < 0) {
-        document.getElementById('mobile-letter').innerText = '🏆';
-        document.getElementById('mobile-type').innerText = 'ROSCO COMPLETADO';
-        document.getElementById('mobile-clue').innerText = '¡Excelente! Mira la pantalla principal.';
-        document.getElementById('mobile-score').innerText = mScore;
-        document.getElementById('mobile-input').value = '';
-        return;
+    function renderMobileControllerState(snap) {
+      if (!snap) return;
+      document.getElementById('mc-mode-badge').innerText = `📱 ${modeLabels[snap.mode] || snap.mode}`;
+      document.getElementById('mc-player-title').innerText = `${snap.playerName} • Ronda ${snap.round || ''}`;
+      document.getElementById('mc-cat').innerText = snap.cat || '';
+      document.getElementById('mc-question').innerText = snap.q || '';
+
+      const flagBox = document.getElementById('mc-flag-box');
+      const flagImg = document.getElementById('mc-flag-img');
+      if (snap.flag) {
+        flagBox.classList.remove('hidden');
+        flagImg.src = `https://flagcdn.com/w320/${snap.flag.toLowerCase()}.png`;
+      } else {
+        flagBox.classList.add('hidden');
       }
-      const cur = list[mIdx] || list[0];
-      document.getElementById('mobile-letter').innerText = cur.l;
-      document.getElementById('mobile-type').innerText = `${cur.type} ${cur.l}`;
-      document.getElementById('mobile-clue').innerText = cur.clue;
-      document.getElementById('mobile-score').innerText = mScore;
-      document.getElementById('mobile-input').value = '';
+
+      ['mc-trivia-box', 'mc-vf-box', 'mc-rosco-box', 'mc-hangman-box', 'mc-sopa-box'].forEach(id => {
+        document.getElementById(id).classList.add('hidden');
+      });
+
+      if (snap.mode === 'trivia' && Array.isArray(snap.opts)) {
+        const box = document.getElementById('mc-trivia-box');
+        box.classList.remove('hidden');
+        box.innerHTML = snap.opts.map((o, i) => `
+          <button onclick="mobileSendAction('TRIVIA', ${i})" class="p-3.5 rounded-2xl bg-slate-800 hover:bg-blue-600 border border-white/15 font-bold text-left text-sm">
+            ${String.fromCharCode(65 + i)}. ${o}
+          </button>
+        `).join('');
+      } else if (snap.mode === 'vf') {
+        document.getElementById('mc-vf-box').classList.remove('hidden');
+      } else if (snap.mode === 'pasapalabra') {
+        document.getElementById('mc-rosco-box').classList.remove('hidden');
+      } else if (snap.mode === 'ahorcado') {
+        const box = document.getElementById('mc-hangman-box');
+        box.classList.remove('hidden');
+        const word = (snap.hmWord || '').toUpperCase();
+        const guessed = snap.hmGuessed || [];
+        document.getElementById('mc-hm-word').innerText = word.split('').map(c => guessed.includes(c) ? c : '_').join(' ');
+        document.getElementById('mc-hm-keys').innerHTML = 'ABCDEFGHIJKLMNÑOPQRSTUVWXYZ'.split('').map(l => `
+          <button ${guessed.includes(l) ? 'disabled' : ''} onclick="mobileSendAction('HANGMAN', '${l}')" class="w-9 h-9 rounded-lg ${guessed.includes(l) ? 'bg-slate-900 text-slate-600' : 'bg-slate-800 hover:bg-blue-600'} font-bold text-xs">${l}</button>
+        `).join('');
+      } else if (snap.mode === 'sopa') {
+        const box = document.getElementById('mc-sopa-box');
+        box.classList.remove('hidden');
+        const words = snap.sopaWords || [];
+        const found = snap.sopaFound || [];
+        document.getElementById('mc-sopa-words').innerHTML = words.map(w => `
+          <span class="px-2.5 py-1 rounded-full text-xs font-bold ${found.includes(w) ? 'bg-green-600 line-through' : 'bg-slate-800 border border-white/10'}">${w}</span>
+        `).join('');
+      }
     }
 
-    function mobileSubmitAnswer() {
-      const raw = document.getElementById('mobile-input').value.trim();
-      if (!raw) return;
+    function mobileSendAction(type, value) {
       if (mobileConn && mobileConn.open) {
-        mobileConn.send({ type: 'ANSWER', value: raw });
-        document.getElementById('mobile-input').value = '';
-        document.getElementById('mobile-feedback').innerHTML = '<span class="text-cyan-300">📤 Respuesta enviada a la pantalla...</span>';
-        return;
+        mobileConn.send({ type, value });
+        document.getElementById('mc-feedback').innerText = '📤 Enviado a la pantalla...';
+      } else {
+        document.getElementById('mc-feedback').innerText = '⚠️ Sin conexión activa con la pantalla.';
       }
-      const val = normalize(raw);
-      const cur = roscoBank[region][mIdx];
-      if (val === normalize(cur.ans)) { mScore++; document.getElementById('mobile-feedback').innerHTML = `<span class="text-green-400">✓ ¡Correcto!</span>`; playTone(680, 0.2); }
-      else { document.getElementById('mobile-feedback').innerHTML = `<span class="text-red-400">✕ Era: ${cur.ans.toUpperCase()}</span>`; playTone(220, 0.25, 'sawtooth'); }
-      mIdx = (mIdx + 1) % roscoBank[region].length; renderMobileRosco();
     }
 
-    function mobilePass() {
-      if (mobileConn && mobileConn.open) {
-        mobileConn.send({ type: 'PASS' });
-        document.getElementById('mobile-feedback').innerHTML = '<span class="text-orange-400">↻ Pasapalabra enviado</span>';
-        return;
-      }
-      mIdx = (mIdx + 1) % roscoBank[region].length; renderMobileRosco();
+    function mobileSendRoscoAnswer() {
+      const inp = document.getElementById('mc-rosco-input');
+      const val = inp ? inp.value.trim() : '';
+      if (!val) return;
+      mobileSendAction('ANSWER', val);
+      if (inp) inp.value = '';
     }
 
-    function mobileNextRestart() { mIdx = 0; mScore = 0; renderMobileRosco(); }
+    function mobileSubmitAnswer() { mobileSendRoscoAnswer(); }
+    function mobilePass() { mobileSendAction('PASS'); }
+    function mobileNextRestart() { mIdx = 0; mScore = 0; }
 
     // ---------- AHORCADO (45s) ----------
     let hmWord = ''; let hmGuessed = []; let hmWrong = 0;
@@ -2168,6 +2338,7 @@
       document.getElementById('hangman-next-btn').classList.add('hidden');
       for (let i = 1; i <= 6; i++) document.getElementById(`hm-${i}`).classList.add('hidden');
       renderHangman();
+      broadcastGameStateToMobile();
       document.getElementById('hangman-keyboard').innerHTML = 'ABCDEFGHIJKLMNÑOPQRSTUVWXYZ'.split('').map(l => `
         <button onclick="guessLetter('${l}')" id="hm-btn-${l}" class="w-9 h-9 rounded-lg bg-slate-800 hover:bg-blue-600 font-bold text-sm transition">${l}</button>
       `).join('');
@@ -2186,6 +2357,7 @@
       if (hmWord.includes(l)) { hmGuessed.push(l); if (btn) btn.classList.add('bg-green-600'); playTone(600, 0.12); }
       else { hmWrong++; if (btn) btn.classList.add('bg-red-600/60'); document.getElementById('hangman-wrong').innerText = hmWrong; if (hmWrong <= 6) document.getElementById(`hm-${hmWrong}`).classList.remove('hidden'); playTone(220, 0.18, 'sawtooth'); }
       renderHangman();
+      broadcastGameStateToMobile();
       if (hmWord.split('').every(ch => hmGuessed.includes(ch))) {
         stopTimer(); participants[currentIdx].score += 15;
         document.getElementById('hangman-keyboard').querySelectorAll('button').forEach(b => b.disabled = true);
@@ -2478,7 +2650,9 @@
     // ---------- INIT ----------
     const params = new URLSearchParams(window.location.search);
     if (params.get('region') === 'intl') selectRegion('intl');
-    if (params.get('mode') === 'pasapalabra-mobile') openMobileSimulation(params.get('room'));
+    if (params.get('mode') === 'controller-mobile' || params.get('mode') === 'pasapalabra-mobile') {
+      openMobileSimulation(params.get('room'), params.get('game'));
+    }
     else goToStep(1);
   </script>
 </body>
