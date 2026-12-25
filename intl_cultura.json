@@ -1,0 +1,222 @@
+[
+  {
+    "cat": "Cultura",
+    "q": "¿Qué elemento químico tiene el símbolo 'Au'?",
+    "opts": [
+      "Plata",
+      "Aluminio",
+      "Oro",
+      "Cobre"
+    ],
+    "a": 2
+  },
+  {
+    "cat": "Cultura",
+    "q": "¿Cuál es el río más largo del mundo según la mayoría de mediciones modernas?",
+    "opts": [
+      "Nilo",
+      "Amazonas",
+      "Yangtsé",
+      "Misisipi"
+    ],
+    "a": 1
+  },
+  {
+    "cat": "Cultura",
+    "q": "¿Qué país tiene la mayor cantidad de husos horarios en el mundo (incluyendo territorios)?",
+    "opts": [
+      "Rusia",
+      "Estados Unidos",
+      "Francia",
+      "Australia"
+    ],
+    "a": 2
+  },
+  {
+    "cat": "Cultura",
+    "q": "¿Quién escribió la novela 'Cien años de soledad'?",
+    "opts": [
+      "Mario Vargas Llosa",
+      "Gabriel García Márquez",
+      "Julio Cortázar",
+      "Jorge Luis Borges"
+    ],
+    "a": 1
+  },
+  {
+    "cat": "Cultura",
+    "q": "¿Cuál es el idioma con más hablantes nativos en el planeta?",
+    "opts": [
+      "Inglés",
+      "Español",
+      "Chino mandarín",
+      "Hindi"
+    ],
+    "a": 2
+  },
+  {
+    "cat": "Cultura",
+    "q": "¿Qué científico propuso la teoría de la relatividad general en 1915?",
+    "opts": [
+      "Isaac Newton",
+      "Albert Einstein",
+      "Nikola Tesla",
+      "Stephen Hawking"
+    ],
+    "a": 1
+  },
+  {
+    "cat": "Cultura",
+    "q": "¿Quién pintó 'La noche estrellada'?",
+    "opts": [
+      "Claude Monet",
+      "Vincent van Gogh",
+      "Pablo Picasso",
+      "Salvador Dalí"
+    ],
+    "a": 1
+  },
+  {
+    "cat": "Cultura",
+    "q": "¿Cuál es el hueso más largo del cuerpo humano?",
+    "opts": [
+      "Húmero",
+      "Fémur",
+      "Tibia",
+      "Peroné"
+    ],
+    "a": 1
+  },
+  {
+    "cat": "Cultura",
+    "q": "¿Cuál es el metal más abundante en la corteza terrestre?",
+    "opts": [
+      "Hierro",
+      "Aluminio",
+      "Cobre",
+      "Titanio"
+    ],
+    "a": 1
+  },
+  {
+    "cat": "Cultura",
+    "q": "¿En qué museo de París se exhibe la pintura 'La Mona Lisa'?",
+    "opts": [
+      "Museo de Orsay",
+      "Museo del Louvre",
+      "Centro Pompidou",
+      "Museo Rodin"
+    ],
+    "a": 1
+  },
+  {
+    "cat": "Cultura",
+    "q": "¿Cuántos lados tiene un hexágono?",
+    "opts": [
+      "5",
+      "6",
+      "7",
+      "8"
+    ],
+    "a": 1
+  },
+  {
+    "cat": "Cultura",
+    "q": "¿Cuál es el mamífero más grande del planeta Tierra?",
+    "opts": [
+      "Elefante africano",
+      "Ballena azul",
+      "Orca",
+      "Jirafa"
+    ],
+    "a": 1
+  },
+  {
+    "cat": "Cultura",
+    "q": "¿Quién es el autor de la saga de libros 'Harry Potter'?",
+    "opts": [
+      "J.R.R. Tolkien",
+      "J.K. Rowling",
+      "George R.R. Martin",
+      "Suzanne Collins"
+    ],
+    "a": 1
+  },
+  {
+    "cat": "Cultura",
+    "q": "¿Cuál es el planeta más cercano al Sol?",
+    "opts": [
+      "Venus",
+      "Mercurio",
+      "Marte",
+      "Tierra"
+    ],
+    "a": 1
+  },
+  {
+    "cat": "Cultura",
+    "q": "¿Qué gas compone aproximadamente el 78% de la atmósfera terrestre?",
+    "opts": [
+      "Oxígeno",
+      "Dióxido de carbono",
+      "Nitrógeno",
+      "Argón"
+    ],
+    "a": 2
+  },
+  {
+    "cat": "Cultura",
+    "q": "¿Qué director de cine creó las películas 'Titanic' y 'Avatar'?",
+    "opts": [
+      "Steven Spielberg",
+      "James Cameron",
+      "Christopher Nolan",
+      "Martin Scorsese"
+    ],
+    "a": 1
+  },
+  {
+    "cat": "Cultura",
+    "q": "¿Cuál es la moneda oficial de Japón?",
+    "opts": [
+      "Yuan",
+      "Won",
+      "Yen",
+      "Dólar"
+    ],
+    "a": 2
+  },
+  {
+    "cat": "Cultura",
+    "q": "¿Qué órgano del cuerpo humano produce la insulina?",
+    "opts": [
+      "Hígado",
+      "Riñón",
+      "Páncreas",
+      "Bazo"
+    ],
+    "a": 2
+  },
+  {
+    "cat": "Cultura",
+    "q": "¿En qué país se inventó el papel hace casi 2.000 años?",
+    "opts": [
+      "Egipto",
+      "China",
+      "Grecia",
+      "India"
+    ],
+    "a": 1
+  },
+  {
+    "cat": "Cultura",
+    "q": "¿Cuál es el símbolo químico del sodio?",
+    "opts": [
+      "So",
+      "Sd",
+      "Na",
+      "S"
+    ],
+    "a": 2
+  }
+]

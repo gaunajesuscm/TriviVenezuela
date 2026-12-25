@@ -1,0 +1,222 @@
+[
+  {
+    "cat": "Música",
+    "q": "¿En qué ciudad británica se formó la banda The Beatles?",
+    "opts": [
+      "Londres",
+      "Liverpool",
+      "Mánchester",
+      "Dublín"
+    ],
+    "a": 1
+  },
+  {
+    "cat": "Música",
+    "q": "¿Quién compuso la 'Sinfonía n.º 9' conocida por el Himno a la Alegría?",
+    "opts": [
+      "Mozart",
+      "Beethoven",
+      "Bach",
+      "Vivaldi"
+    ],
+    "a": 1
+  },
+  {
+    "cat": "Música",
+    "q": "¿Cuál fue el álbum más vendido de la historia de la música?",
+    "opts": [
+      "Back in Black",
+      "Thriller",
+      "Abbey Road",
+      "The Dark Side of the Moon"
+    ],
+    "a": 1
+  },
+  {
+    "cat": "Música",
+    "q": "¿Quién fue el vocalista principal de la banda británica Queen?",
+    "opts": [
+      "David Bowie",
+      "Freddie Mercury",
+      "Elton John",
+      "Robert Plant"
+    ],
+    "a": 1
+  },
+  {
+    "cat": "Música",
+    "q": "¿A qué cantante estadounidense se le conoce como 'El Rey del Rock and Roll'?",
+    "opts": [
+      "Chuck Berry",
+      "Elvis Presley",
+      "Johnny Cash",
+      "Buddy Holly"
+    ],
+    "a": 1
+  },
+  {
+    "cat": "Música",
+    "q": "¿Qué instrumento musical tiene 88 teclas en su versión estándar?",
+    "opts": [
+      "Órgano",
+      "Piano",
+      "Acordeón",
+      "Sintetizador"
+    ],
+    "a": 1
+  },
+  {
+    "cat": "Música",
+    "q": "¿De qué país es originaria la cantante Shakira?",
+    "opts": [
+      "México",
+      "Colombia",
+      "Argentina",
+      "España"
+    ],
+    "a": 1
+  },
+  {
+    "cat": "Música",
+    "q": "¿Qué banda de rock lanzó el icónico tema 'Bohemian Rhapsody' en 1975?",
+    "opts": [
+      "Led Zeppelin",
+      "Queen",
+      "Pink Floyd",
+      "The Rolling Stones"
+    ],
+    "a": 1
+  },
+  {
+    "cat": "Música",
+    "q": "¿Qué cantante puertorriqueño popularizó el éxito mundial 'Despacito' junto a Daddy Yankee?",
+    "opts": [
+      "Ricky Martin",
+      "Luis Fonsi",
+      "Bad Bunny",
+      "Maluma"
+    ],
+    "a": 1
+  },
+  {
+    "cat": "Música",
+    "q": "¿Cuántas cuerdas tiene un violín estándar?",
+    "opts": [
+      "4",
+      "5",
+      "6",
+      "8"
+    ],
+    "a": 0
+  },
+  {
+    "cat": "Música",
+    "q": "¿Qué artista femenina ganó el premio Grammy a Álbum del Año cuatro veces (récord histórico hasta 2024)?",
+    "opts": [
+      "Beyoncé",
+      "Adele",
+      "Taylor Swift",
+      "Billie Eilish"
+    ],
+    "a": 2
+  },
+  {
+    "cat": "Música",
+    "q": "¿En qué país nació el famoso compositor Wolfgang Amadeus Mozart?",
+    "opts": [
+      "Alemania",
+      "Austria",
+      "Italia",
+      "Suiza"
+    ],
+    "a": 1
+  },
+  {
+    "cat": "Música",
+    "q": "¿Qué género musical nació en Jamaica en la década de 1960 y fue popularizado por Bob Marley?",
+    "opts": [
+      "Ska",
+      "Reggae",
+      "Calypso",
+      "Dub"
+    ],
+    "a": 1
+  },
+  {
+    "cat": "Música",
+    "q": "¿Qué banda de rock estadounidense canta 'Smells Like Teen Spirit'?",
+    "opts": [
+      "Pearl Jam",
+      "Nirvana",
+      "Metallica",
+      "Green Day"
+    ],
+    "a": 1
+  },
+  {
+    "cat": "Música",
+    "q": "¿Cuál es el nombre real del cantante de reguetón Bad Bunny?",
+    "opts": [
+      "Benito Antonio Martínez Ocasio",
+      "Ramón Luis Ayala",
+      "José Álvaro Osorio",
+      "Juan Luis Londoño"
+    ],
+    "a": 0
+  },
+  {
+    "cat": "Música",
+    "q": "¿Qué cantante estadounidense es conocida como 'La Reina del Pop'?",
+    "opts": [
+      "Britney Spears",
+      "Madonna",
+      "Lady Gaga",
+      "Whitney Houston"
+    ],
+    "a": 1
+  },
+  {
+    "cat": "Música",
+    "q": "¿Qué banda británica canta 'Fix You' y 'Viva La Vida'?",
+    "opts": [
+      "Radiohead",
+      "Coldplay",
+      "Oasis",
+      "Muse"
+    ],
+    "a": 1
+  },
+  {
+    "cat": "Música",
+    "q": "¿De qué país es originario el grupo de K-Pop BTS?",
+    "opts": [
+      "Japón",
+      "China",
+      "Corea del Sur",
+      "Tailandia"
+    ],
+    "a": 2
+  },
+  {
+    "cat": "Música",
+    "q": "¿Qué famoso saxofonista/trompetista de jazz grabó 'What a Wonderful World'?",
+    "opts": [
+      "Miles Davis",
+      "Louis Armstrong",
+      "Duke Ellington",
+      "John Coltrane"
+    ],
+    "a": 1
+  },
+  {
+    "cat": "Música",
+    "q": "¿Qué dúo francés de música electrónica lanzó el éxito 'Get Lucky'?",
+    "opts": [
+      "Justice",
+      "Daft Punk",
+      "Air",
+      "Disclosure"
+    ],
+    "a": 1
+  }
+]

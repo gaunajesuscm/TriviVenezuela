@@ -1,0 +1,222 @@
+[
+  {
+    "cat": "Deportes",
+    "q": "¿Qué país ha ganado más Copas Mundiales de Fútbol masculino?",
+    "opts": [
+      "Alemania",
+      "Argentina",
+      "Brasil",
+      "Italia"
+    ],
+    "a": 2
+  },
+  {
+    "cat": "Deportes",
+    "q": "¿En qué ciudad se celebraron los primeros Juegos Olímpicos modernos en 1896?",
+    "opts": [
+      "París",
+      "Atenas",
+      "Londres",
+      "Roma"
+    ],
+    "a": 1
+  },
+  {
+    "cat": "Deportes",
+    "q": "¿Quién ostenta el récord mundial masculino de los 100 metros planos (9.58 s)?",
+    "opts": [
+      "Carl Lewis",
+      "Usain Bolt",
+      "Tyson Gay",
+      "Yohan Blake"
+    ],
+    "a": 1
+  },
+  {
+    "cat": "Deportes",
+    "q": "¿Cuántos títulos de Roland Garros ganó Rafael Nadal en su carrera?",
+    "opts": [
+      "10",
+      "12",
+      "14",
+      "16"
+    ],
+    "a": 2
+  },
+  {
+    "cat": "Deportes",
+    "q": "¿Qué equipo de la NBA ha ganado más campeonatos en la historia (hasta 2024)?",
+    "opts": [
+      "Los Angeles Lakers",
+      "Boston Celtics",
+      "Chicago Bulls",
+      "Golden State Warriors"
+    ],
+    "a": 1
+  },
+  {
+    "cat": "Deportes",
+    "q": "¿En qué deporte se utiliza el término 'Birdie'?",
+    "opts": [
+      "Tenis",
+      "Golf",
+      "Bádminton",
+      "Críquet"
+    ],
+    "a": 1
+  },
+  {
+    "cat": "Deportes",
+    "q": "¿Quién fue el máximo goleador histórico de la selección de Argentina?",
+    "opts": [
+      "Diego Maradona",
+      "Gabriel Batistuta",
+      "Lionel Messi",
+      "Hernán Crespo"
+    ],
+    "a": 2
+  },
+  {
+    "cat": "Deportes",
+    "q": "¿En qué año ganó España su primera Copa Mundial de Fútbol?",
+    "opts": [
+      "2006",
+      "2010",
+      "2014",
+      "2018"
+    ],
+    "a": 1
+  },
+  {
+    "cat": "Deportes",
+    "q": "¿Qué piloto de Fórmula 1 empató el récord de 7 campeonatos mundiales de Michael Schumacher?",
+    "opts": [
+      "Sebastian Vettel",
+      "Fernando Alonso",
+      "Lewis Hamilton",
+      "Max Verstappen"
+    ],
+    "a": 2
+  },
+  {
+    "cat": "Deportes",
+    "q": "¿Cuántos minutos dura un partido reglamentario de baloncesto en la NBA?",
+    "opts": [
+      "40 minutos",
+      "48 minutos",
+      "50 minutos",
+      "60 minutos"
+    ],
+    "a": 1
+  },
+  {
+    "cat": "Deportes",
+    "q": "¿En qué país se originó el deporte del judo?",
+    "opts": [
+      "China",
+      "Corea del Sur",
+      "Japón",
+      "Tailandia"
+    ],
+    "a": 2
+  },
+  {
+    "cat": "Deportes",
+    "q": "¿Qué selección nacional ganó el Mundial de Fútbol de Catar 2022?",
+    "opts": [
+      "Francia",
+      "Brasil",
+      "Argentina",
+      "Croacia"
+    ],
+    "a": 2
+  },
+  {
+    "cat": "Deportes",
+    "q": "¿Cómo se llama el estadio del Real Madrid?",
+    "opts": [
+      "Camp Nou",
+      "Santiago Bernabéu",
+      "Wanda Metropolitano",
+      "San Siro"
+    ],
+    "a": 1
+  },
+  {
+    "cat": "Deportes",
+    "q": "¿Qué nadador estadounidense posee el récord de más medallas olímpicas ganadas en la historia?",
+    "opts": [
+      "Mark Spitz",
+      "Michael Phelps",
+      "Ryan Lochte",
+      "Caeleb Dressel"
+    ],
+    "a": 1
+  },
+  {
+    "cat": "Deportes",
+    "q": "¿Cuántos jugadores por equipo hay en la cancha en un partido de voleibol?",
+    "opts": [
+      "5",
+      "6",
+      "7",
+      "8"
+    ],
+    "a": 1
+  },
+  {
+    "cat": "Deportes",
+    "q": "¿En qué torneo de tenis se juega sobre superficie de césped?",
+    "opts": [
+      "Roland Garros",
+      "Wimbledon",
+      "US Open",
+      "Abierto de Australia"
+    ],
+    "a": 1
+  },
+  {
+    "cat": "Deportes",
+    "q": "¿Qué boxeador es conocido como 'The Greatest' y fue campeón mundial de peso pesado?",
+    "opts": [
+      "Mike Tyson",
+      "Muhammad Ali",
+      "Joe Frazier",
+      "George Foreman"
+    ],
+    "a": 1
+  },
+  {
+    "cat": "Deportes",
+    "q": "¿Qué país ganó la Eurocopa 2024 celebrada en Alemania?",
+    "opts": [
+      "Inglaterra",
+      "Francia",
+      "España",
+      "Alemania"
+    ],
+    "a": 2
+  },
+  {
+    "cat": "Deportes",
+    "q": "¿Cuántas bases tiene un campo de béisbol reglamentario?",
+    "opts": [
+      "3",
+      "4",
+      "5",
+      "6"
+    ],
+    "a": 1
+  },
+  {
+    "cat": "Deportes",
+    "q": "¿Qué ciclista es el único en la historia en ganar 5 Tours de Francia consecutivos?",
+    "opts": [
+      "Eddy Merckx",
+      "Miguel Induráin",
+      "Bernard Hinault",
+      "Jacques Anquetil"
+    ],
+    "a": 1
+  }
+]

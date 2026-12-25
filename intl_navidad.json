@@ -1,0 +1,222 @@
+[
+  {
+    "cat": "Navidad",
+    "q": "¿En qué país se originó la tradición del árbol de Navidad decorado en el siglo XVI?",
+    "opts": [
+      "Inglaterra",
+      "Alemania",
+      "Noruega",
+      "Francia"
+    ],
+    "a": 1
+  },
+  {
+    "cat": "Navidad",
+    "q": "¿Cuál es el nombre del pastel tradicional italiano que se come en Navidad?",
+    "opts": [
+      "Tiramisú",
+      "Panettone",
+      "Cannoli",
+      "Panna Cotta"
+    ],
+    "a": 1
+  },
+  {
+    "cat": "Navidad",
+    "q": "¿En qué año se publicó el cuento 'Cuento de Navidad' de Charles Dickens?",
+    "opts": [
+      "1820",
+      "1843",
+      "1865",
+      "1888"
+    ],
+    "a": 1
+  },
+  {
+    "cat": "Navidad",
+    "q": "¿En qué país se encuentra la ciudad de Rovaniemi, hogar oficial de Santa Claus?",
+    "opts": [
+      "Suecia",
+      "Noruega",
+      "Finlandia",
+      "Islandia"
+    ],
+    "a": 2
+  },
+  {
+    "cat": "Navidad",
+    "q": "¿Qué comida rápida es sorprendentemente tradicional en la cena de Navidad en Japón?",
+    "opts": [
+      "Sushi",
+      "KFC (Pollo frito)",
+      "Ramen",
+      "Pizza"
+    ],
+    "a": 1
+  },
+  {
+    "cat": "Navidad",
+    "q": "¿Cómo se llama el reno de Santa Claus famoso por su nariz roja brillante?",
+    "opts": [
+      "Cometa",
+      "Rodolfo (Rudolph)",
+      "Relámpago",
+      "Trueno"
+    ],
+    "a": 1
+  },
+  {
+    "cat": "Navidad",
+    "q": "¿De qué color era originalmente el traje de Santa Claus antes de popularizarse el rojo en el siglo XX?",
+    "opts": [
+      "Azul o verde",
+      "Amarillo",
+      "Negro",
+      "Morado"
+    ],
+    "a": 0
+  },
+  {
+    "cat": "Navidad",
+    "q": "¿Qué canción navideña fue la primera en ser interpretada en el espacio (1965)?",
+    "opts": [
+      "Noche de Paz",
+      "Jingle Bells",
+      "Blanca Navidad",
+      "All I Want for Christmas"
+    ],
+    "a": 1
+  },
+  {
+    "cat": "Navidad",
+    "q": "¿Cómo se llama la bruja amable que reparte regalos en Italia el 6 de enero?",
+    "opts": [
+      "La Befana",
+      "Krampus",
+      "Babushka",
+      "Nisse"
+    ],
+    "a": 0
+  },
+  {
+    "cat": "Navidad",
+    "q": "¿En qué país europeo es tradición cenar 'bacalao' o 'pavo' y hacer el sorteo de 'El Gordo' el 22 de diciembre?",
+    "opts": [
+      "Italia",
+      "Portugal",
+      "España",
+      "Francia"
+    ],
+    "a": 2
+  },
+  {
+    "cat": "Navidad",
+    "q": "¿Qué figura del folclore alpino asusta a los niños que se portan mal en Navidad?",
+    "opts": [
+      "Krampus",
+      "Grinch",
+      "Scrooge",
+      "Jack Frost"
+    ],
+    "a": 0
+  },
+  {
+    "cat": "Navidad",
+    "q": "¿Qué cantante popularizó el éxito moderno 'All I Want for Christmas Is You'?",
+    "opts": [
+      "Whitney Houston",
+      "Mariah Carey",
+      "Celine Dion",
+      "Beyoncé"
+    ],
+    "a": 1
+  },
+  {
+    "cat": "Navidad",
+    "q": "¿Cuál es el nombre del villancico 'Noche de Paz' en su idioma original alemán?",
+    "opts": [
+      "Stille Nacht",
+      "O Tannenbaum",
+      "Ihr Kinderlein",
+      "Kling Glöckchen"
+    ],
+    "a": 0
+  },
+  {
+    "cat": "Navidad",
+    "q": "¿En qué país de América Latina se celebra tradicionalmente 'Las Posadas' durante 9 noches previas a Navidad?",
+    "opts": [
+      "Argentina",
+      "México",
+      "Chile",
+      "Perú"
+    ],
+    "a": 1
+  },
+  {
+    "cat": "Navidad",
+    "q": "¿Qué planta de hojas rojas es conocida como la 'Flor de Nochebuena' y es originaria de México?",
+    "opts": [
+      "Orquídea",
+      "Poinsettia",
+      "Tulipán",
+      "Clavel"
+    ],
+    "a": 1
+  },
+  {
+    "cat": "Navidad",
+    "q": "¿En qué película navideña el niño Kevin McCallister se queda solo en casa?",
+    "opts": [
+      "El Grinch",
+      "Mi Pobre Angelito (Home Alone)",
+      "El Expreso Polar",
+      "Milagro en la calle 34"
+    ],
+    "a": 1
+  },
+  {
+    "cat": "Navidad",
+    "q": "¿Qué estación del año es durante la Navidad en Australia y Argentina?",
+    "opts": [
+      "Invierno",
+      "Verano",
+      "Otoño",
+      "Primavera"
+    ],
+    "a": 1
+  },
+  {
+    "cat": "Navidad",
+    "q": "¿Qué dulces tradicionales de Navidad tienen forma de bastón y rayas rojas y blancas?",
+    "opts": [
+      "Turrones",
+      "Bastones de caramelo",
+      "Polvorones",
+      "Mazapanes"
+    ],
+    "a": 1
+  },
+  {
+    "cat": "Navidad",
+    "q": "¿Qué ciudad estadounidense es famosa por su gigante árbol de Navidad en el Rockefeller Center?",
+    "opts": [
+      "Chicago",
+      "Boston",
+      "Nueva York",
+      "Los Ángeles"
+    ],
+    "a": 2
+  },
+  {
+    "cat": "Navidad",
+    "q": "¿Cuántos renos tiran tradicionalmente del trineo de Santa Claus (incluyendo a Rodolfo)?",
+    "opts": [
+      "6",
+      "8",
+      "9",
+      "12"
+    ],
+    "a": 2
+  }
+]

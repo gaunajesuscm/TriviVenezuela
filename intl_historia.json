@@ -1,0 +1,222 @@
+[
+  {
+    "cat": "Historia",
+    "q": "¿En qué año cayó el Muro de Berlín?",
+    "opts": [
+      "1985",
+      "1989",
+      "1991",
+      "1993"
+    ],
+    "a": 1
+  },
+  {
+    "cat": "Historia",
+    "q": "¿Qué imperio construyó la ciudadela de Machu Picchu en el siglo XV?",
+    "opts": [
+      "Maya",
+      "Azteca",
+      "Inca",
+      "Olmeca"
+    ],
+    "a": 2
+  },
+  {
+    "cat": "Historia",
+    "q": "¿En qué año comenzó la Primera Guerra Mundial?",
+    "opts": [
+      "1912",
+      "1914",
+      "1916",
+      "1918"
+    ],
+    "a": 1
+  },
+  {
+    "cat": "Historia",
+    "q": "¿Cuál era el nombre antiguo de la ciudad de Estambul antes de 1930?",
+    "opts": [
+      "Bizancio / Constantinopla",
+      "Alejandría",
+      "Babilonia",
+      "Cartago"
+    ],
+    "a": 0
+  },
+  {
+    "cat": "Historia",
+    "q": "¿Qué país europeo tuvo la moneda llamada 'Peseta' antes del Euro?",
+    "opts": [
+      "Italia",
+      "Portugal",
+      "España",
+      "Grecia"
+    ],
+    "a": 2
+  },
+  {
+    "cat": "Historia",
+    "q": "¿Quién fue el primer ser humano en pisar la Luna en 1969?",
+    "opts": [
+      "Buzz Aldrin",
+      "Neil Armstrong",
+      "Yuri Gagarin",
+      "Michael Collins"
+    ],
+    "a": 1
+  },
+  {
+    "cat": "Historia",
+    "q": "¿Cuál es la capital de Canadá?",
+    "opts": [
+      "Toronto",
+      "Vancouver",
+      "Ottawa",
+      "Montreal"
+    ],
+    "a": 2
+  },
+  {
+    "cat": "Historia",
+    "q": "¿Cuál es la capital de Australia?",
+    "opts": [
+      "Sídney",
+      "Melbourne",
+      "Canberra",
+      "Brisbane"
+    ],
+    "a": 2
+  },
+  {
+    "cat": "Historia",
+    "q": "¿Qué país es el más grande del mundo por superficie territorial?",
+    "opts": [
+      "Canadá",
+      "China",
+      "Rusia",
+      "Estados Unidos"
+    ],
+    "a": 2
+  },
+  {
+    "cat": "Historia",
+    "q": "¿En qué continente se encuentra el desierto del Sahara?",
+    "opts": [
+      "Asia",
+      "África",
+      "América",
+      "Oceanía"
+    ],
+    "a": 1
+  },
+  {
+    "cat": "Historia",
+    "q": "¿Qué famosa maravilla del mundo antiguo estaba ubicada en Alejandría, Egipto?",
+    "opts": [
+      "Los Jardines Colgantes",
+      "El Faro de Alejandría",
+      "El Coloso de Rodas",
+      "El Templo de Artemisa"
+    ],
+    "a": 1
+  },
+  {
+    "cat": "Historia",
+    "q": "¿En qué año llegó Cristóbal Colón a América?",
+    "opts": [
+      "1482",
+      "1492",
+      "1502",
+      "1512"
+    ],
+    "a": 1
+  },
+  {
+    "cat": "Historia",
+    "q": "¿Cuál es la montaña más alta del mundo sobre el nivel del mar?",
+    "opts": [
+      "K2",
+      "Monte Everest",
+      "Aconcagua",
+      "Kilimanjaro"
+    ],
+    "a": 1
+  },
+  {
+    "cat": "Historia",
+    "q": "¿Qué río atraviesa la ciudad de París?",
+    "opts": [
+      "Támesis",
+      "Sena",
+      "Danubio",
+      "Tíber"
+    ],
+    "a": 1
+  },
+  {
+    "cat": "Historia",
+    "q": "¿Qué imperio antiguo fue gobernado por Julio César y Augusto?",
+    "opts": [
+      "Imperio Griego",
+      "Imperio Romano",
+      "Imperio Persa",
+      "Imperio Egipcio"
+    ],
+    "a": 1
+  },
+  {
+    "cat": "Historia",
+    "q": "¿En qué país se encuentra la antigua ciudad de Petra, excavada en roca?",
+    "opts": [
+      "Egipto",
+      "Jordania",
+      "Turquía",
+      "Marruecos"
+    ],
+    "a": 1
+  },
+  {
+    "cat": "Historia",
+    "q": "¿Cuál es el país más pequeño del mundo en superficie?",
+    "opts": [
+      "Mónaco",
+      "Ciudad del Vaticano",
+      "San Marino",
+      "Liechtenstein"
+    ],
+    "a": 1
+  },
+  {
+    "cat": "Historia",
+    "q": "¿Qué canal conecta el océano Atlántico con el océano Pacífico en América?",
+    "opts": [
+      "Canal de Suez",
+      "Canal de Panamá",
+      "Canal de la Mancha",
+      "Estrecho de Gibraltar"
+    ],
+    "a": 1
+  },
+  {
+    "cat": "Historia",
+    "q": "¿Quién fue el líder del movimiento por los derechos civiles en EE. UU. que dio el discurso 'Tengo un sueño'?",
+    "opts": [
+      "Malcolm X",
+      "Martin Luther King Jr.",
+      "Nelson Mandela",
+      "Rosa Parks"
+    ],
+    "a": 1
+  },
+  {
+    "cat": "Historia",
+    "q": "¿En qué año terminó la Segunda Guerra Mundial?",
+    "opts": [
+      "1943",
+      "1945",
+      "1947",
+      "1950"
+    ],
+    "a": 1
+  }
+]
