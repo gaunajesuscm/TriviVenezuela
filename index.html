@@ -216,10 +216,15 @@
         <div class="grid grid-cols-2 sm:grid-cols-3 gap-2.5" id="games-grid"></div>
       </div>
 
-      <div class="pt-2">
+      <div class="pt-2 space-y-2.5">
         <button onclick="startSelectedMatch()" class="w-full py-4 rounded-2xl bg-gradient-to-r from-yellow-400 via-orange-400 to-yellow-500 text-slate-950 font-display text-xl font-bold shadow-xl hover:scale-[1.01] transition">
           ▶ Comenzar Partida
         </button>
+        <div class="text-center">
+          <button onclick="clearUsedHistory()" class="text-xs text-slate-400 hover:text-yellow-300 underline transition">
+            🔄 Reiniciar historial de preguntas usadas
+          </button>
+        </div>
       </div>
     </section>
 
@@ -451,7 +456,28 @@
     let timerInterval = null;
     let timerSeconds = 0;
 
-    // Anti-repetition shuffled queues
+    // Persistent Anti-repetition system (localStorage)
+    const USED_STORAGE_KEY = 'trivi_used_history_v2';
+    let usedHistory = {};
+    try {
+      usedHistory = JSON.parse(localStorage.getItem(USED_STORAGE_KEY)) || {};
+    } catch (e) {
+      usedHistory = {};
+    }
+    function saveUsedHistory() {
+      try { localStorage.setItem(USED_STORAGE_KEY, JSON.stringify(usedHistory)); } catch (e) {}
+    }
+    function getItemSignature(item) {
+      if (typeof item === 'string') return item;
+      if (Array.isArray(item)) return item.join('|');
+      return item.q || item.word || JSON.stringify(item);
+    }
+    function clearUsedHistory() {
+      usedHistory = {};
+      try { localStorage.removeItem(USED_STORAGE_KEY); } catch (e) {}
+      resetQueues();
+      alert('✅ Historial de preguntas reiniciado. Todas las preguntas volverán a salir.');
+    }
     const queues = {
       trivia: [], vf: [], hangman: [], sopa: []
     };
@@ -506,10 +532,19 @@
     }
 
     function nextFromQueue(key, pool) {
-      if (!queues[key] || queues[key].length === 0) {
-        queues[key] = shuffle(pool);
+      const bucket = `${key}_${region}_${difficulty}`;
+      if (!usedHistory[bucket]) usedHistory[bucket] = [];
+      let unused = pool.filter(item => !usedHistory[bucket].includes(getItemSignature(item)));
+      if (unused.length === 0) {
+        // Solo si ya salieron TODAS las preguntas del banco, reiniciamos este mazo
+        usedHistory[bucket] = [];
+        unused = pool.slice();
       }
-      return queues[key].pop();
+      const shuffled = shuffle(unused);
+      const picked = shuffled[0];
+      usedHistory[bucket].push(getItemSignature(picked));
+      saveUsedHistory();
+      return picked;
     }
 
     function resetQueues() {
@@ -738,12 +773,19 @@
       ve: [
         ['HALLACA', 'GAITA', 'AREPA', 'CUATRO', 'ZULIA', 'CARACAS'],
         ['ORQUIDEA', 'TURPIAL', 'JOROPO', 'FALCON', 'MERIDA', 'RORAIMA'],
-        ['VALENCIA', 'TEQUENO', 'BOLIVAR', 'ARAGUA', 'APURE', 'CORO']
+        ['VALENCIA', 'TEQUENO', 'BOLIVAR', 'ARAGUA', 'APURE', 'CORO'],
+        ['NAVIDAD', 'PONCHE', 'CACHAPA', 'PARRILLA', 'MARACAY', 'LARA'],
+        ['TACHIRA', 'SUCRE', 'BARINAS', 'YARACUY', 'TRUJILLO', 'DELTA'],
+        ['SALTO', 'ANGEL', 'CANAIMA', 'MEDANOS', 'ROQUES', 'CHICHI'],
+        ['BEISBOL', 'LEONES', 'TIGRES', 'CARIBES', 'AGUILAS', 'CARDENAL']
       ],
       intl: [
         ['PARIS', 'TOKIO', 'EGIPTO', 'BRASIL', 'MARTE', 'CHINA'],
         ['LONDRES', 'ROMA', 'GRECIA', 'JAPON', 'PERU', 'INDIA'],
-        ['ITALIA', 'CANADA', 'ALEMANIA', 'RUSIA', 'NILO', 'EUROPA']
+        ['ITALIA', 'CANADA', 'ALEMANIA', 'RUSIA', 'NILO', 'EUROPA'],
+        ['AFRICA', 'ASIA', 'OCEANO', 'PLANETA', 'SOL', 'LUNA'],
+        ['FUTBOL', 'TENIS', 'GOLF', 'BOXEO', 'JUDO', 'SURF'],
+        ['MEXICO', 'CHILE', 'SUECIA', 'SUIZA', 'ESPAÑA', 'PORTUGAL']
       ]
     };
 
