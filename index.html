@@ -54,6 +54,18 @@
     .word-cell.found { background-color: #16a34a !important; color: #ffffff !important; font-weight: 800; }
     .timer-urgent { color: #ef4444 !important; animation: pulse 0.8s infinite; }
     @keyframes pulse { 0%, 100% { transform: scale(1); } 50% { transform: scale(1.1); } }
+    @keyframes shakeModal {
+      0%, 100% { transform: translateX(0); }
+      20%, 60% { transform: translateX(-10px); }
+      40%, 80% { transform: translateX(10px); }
+    }
+    .animate-shake { animation: shakeModal 0.55s ease-in-out; }
+    @keyframes popTimeout {
+      0% { transform: scale(0.7); opacity: 0; }
+      70% { transform: scale(1.06); opacity: 1; }
+      100% { transform: scale(1); opacity: 1; }
+    }
+    .animate-pop-timeout { animation: popTimeout 0.4s cubic-bezier(0.16, 1, 0.3, 1); }
   </style>
 </head>
 <body class="theme-ve flex flex-col">
@@ -543,6 +555,51 @@
     </div>
   </div>
 
+  <!-- GLOBAL TIMEOUT ANIMATION MODAL -->
+  <div id="modal-timeout" class="hidden fixed inset-0 bg-black/85 backdrop-blur-md z-50 flex items-center justify-center p-4">
+    <div id="modal-timeout-card" class="glass rounded-3xl max-w-sm w-full p-8 text-center border-2 border-red-500 shadow-2xl space-y-5">
+      <div class="text-7xl animate-bounce">⏰</div>
+      <h2 class="text-3xl sm:text-4xl font-display font-bold text-red-400">¡Tiempo Agotado!</h2>
+      <p id="timeout-detail-text" class="text-sm text-slate-200"></p>
+      <div id="timeout-actions" class="space-y-2.5 pt-2">
+        <button onclick="closeTimeoutAndNext()" class="w-full py-3.5 rounded-2xl bg-gradient-to-r from-red-500 to-orange-500 hover:from-red-400 hover:to-orange-400 text-white font-display text-lg font-bold shadow-lg transition">
+          Siguiente Turno →
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- PASAPALABRA RETRY PASSED/DECISION MODAL -->
+  <div id="modal-rosco-decision" class="hidden fixed inset-0 bg-black/85 backdrop-blur-md z-50 flex items-center justify-center p-4">
+    <div class="glass rounded-3xl max-w-md w-full p-8 text-center border-2 border-orange-400 shadow-2xl space-y-5 animate-pop-timeout">
+      <div class="text-6xl">🔄🔤</div>
+      <h2 class="text-3xl font-display font-bold text-orange-400">¡Vuelta Completada!</h2>
+      <p id="rosco-decision-subtitle" class="text-sm text-slate-200"></p>
+      <div class="grid grid-cols-3 gap-3 bg-slate-900/70 p-4 rounded-2xl border border-white/10">
+        <div>
+          <div id="rd-correct" class="text-2xl font-bold text-green-400">0</div>
+          <div class="text-[11px] uppercase tracking-wider text-slate-300">Aciertos</div>
+        </div>
+        <div>
+          <div id="rd-wrong" class="text-2xl font-bold text-red-400">0</div>
+          <div class="text-[11px] uppercase tracking-wider text-slate-300">Fallos</div>
+        </div>
+        <div>
+          <div id="rd-pass" class="text-2xl font-bold text-orange-400">0</div>
+          <div class="text-[11px] uppercase tracking-wider text-slate-300">Pasadas</div>
+        </div>
+      </div>
+      <div class="space-y-2.5 pt-2">
+        <button id="btn-retry-passed" onclick="retryPassedRoscoLetters()" class="w-full py-3.5 rounded-2xl bg-gradient-to-r from-orange-500 to-yellow-400 text-slate-950 font-display text-lg font-bold shadow-lg hover:scale-[1.02] transition">
+          ↻ Reintentar Pasapalabras
+        </button>
+        <button onclick="finishRoscoWithProportionalPoints()" class="w-full py-3 rounded-2xl bg-white/10 hover:bg-white/20 text-white font-bold text-sm transition">
+          ✓ Quedarme con estos puntos
+        </button>
+      </div>
+    </div>
+  </div>
+
   <!-- LEADERBOARD MODAL -->
   <div id="modal-leaderboard" class="hidden fixed inset-0 bg-black/70 backdrop-blur-sm z-50 flex items-center justify-center p-4">
     <div class="glass rounded-3xl max-w-md w-full p-6 shadow-2xl border border-yellow-400/40">
@@ -600,6 +657,59 @@
     let timerSeconds = 0;
     let isGamePaused = false;
     let lastTimerTimeoutCb = null;
+
+
+    function showTimeoutAnimation(detailMsg, isPasapalabra) {
+      const modal = document.getElementById('modal-timeout');
+      const card = document.getElementById('modal-timeout-card');
+      const detail = document.getElementById('timeout-detail-text');
+      const actions = document.getElementById('timeout-actions');
+      if (detail) detail.innerText = detailMsg || 'Se acabó el reloj en esta ronda.';
+      if (actions) {
+        if (isPasapalabra) {
+          actions.innerHTML = `
+            <button onclick="closeTimeoutAndRetryRosco()" class="w-full py-3.5 rounded-2xl bg-gradient-to-r from-orange-500 to-yellow-400 text-slate-950 font-display text-lg font-bold shadow-lg transition">
+              ↻ Reintentar pendientes (+45s)
+            </button>
+            <button onclick="closeTimeoutAndFinishRosco()" class="w-full py-2.5 rounded-xl bg-white/10 hover:bg-white/20 text-slate-200 font-bold text-sm transition">
+              ✓ Terminar y sumar puntos
+            </button>
+          `;
+        } else {
+          actions.innerHTML = `
+            <button onclick="closeTimeoutAndNext()" class="w-full py-3.5 rounded-2xl bg-gradient-to-r from-red-500 to-orange-500 hover:from-red-400 hover:to-orange-400 text-white font-display text-lg font-bold shadow-lg transition">
+              Siguiente Turno →
+            </button>
+          `;
+        }
+      }
+      if (modal) {
+        modal.classList.remove('hidden');
+        if (card) {
+          card.classList.remove('animate-shake');
+          void card.offsetWidth; // trigger reflow
+          card.classList.add('animate-shake');
+        }
+      }
+    }
+
+    function closeTimeoutAndNext() {
+      const modal = document.getElementById('modal-timeout');
+      if (modal) modal.classList.add('hidden');
+      advanceTurn();
+    }
+
+    function closeTimeoutAndRetryRosco() {
+      const modal = document.getElementById('modal-timeout');
+      if (modal) modal.classList.add('hidden');
+      retryPassedRoscoLetters();
+    }
+
+    function closeTimeoutAndFinishRosco() {
+      const modal = document.getElementById('modal-timeout');
+      if (modal) modal.classList.add('hidden');
+      finishRoscoWithProportionalPoints();
+    }
 
     function togglePauseGame() {
       const modal = document.getElementById('modal-game-pause');
@@ -1566,6 +1676,7 @@
         document.getElementById(`t-opt-${curTrivia.a}`).classList.add('bg-green-600');
         document.getElementById('trivia-feedback').innerHTML = `<span class="text-red-400">⏰ ¡Se acabó el tiempo! Era: ${curTrivia.opts[curTrivia.a]}</span>`;
         document.getElementById('trivia-next-btn').classList.remove('hidden');
+        showTimeoutAnimation(`La respuesta correcta era: ${curTrivia.opts[curTrivia.a]}`, false);
       });
     }
     function answerTrivia(idx) {
@@ -1615,6 +1726,7 @@
         document.getElementById('vf-btn-false').disabled = true;
         document.getElementById('vf-feedback').innerHTML = `<span class="text-red-400">⏰ ¡Tiempo agotado! Era ${curVF.a ? 'VERDADERO' : 'FALSO'}.</span>`;
         document.getElementById('vf-next-btn').classList.remove('hidden');
+        showTimeoutAnimation(`La respuesta correcta era: ${curVF.a ? 'VERDADERO' : 'FALSO'}`, false);
       });
     }
     function answerVF(val) {
@@ -1665,6 +1777,9 @@
       renderRosco();
       startTimer(gameTimes.pasapalabra, () => {
         document.getElementById('rosco-feedback').innerHTML = `<span class="text-red-400">⏰ ¡Se acabó el tiempo del Rosco!</span>`;
+        const _c = roscoState.filter(x => x.status === 'correct').length;
+        const _p = roscoState.filter(x => x.status === 'pending' || x.status === 'pass').length;
+        showTimeoutAnimation(`Acertaste ${_c} letras. Te quedaron ${_p} pendientes.`, _p > 0);
       });
     }
     function renderRosco() {
@@ -1698,6 +1813,44 @@
       advanceTurn();
     }
 
+    function retryPassedRoscoLetters() {
+      document.getElementById('modal-rosco-decision').classList.add('hidden');
+      const firstPending = roscoState.findIndex(x => x.status === 'pending' || x.status === 'pass');
+      if (firstPending >= 0) {
+        roscoIdx = firstPending;
+        renderRosco();
+        // Give 45 extra seconds to complete the passed letters
+        startTimer(45, () => {
+          const _c = roscoState.filter(x => x.status === 'correct').length;
+          const _p = roscoState.filter(x => x.status === 'pending' || x.status === 'pass').length;
+          showTimeoutAnimation(`Acertaste ${_c} letras. Te quedaron ${_p} pendientes.`, _p > 0);
+        });
+      } else {
+        celebrateRoscoComplete();
+      }
+    }
+
+    function finishRoscoWithProportionalPoints() {
+      document.getElementById('modal-rosco-decision').classList.add('hidden');
+      stopTimer();
+      roscoIdx = -1;
+      renderRosco();
+      celebrateRoscoComplete();
+    }
+
+    function openRoscoDecisionModal() {
+      stopTimer();
+      const c = roscoState.filter(x => x.status === 'correct').length;
+      const w = roscoState.filter(x => x.status === 'wrong').length;
+      const p = roscoState.filter(x => x.status === 'pending' || x.status === 'pass').length;
+      document.getElementById('rd-correct').innerText = c;
+      document.getElementById('rd-wrong').innerText = w;
+      document.getElementById('rd-pass').innerText = p;
+      document.getElementById('rosco-decision-subtitle').innerText =
+        `Llevas ${c} aciertos (${c * 15} pts) y te quedan ${p} pasapalabras. ¿Quieren reintentarlas o cerrar el turno con estos puntos?`;
+      document.getElementById('modal-rosco-decision').classList.remove('hidden');
+    }
+
     function celebrateRoscoComplete() {
       const correctCount = roscoState.filter(x => x.status === 'correct').length;
       const wrongCount = roscoState.filter(x => x.status === 'wrong').length;
@@ -1719,7 +1872,11 @@
     }
 
     function advanceRosco() {
-      if (!roscoState.some(x => x.status === 'pending' || x.status === 'pass')) {
+      const hasPending = roscoState.some(x => x.status === 'pending');
+      const hasPass = roscoState.some(x => x.status === 'pass');
+
+      // All letters answered (correct or wrong)
+      if (!hasPending && !hasPass) {
         stopTimer();
         roscoIdx = -1; // so no letter stays highlighted yellow
         renderRosco();
@@ -1727,6 +1884,13 @@
         setTimeout(celebrateRoscoComplete, 350);
         return;
       }
+
+      // First pass finished (no 'pending' left, only 'pass' left): let the team decide!
+      if (!hasPending && hasPass) {
+        openRoscoDecisionModal();
+        return;
+      }
+
       do { roscoIdx = (roscoIdx + 1) % roscoState.length; } while (roscoState[roscoIdx].status === 'correct' || roscoState[roscoIdx].status === 'wrong');
       renderRosco();
     }
@@ -1904,6 +2068,7 @@
         document.getElementById('hangman-keyboard').querySelectorAll('button').forEach(b => b.disabled = true);
         document.getElementById('hangman-feedback').innerHTML = `<span class="text-red-400">⏰ ¡Se acabó el tiempo! Era: ${hmWord}</span>`;
         document.getElementById('hangman-next-btn').classList.remove('hidden');
+        showTimeoutAnimation(`La palabra era: ${hmWord}`, false);
       });
     }
     function renderHangman() {
@@ -1991,6 +2156,7 @@
       document.getElementById('sopa-feedback').innerText = '';
       startTimer(gameTimes.sopa, () => {
         document.getElementById('sopa-feedback').innerHTML = `<span class="text-red-400">⏰ ¡Se acabó el tiempo!</span>`;
+        showTimeoutAnimation(`Encontraste ${sopaFound.length} de ${curSopaWords.length} palabras.`, false);
       });
     }
     function renderSopaWords() {
