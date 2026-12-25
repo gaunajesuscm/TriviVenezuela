@@ -201,32 +201,25 @@
       </div>
 
       <div>
-        <h3 class="text-xs font-bold uppercase tracking-wider text-slate-300 mb-2">2. Categoría</h3>
+        <div class="flex items-center justify-between mb-2">
+          <h3 class="text-xs font-bold uppercase tracking-wider text-slate-300">2. Categorías (elige las que quieras)</h3>
+          <button onclick="toggleAllCategories()" class="text-xs text-yellow-300 underline font-semibold">Marcar todas / ninguna</button>
+        </div>
         <div class="grid grid-cols-2 sm:grid-cols-3 gap-2" id="categories-grid"></div>
       </div>
 
       <div>
-        <h3 class="text-xs font-bold uppercase tracking-wider text-slate-300 mb-2">3. Minijuego (todos con tiempo)</h3>
-        <div class="grid grid-cols-2 sm:grid-cols-3 gap-2.5">
-          <button onclick="startGame('ruleta')" class="p-3.5 rounded-2xl bg-gradient-to-br from-yellow-400 to-orange-500 text-slate-950 font-bold text-sm hover:scale-[1.02] transition shadow-lg">
-            🎰 ¡Todos / Ruleta!
-          </button>
-          <button onclick="startGame('trivia')" class="p-3.5 rounded-2xl bg-blue-600/80 hover:bg-blue-500 font-bold text-sm transition border border-blue-400/40">
-            ❓ Trivia (20s)
-          </button>
-          <button onclick="startGame('vf')" class="p-3.5 rounded-2xl bg-emerald-600/80 hover:bg-emerald-500 font-bold text-sm transition border border-emerald-400/40">
-            ✅ V / F (15s)
-          </button>
-          <button onclick="startGame('pasapalabra')" class="p-3.5 rounded-2xl bg-red-600/80 hover:bg-red-500 font-bold text-sm transition border border-red-400/40">
-            🔤 Pasapalabra (120s)
-          </button>
-          <button onclick="startGame('ahorcado')" class="p-3.5 rounded-2xl bg-purple-600/80 hover:bg-purple-500 font-bold text-sm transition border border-purple-400/40">
-            🪢 Ahorcado (45s)
-          </button>
-          <button onclick="startGame('sopa')" class="p-3.5 rounded-2xl bg-cyan-600/80 hover:bg-cyan-500 font-bold text-sm transition border border-cyan-400/40">
-            🔍 Sopa (60s)
-          </button>
+        <div class="flex items-center justify-between mb-2">
+          <h3 class="text-xs font-bold uppercase tracking-wider text-slate-300">3. Minijuegos (elige 1 o varios)</h3>
+          <button onclick="toggleAllGames()" class="text-xs text-yellow-300 underline font-semibold">Marcar todos</button>
         </div>
+        <div class="grid grid-cols-2 sm:grid-cols-3 gap-2.5" id="games-grid"></div>
+      </div>
+
+      <div class="pt-2">
+        <button onclick="startSelectedMatch()" class="w-full py-4 rounded-2xl bg-gradient-to-r from-yellow-400 via-orange-400 to-yellow-500 text-slate-950 font-display text-xl font-bold shadow-xl hover:scale-[1.01] transition">
+          ▶ Comenzar Partida
+        </button>
       </div>
     </section>
 
@@ -448,10 +441,12 @@
     let currentIdx = 0;
     let region = 've';
     let difficulty = 'adultos';
-    let selectedCategory = 'Todas';
+    let selectedCategories = ['Navidad', 'Deportes', 'Música', 'Cultura', 'Historia'];
+    let selectedGames = ['trivia', 'vf', 'pasapalabra', 'ahorcado', 'sopa'];
     let activeGameMode = 'trivia';
     let isRuletaMode = false;
     let pendingGameMode = 'trivia';
+    const allGameIds = ['trivia', 'vf', 'pasapalabra', 'ahorcado', 'sopa'];
 
     let timerInterval = null;
     let timerSeconds = 0;
@@ -471,7 +466,6 @@
 
     const catsByRegion = {
       ve: [
-        { id: 'Todas', label: '🌟 Todas' },
         { id: 'Navidad', label: '🎄 Navidad VE' },
         { id: 'Deportes', label: '⚾ Deportes' },
         { id: 'Música', label: '🎶 Música' },
@@ -479,7 +473,6 @@
         { id: 'Historia', label: '🏛️ Historia y Geo' }
       ],
       intl: [
-        { id: 'Todas', label: '🌟 Todas' },
         { id: 'Navidad', label: '🎅 Navidad Mundial' },
         { id: 'Deportes', label: '⚽ Deportes' },
         { id: 'Música', label: '🎧 Música' },
@@ -855,7 +848,7 @@
 
     // ---------- STEP 2 ----------
     function selectRegion(r) {
-      region = r; selectedCategory = 'Todas'; resetQueues();
+      region = r; selectedCategories = catsByRegion[r].map(c => c.id); resetQueues();
       if (r === 've') {
         document.body.className = 'theme-ve flex flex-col';
         document.getElementById('brand-icon').innerText = '🎄';
@@ -882,18 +875,76 @@
     }
 
     function renderCategories() {
-      document.getElementById('categories-grid').innerHTML = catsByRegion[region].map(c => `
-        <button onclick="setCategory('${c.id}')" class="px-3 py-2 rounded-xl text-xs font-bold border transition ${c.id === selectedCategory ? 'border-yellow-400 bg-yellow-400/20 text-yellow-300' : 'border-white/10 bg-slate-900/50 text-slate-200'}">${c.label}</button>
-      `).join('');
+      document.getElementById('categories-grid').innerHTML = catsByRegion[region].map(c => {
+        const active = selectedCategories.includes(c.id);
+        return `<button onclick="toggleCategory('${c.id}')" class="px-3 py-2.5 rounded-xl text-xs font-bold border-2 transition flex items-center justify-between ${active ? 'border-yellow-400 bg-yellow-400/20 text-yellow-200' : 'border-white/10 bg-slate-900/50 text-slate-400'}">
+          <span>${c.label}</span>
+          <span>${active ? '✓' : ''}</span>
+        </button>`;
+      }).join('');
+      renderGamesGrid();
     }
-    function setCategory(cat) { selectedCategory = cat; resetQueues(); renderCategories(); }
 
-    function startGame(mode) {
+    function toggleCategory(cat) {
+      if (selectedCategories.includes(cat)) {
+        if (selectedCategories.length === 1) return; // keep at least 1
+        selectedCategories = selectedCategories.filter(x => x !== cat);
+      } else {
+        selectedCategories.push(cat);
+      }
+      resetQueues();
+      renderCategories();
+    }
+
+    function toggleAllCategories() {
+      const all = catsByRegion[region].map(c => c.id);
+      if (selectedCategories.length === all.length) selectedCategories = [all[0]];
+      else selectedCategories = all.slice();
+      resetQueues();
+      renderCategories();
+    }
+
+    function renderGamesGrid() {
+      const gGrid = document.getElementById('games-grid');
+      if (!gGrid) return;
+      gGrid.innerHTML = allGameIds.map(id => {
+        const active = selectedGames.includes(id);
+        return `<button onclick="toggleGame('${id}')" class="px-3 py-3 rounded-2xl text-xs sm:text-sm font-bold border-2 transition flex items-center justify-between ${active ? 'border-cyan-400 bg-cyan-500/25 text-white shadow-lg' : 'border-white/10 bg-slate-900/50 text-slate-400'}">
+          <span>${modeLabels[id]}</span>
+          <span>${active ? '✓' : ''}</span>
+        </button>`;
+      }).join('');
+    }
+
+    function toggleGame(id) {
+      if (selectedGames.includes(id)) {
+        if (selectedGames.length === 1) return; // keep at least 1
+        selectedGames = selectedGames.filter(x => x !== id);
+      } else {
+        selectedGames.push(id);
+      }
+      renderGamesGrid();
+    }
+
+    function toggleAllGames() {
+      selectedGames = allGameIds.slice();
+      renderGamesGrid();
+    }
+
+    function startSelectedMatch() {
+      if (selectedGames.length === 0) selectedGames = ['trivia'];
+      if (selectedCategories.length === 0) selectedCategories = catsByRegion[region].map(c => c.id);
       participants.forEach(p => { p.score = 0; p.turns = 0; });
       currentIdx = 0;
       resetQueues();
-      if (mode === 'ruleta') { isRuletaMode = true; spinRuleta(); }
-      else { isRuletaMode = false; pendingGameMode = mode; showPauseScreen(); }
+      if (selectedGames.length > 1) {
+        isRuletaMode = true;
+        spinRuleta();
+      } else {
+        isRuletaMode = false;
+        pendingGameMode = selectedGames[0];
+        showPauseScreen();
+      }
     }
 
     function restartMatch() {
@@ -960,7 +1011,7 @@
     }
 
     function spinRuleta() {
-      const modes = ['trivia', 'vf', 'pasapalabra', 'ahorcado', 'sopa'];
+      const modes = selectedGames.length ? selectedGames : ['trivia'];
       const modal = document.getElementById('modal-ruleta');
       const disp = document.getElementById('ruleta-display');
       document.getElementById('ruleta-player').innerText = `Turno de: ${participants[currentIdx].name}`;
@@ -1003,8 +1054,8 @@
     }
 
     function filterCat(list) {
-      if (selectedCategory === 'Todas') return list;
-      const f = list.filter(x => x.cat === selectedCategory);
+      if (!selectedCategories.length) return list;
+      const f = list.filter(x => selectedCategories.includes(x.cat));
       return f.length ? f : list;
     }
 
