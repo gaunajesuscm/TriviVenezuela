@@ -588,13 +588,17 @@
         <div id="mc-hm-keys" class="flex flex-wrap justify-center gap-1.5"></div>
       </div>
 
-      <!-- Sopa words & live grid mirror -->
+      <!-- Sopa words & interactive live grid mirror -->
       <div id="mc-sopa-box" class="hidden space-y-3 text-center">
         <div id="mc-sopa-words" class="flex flex-wrap justify-center gap-1.5"></div>
+        <div id="mc-sopa-selection" class="text-xs font-mono font-bold text-yellow-300 min-h-[18px]">Toca las letras en orden</div>
         <div class="flex justify-center overflow-x-auto pb-1">
-          <div id="mc-sopa-grid" class="grid grid-cols-12 gap-0.5 bg-slate-950/90 p-2 rounded-xl border border-white/15"></div>
+          <div id="mc-sopa-grid" class="grid grid-cols-12 gap-1 bg-slate-950/90 p-2 rounded-xl border border-white/15"></div>
         </div>
-        <button onclick="mobileSendAction('SOPANEXT')" class="w-full py-3 rounded-xl bg-yellow-400 text-slate-950 font-bold text-sm">Terminar turno de Sopa →</button>
+        <div class="grid grid-cols-2 gap-2">
+          <button onclick="mobileClearSopa()" class="py-3 rounded-xl bg-white/10 hover:bg-white/20 text-white font-bold text-sm">Limpiar</button>
+          <button onclick="mobileSendAction('SOPANEXT')" class="py-3 rounded-xl bg-yellow-400 text-slate-950 font-bold text-sm">Terminar turno →</button>
+        </div>
       </div>
 
       <!-- Ready gate on mobile before starting timer -->
@@ -2254,6 +2258,32 @@
               } else if (msg.type === 'HANGMAN' && activeGameMode === 'ahorcado') {
                 guessLetter(msg.value);
                 broadcastGameStateToMobile();
+              } else if (msg.type === 'SOPA_FOUND_WORD' && activeGameMode === 'sopa') {
+                const word = (msg.word || '').toUpperCase();
+                if (curSopaWords.includes(word) && !sopaFound.includes(word)) {
+                  const cells = Array.from(document.querySelectorAll('#sopa-grid .word-cell'));
+                  const indices = Array.isArray(msg.indices) ? msg.indices : [];
+                  indices.forEach(i => {
+                    if (cells[i]) {
+                      cells[i].classList.remove('selected');
+                      cells[i].classList.add('found');
+                    }
+                  });
+                  sopaFound.push(word);
+                  sopaSel = [];
+                  participants[currentIdx].score += 10;
+                  document.getElementById('sopa-feedback').innerText = `¡Encontraste ${word}! +10 pts (desde móvil)`;
+                  playTone(700, 0.2);
+                  renderSopaWords();
+                  broadcastGameStateToMobile();
+                  if (sopaFound.length === curSopaWords.length) {
+                    stopTimer();
+                    document.getElementById('sopa-feedback').innerHTML = `<span class="text-yellow-300">¡Completaste toda la sopa! 🎉</span>`;
+                  }
+                }
+              } else if (msg.type === 'SOPA_CLEAR' && activeGameMode === 'sopa') {
+                clearSopaSelection();
+                broadcastGameStateToMobile();
               } else if (msg.type === 'SOPANEXT' && activeGameMode === 'sopa') {
                 advanceTurn();
               } else if (msg.type === 'ANSWER' && activeGameMode === 'pasapalabra' && roscoIdx >= 0 && roscoState[roscoIdx]) {
@@ -2283,6 +2313,9 @@
 
     let mIdx = 0; let mScore = 0;
     let mRemoteState = null;
+    let mcSopaSel = []; // [{ idx, ch }]
+    let mcSopaFound = [];
+    let mcSopaWords = [];
 
     function openMobileSimulation(remoteRoom, gameHint) {
       closeQRModal(); hideAll();
@@ -2388,11 +2421,19 @@
         document.getElementById('mc-sopa-words').innerHTML = words.map(w => `
           <span class="px-2.5 py-1 rounded-full text-xs font-bold ${found.includes(w) ? 'bg-green-600 line-through' : 'bg-slate-800 border border-white/10'}">${w}</span>
         `).join('');
+        mcSopaWords = words.slice();
+        mcSopaFound = found.slice();
+        mcSopaSel = [];
+        const selLabel = document.getElementById('mc-sopa-selection');
+        if (selLabel) selLabel.innerText = 'Toca las letras en orden';
         const gridEl = document.getElementById('mc-sopa-grid');
         if (gridEl && Array.isArray(snap.sopaGrid)) {
-          gridEl.innerHTML = snap.sopaGrid.map(cell => `
-            <div class="w-6 h-6 rounded flex items-center justify-center text-[10px] font-bold ${cell.found ? 'bg-green-600 text-white' : (cell.selected ? 'bg-yellow-400 text-slate-950' : 'bg-slate-800 text-slate-200')}">${cell.ch}</div>
-          `).join('');
+          gridEl.innerHTML = snap.sopaGrid.map((cell, idx) => {
+            const cls = cell.found
+              ? 'bg-green-600 text-white'
+              : (cell.selected ? 'bg-yellow-400 text-slate-950 font-extrabold' : 'bg-slate-800 hover:bg-slate-700 text-slate-100');
+            return `<button type="button" id="mc-sc-${idx}" onclick="mobileSelectSopaCell(${idx}, '${cell.ch}')" class="w-6 h-6 sm:w-7 sm:h-7 rounded flex items-center justify-center text-[11px] font-bold transition ${cls}">${cell.ch}</button>`;
+          }).join('');
         }
       }
     }
@@ -2401,6 +2442,41 @@
       const gate = document.getElementById('mc-ready-gate');
       if (gate) gate.classList.add('hidden');
       mobileSendAction('READY_START', true);
+    }
+
+
+    function mobileClearSopa() {
+      mcSopaSel.forEach(item => {
+        const el = document.getElementById(`mc-sc-${item.idx}`);
+        if (el && !el.classList.contains('bg-green-600')) {
+          el.className = 'w-6 h-6 sm:w-7 sm:h-7 rounded flex items-center justify-center text-[11px] font-bold transition bg-slate-800 hover:bg-slate-700 text-slate-100';
+        }
+      });
+      mcSopaSel = [];
+      const selLabel = document.getElementById('mc-sopa-selection');
+      if (selLabel) selLabel.innerText = 'Selección limpiada';
+      if (mobileConn && mobileConn.open) mobileConn.send({ type: 'SOPA_CLEAR' });
+    }
+
+    function mobileSelectSopaCell(idx, ch) {
+      const el = document.getElementById(`mc-sc-${idx}`);
+      if (!el || el.classList.contains('bg-green-600')) return;
+      if (mcSopaSel.some(x => x.idx === idx)) return;
+      mcSopaSel.push({ idx, ch });
+      el.className = 'w-6 h-6 sm:w-7 sm:h-7 rounded flex items-center justify-center text-[11px] font-extrabold transition bg-yellow-400 text-slate-950 scale-105';
+      const word = mcSopaSel.map(x => x.ch).join('');
+      const selLabel = document.getElementById('mc-sopa-selection');
+      if (selLabel) selLabel.innerText = `Seleccionado: ${word}`;
+      if (mcSopaWords.includes(word) && !mcSopaFound.includes(word)) {
+        mcSopaFound.push(word);
+        const indices = mcSopaSel.map(x => x.idx);
+        mcSopaSel = [];
+        document.getElementById('mc-feedback').innerText = `🎉 ¡Encontraste ${word}! +10 pts`;
+        playTone(700, 0.2);
+        if (mobileConn && mobileConn.open) {
+          mobileConn.send({ type: 'SOPA_FOUND_WORD', word, indices });
+        }
+      }
     }
 
     function mobileSendAction(type, value) {
@@ -2558,7 +2634,7 @@
         }
       }
     }
-    function clearSopaSelection() { sopaSel.forEach(c => c.classList.remove('selected')); sopaSel = []; }
+    function clearSopaSelection() { sopaSel.forEach(c => c.classList.remove('selected')); sopaSel = []; broadcastGameStateToMobile(); }
 
     // ---------- LEADERBOARD ----------
     function toggleLeaderboard() {
