@@ -87,6 +87,20 @@
 
     #view-sopa, #sopa-grid, #mc-sopa-grid { touch-action: manipulation; -webkit-tap-highlight-color: transparent; }
 
+
+    body.mode-theme-trivia .glass { border-color: rgba(239, 68, 68, 0.55); box-shadow: 0 0 35px rgba(220, 38, 38, 0.18); }
+    body.mode-theme-sopa .glass { border-color: rgba(59, 130, 246, 0.6); box-shadow: 0 0 35px rgba(37, 99, 235, 0.2); }
+    body.mode-theme-vf .glass { border-color: rgba(34, 197, 94, 0.55); box-shadow: 0 0 35px rgba(239, 68, 68, 0.16); }
+    body.mode-theme-pasapalabra .glass { border-color: rgba(16, 185, 129, 0.65); box-shadow: 0 0 35px rgba(5, 150, 105, 0.22); }
+    body.mode-theme-ahorcado .glass { border-color: rgba(168, 85, 247, 0.6); box-shadow: 0 0 35px rgba(147, 51, 234, 0.2); }
+    .rosco-mini-preview { position: relative; width: 140px; height: 140px; margin: 0 auto; }
+    .rosco-mini-dot {
+      position: absolute; width: 16px; height: 16px; border-radius: 9999px;
+      display: flex; align-items: center; justify-content: center;
+      font-size: 8px; font-weight: 800; transform: translate(-50%, -50%);
+      background: #10b981; color: #052e16; border: 1px solid #a7f3d0;
+    }
+
   </style>
 </head>
 <body class="theme-ve flex flex-col">
@@ -431,8 +445,8 @@
       </div>
       <h2 id="vf-question" class="text-xl sm:text-2xl font-bold mb-8 leading-snug"></h2>
       <div class="grid grid-cols-2 gap-4 max-w-md mx-auto">
-        <button id="vf-btn-true" onclick="answerVF(true)" class="py-5 rounded-2xl bg-green-600 hover:bg-green-500 font-display text-2xl font-bold shadow-lg transition">VERDADERO</button>
-        <button id="vf-btn-false" onclick="answerVF(false)" class="py-5 rounded-2xl bg-red-600 hover:bg-red-500 font-display text-2xl font-bold shadow-lg transition">FALSO</button>
+        <button id="vf-btn-true" onclick="answerVF(true)" class="py-5 rounded-2xl bg-emerald-600 hover:bg-emerald-500 border-2 border-emerald-300 font-display text-2xl font-bold shadow-lg transition">VERDADERO</button>
+        <button id="vf-btn-false" onclick="answerVF(false)" class="py-5 rounded-2xl bg-rose-600 hover:bg-rose-500 border-2 border-rose-300 font-display text-2xl font-bold shadow-lg transition">FALSO</button>
       </div>
       <div id="vf-feedback" class="mt-6 font-bold text-lg min-h-[28px]"></div>
       <div class="mt-4 flex justify-center">
@@ -670,14 +684,14 @@
 
   </main>
 
-  <!-- PASAPALABRA MODE CHOICE MODAL (TV vs QR) -->
+  <!-- PASAPALABRA MODE CHOICE MODAL (TV vs QR, only when NOT in QR turn) -->
   <div id="modal-rosco-choice" class="hidden fixed inset-0 bg-black/85 backdrop-blur-md z-50 flex items-center justify-center p-4">
-    <div class="glass rounded-3xl max-w-md w-full p-8 text-center border-2 border-cyan-400 shadow-2xl space-y-6 animate-pop-timeout">
-      <div class="text-6xl">🔤</div>
-      <h2 class="text-3xl font-display font-bold text-cyan-300">¿Cómo quieren jugar Pasapalabra?</h2>
+    <div class="glass rounded-3xl max-w-md w-full p-7 text-center border-2 border-emerald-400 shadow-2xl space-y-4 animate-pop-timeout">
+      <div id="rosco-mini-preview" class="rosco-mini-preview"></div>
+      <h2 class="text-3xl font-display font-bold text-emerald-400">🔤 ¡Pasapalabra!</h2>
       <p class="text-sm text-slate-300">Elige si van a responder desde esta pantalla o desde el teléfono escaneando el código QR.</p>
-      <div class="space-y-3 pt-2">
-        <button onclick="startRoscoWithChoice('qr')" class="w-full py-4 rounded-2xl bg-gradient-to-r from-blue-600 to-cyan-500 hover:from-blue-500 hover:to-cyan-400 text-white font-display text-lg font-bold shadow-lg hover:scale-[1.02] transition">
+      <div class="space-y-3 pt-1">
+        <button onclick="startRoscoWithChoice('qr')" class="w-full py-4 rounded-2xl bg-gradient-to-r from-emerald-500 to-green-600 hover:from-emerald-400 hover:to-green-500 text-white font-display text-lg font-bold shadow-lg hover:scale-[1.02] transition">
           📱 Jugar desde el teléfono (QR)
         </button>
         <button onclick="startRoscoWithChoice('screen')" class="w-full py-4 rounded-2xl bg-gradient-to-r from-yellow-400 to-orange-500 hover:from-yellow-300 hover:to-orange-400 text-slate-950 font-display text-lg font-bold shadow-lg hover:scale-[1.02] transition">
@@ -1981,7 +1995,23 @@
       }, 90);
     }
 
+    function applyModeColorTheme(mode) {
+      document.body.classList.remove('mode-theme-trivia', 'mode-theme-sopa', 'mode-theme-vf', 'mode-theme-pasapalabra', 'mode-theme-ahorcado');
+      if (mode) document.body.classList.add(`mode-theme-${mode}`);
+    }
+
+    function renderMiniRoscoPreview() {
+      const box = document.getElementById('rosco-mini-preview');
+      if (!box || !roscoState.length) return;
+      const sz = 140; const r = 56; const c = 70;
+      box.innerHTML = roscoState.map((item, i) => {
+        const a = (i / roscoState.length) * (2 * Math.PI) - Math.PI / 2;
+        return `<div class="rosco-mini-dot" style="left:${c + r * Math.cos(a)}px; top:${c + r * Math.sin(a)}px;">${item.l}</div>`;
+      }).join('');
+    }
+
     function updateTurnBar(label) {
+      applyModeColorTheme(activeGameMode);
       document.getElementById('active-turn-bar').classList.remove('hidden');
       document.getElementById('btn-menu').classList.remove('hidden');
       document.getElementById('btn-restart').classList.remove('hidden');
@@ -2150,9 +2180,13 @@
       roscoIdx = 0;
       document.getElementById('rosco-feedback').innerText = '';
       renderRosco();
-      // Show choice modal BEFORE starting the timer so players can pick QR or Screen
-      const choiceModal = document.getElementById('modal-rosco-choice');
-      if (choiceModal) choiceModal.classList.remove('hidden');
+      renderMiniRoscoPreview();
+      if (turnQRModeActive) {
+        startRoscoWithChoice('qr');
+      } else {
+        const choiceModal = document.getElementById('modal-rosco-choice');
+        if (choiceModal) choiceModal.classList.remove('hidden');
+      }
     }
 
     function startRoscoWithChoice(mode) {
