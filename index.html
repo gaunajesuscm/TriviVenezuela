@@ -706,6 +706,9 @@
           <div class="text-4xl">📋✅</div>
           <h3 class="text-xl font-display font-bold text-cyan-300">Respuestas Correctas</h3>
           <div id="mc-answers-list" class="space-y-1.5 text-left text-xs max-h-60 overflow-y-auto"></div>
+          <button type="button" onclick="mobileSendAction('CONTINUE_ANSWERS')" class="w-full py-3 rounded-xl bg-gradient-to-r from-yellow-400 to-orange-500 text-slate-950 font-display font-bold text-base shadow-lg">
+            Continuar →
+          </button>
         </div>
       </div>
 
@@ -2091,7 +2094,9 @@
       const modal = document.getElementById('modal-turn-answers');
       if (modal) modal.classList.add('hidden');
       if (hostConn && hostConn.open) hostConn.send({ type: 'HIDE_ANSWERS' });
-      pendingAdvanceAfterAnswers = false;
+      // Clear turn mistakes so hasAnyTurnMistakes() is strictly false and never loops
+      turnMistakes = { pasapalabra: [], ahorcado: [], sopa: [] };
+      pendingAdvanceAfterAnswers = true;
       advanceTurn();
     }
 
@@ -2291,6 +2296,12 @@
     function launchMode(mode) {
       hideAll();
       applyModeColorTheme(mode);
+      if (autoQRForTurn) {
+        autoQRForTurn = false;
+        _launchModeNow(mode);
+        setTimeout(() => openQRModal(false), 120);
+        return;
+      }
       showModeIntroSplash(mode, () => {
         _launchModeNow(mode);
       });
@@ -2437,17 +2448,24 @@
         byLetter[item.l].push(item);
       });
       const picked = [];
+      if (!window._roscoSessionUsed) window._roscoSessionUsed = new Set();
       Object.keys(byLetter).forEach(letter => {
         const candidates = byLetter[letter];
-        let unused = candidates.filter(c => !usedHistory[bucket].includes(c.clue));
+        let unused = candidates.filter(c => !usedHistory[bucket].includes(c.clue) && !window._roscoSessionUsed.has(c.clue));
         if (unused.length === 0) {
-          // Reset only this letter's used clues once all variants have been played
+          unused = candidates.filter(c => !window._roscoSessionUsed.has(c.clue));
+        }
+        if (unused.length === 0) {
           usedHistory[bucket] = usedHistory[bucket].filter(clue => !candidates.some(c => c.clue === clue));
           unused = candidates;
         }
-        const chosen = unused[Math.floor(Math.random() * unused.length)];
+        const poolNoConflict = unused.filter(c => !isItemTopicConflict(c));
+        const finalPool = poolNoConflict.length ? poolNoConflict : unused;
+        const chosen = finalPool[Math.floor(Math.random() * finalPool.length)];
         usedHistory[bucket].push(chosen.clue);
-        picked.push({ ...chosen, status: 'pending' });
+        window._roscoSessionUsed.add(chosen.clue);
+        markItemTopicsUsed(chosen);
+        picked.push({ cat: chosen.cat || 'Rosco', ...chosen, status: 'pending' });
       });
       saveUsedHistory();
       roscoState = shuffle(picked);
@@ -2495,7 +2513,8 @@
       document.getElementById('rosco-progress').innerText = `${doneCount}/${roscoState.length}`;
       if (roscoIdx >= 0 && roscoState[roscoIdx]) {
         const cur = roscoState[roscoIdx];
-        document.getElementById('rosco-clue-type').innerText = `${cur.type} "${cur.l}"`;
+        const catLabel = cur.cat ? ` • Categoría: ${cur.cat}` : ' • Categoría: Rosco General';
+        document.getElementById('rosco-clue-type').innerText = `${cur.type} "${cur.l}"${catLabel}`;
         document.getElementById('rosco-clue-text').innerText = cur.clue;
       } else {
         document.getElementById('rosco-clue-type').innerText = 'COMPLETADO';
@@ -2591,10 +2610,15 @@
         return;
       }
 
-      // First pass finished (no 'pending' left, only 'pass' left): let the team decide!
+      // First pass finished: automatically cycle through all 'pass' letters in one pass
       if (!hasPending && hasPass) {
-        openRoscoDecisionModal();
-        return;
+        roscoState.forEach(item => { if (item.status === 'pass') item.status = 'pending'; });
+        roscoIdx = roscoState.findIndex(item => item.status === 'pending');
+        if (roscoIdx >= 0) {
+          document.getElementById('rosco-feedback').innerHTML = `<span class="text-yellow-300">↻ Reintentando todas tus Pasapalabras...</span>`;
+          renderRosco();
+          return;
+        }
       }
 
       do { roscoIdx = (roscoIdx + 1) % roscoState.length; } while (roscoState[roscoIdx].status === 'correct' || roscoState[roscoIdx].status === 'wrong');
@@ -2735,8 +2759,10 @@
               if (msg.type === 'READY_START') {
                 waitingMobileReady = false;
                 closeQRModal();
-                if (isGamePaused) togglePauseGame();
-                broadcastGameStateToMobile();
+                showModeIntroSplash(activeGameMode, () => {
+                  if (isGamePaused) togglePauseGame();
+                  broadcastGameStateToMobile();
+                });
                 return;
               }
               if (msg.type === 'TRIVIA' && activeGameMode === 'trivia') {
@@ -2779,6 +2805,8 @@
                 advanceTurn();
               } else if (msg.type === 'USE_HINT') {
                 useGameHint();
+              } else if (msg.type === 'CONTINUE_ANSWERS') {
+                closeTurnAnswersAndProceed();
               } else if (msg.type === 'NEXT_GAME') {
                 advanceTurn();
               } else if (msg.type === 'FINISH_GAME') {
@@ -2953,7 +2981,7 @@
               renderMobileControllerState({
                 mode: 'pasapalabra',
                 playerName: msg.playerName || 'Jugador',
-                cat: 'Pasapalabra',
+                cat: (mIdx >= 0 && mRemoteState[mIdx] && mRemoteState[mIdx].cat) ? `Pasapalabra • ${mRemoteState[mIdx].cat}` : 'Pasapalabra',
                 q: mIdx >= 0 && mRemoteState[mIdx] ? `${mRemoteState[mIdx].type} "${mRemoteState[mIdx].l}": ${mRemoteState[mIdx].clue}` : '¡Rosco completado!'
               });
             }
@@ -3148,14 +3176,16 @@
         stopTimer(); participants[currentIdx].score += 15;
         document.getElementById('hangman-keyboard').querySelectorAll('button').forEach(b => b.disabled = true);
         document.getElementById('hangman-feedback').innerHTML = `<span class="text-green-400">¡Ganaste! +15 pts 🎉</span>`;
-        document.getElementById('hangman-next-btn').classList.remove('hidden');
-        triggerTurnEndAnimation('¡Palabra resuelta!');
+        showAnswerFullscreenAnim(true, `¡Adivinaste ${hmWord}! +15 pts`);
+        triggerTurnEndAnimation('¡Juego terminado! Palabra resuelta 🎉');
+        setTimeout(() => advanceTurn(), 1700);
       } else if (hmWrong >= 6) {
         stopTimer();
         document.getElementById('hangman-keyboard').querySelectorAll('button').forEach(b => b.disabled = true);
         document.getElementById('hangman-feedback').innerHTML = `<span class="text-red-400">Perdiste. Era: ${hmWord}</span>`;
-        document.getElementById('hangman-next-btn').classList.remove('hidden');
+        showAnswerFullscreenAnim(false, `Juego terminado. Era: ${hmWord}`);
         triggerTurnEndAnimation('Fin del ahorcado');
+        setTimeout(() => advanceTurn(), 1700);
       }
     }
 
@@ -3245,7 +3275,10 @@
         playTone(700, 0.2); renderSopaWords(); broadcastGameStateToMobile();
         if (sopaFound.length === curSopaWords.length) {
           stopTimer();
-          document.getElementById('sopa-feedback').innerHTML = `<span class="text-yellow-300">¡Completaste toda la sopa! 🎉</span>`;
+          document.getElementById('sopa-feedback').innerHTML = `<span class="text-yellow-300">¡Encontraste todas las palabras! 🎉</span>`;
+          showAnswerFullscreenAnim(true, '¡Encontraste todas las palabras!');
+          triggerTurnEndAnimation('¡Sopa completada!');
+          setTimeout(() => advanceTurn(), 1800);
         }
       }
     }
