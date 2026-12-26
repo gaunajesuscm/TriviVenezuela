@@ -1085,11 +1085,21 @@
           card.classList.add('animate-shake');
         }
       }
+      if (!isPasapalabra) {
+        clearTimeout(window._tvTimeoutAutoNext);
+        window._tvTimeoutAutoNext = setTimeout(() => {
+          const m = document.getElementById('modal-timeout');
+          if (m && !m.classList.contains('hidden')) closeTimeoutAndNext();
+        }, 2000);
+      }
     }
 
     function closeTimeoutAndNext() {
       const modal = document.getElementById('modal-timeout');
       if (modal) modal.classList.add('hidden');
+      if (hostConn && hostConn.open) {
+        hostConn.send({ type: 'HIDE_TIMEOUT' });
+      }
       advanceTurn();
     }
 
@@ -1669,6 +1679,10 @@
     // ---------- NAVIGATION ----------
     function hideAll() {
       stopTimer();
+      const tm = document.getElementById('modal-timeout');
+      if (tm) tm.classList.add('hidden');
+      const am = document.getElementById('modal-answer-anim');
+      if (am) am.classList.add('hidden');
       ['view-step1', 'view-step2', 'view-step3', 'view-pause', 'view-gameover', 'view-trivia', 'view-vf', 'view-pasapalabra', 'view-ahorcado', 'view-sopa', 'view-mobile-pasapalabra', 'view-mobile-controller'].forEach(id => {
         document.getElementById(id).classList.add('hidden');
       });
@@ -2336,9 +2350,9 @@
         fb.innerHTML = `<span class="text-red-400">Incorrecto. Era: ${curTrivia.opts[curTrivia.a]}</span>`;
         playTone(220, 0.3, 'sawtooth'); showAnswerFullscreenAnim(false, `Era: ${curTrivia.opts[curTrivia.a]}`);
       }
-      document.getElementById('trivia-next-btn').classList.remove('hidden');
       triggerTurnEndAnimation('¡Pregunta completada!');
       broadcastGameStateToMobile();
+      setTimeout(() => advanceTurn(), 1650);
     }
 
     // ---------- V/F (15s) ----------
@@ -2386,9 +2400,9 @@
         fb.innerHTML = `<span class="text-red-400">Era ${curVF.a ? 'VERDADERO' : 'FALSO'}.</span>`;
         playTone(220, 0.25, 'sawtooth'); showAnswerFullscreenAnim(false, `Era ${curVF.a ? 'VERDADERO' : 'FALSO'}.`);
       }
-      document.getElementById('vf-next-btn').classList.remove('hidden');
       triggerTurnEndAnimation('¡Respuesta registrada!');
       broadcastGameStateToMobile();
+      setTimeout(() => advanceTurn(), 1650);
     }
 
     // ---------- PASAPALABRA (120s) ----------
@@ -2839,8 +2853,15 @@
               if (ov) {
                 document.getElementById('mc-timeout-detail').innerText = msg.detail || 'Se acabó el tiempo.';
                 ov.classList.remove('hidden');
-                setTimeout(() => ov.classList.add('hidden'), 3200);
+                clearTimeout(window._mcTimeoutTimer);
+                window._mcTimeoutTimer = setTimeout(() => ov.classList.add('hidden'), 1800);
               }
+              return;
+            }
+            if (msg && msg.type === 'HIDE_TIMEOUT') {
+              clearTimeout(window._mcTimeoutTimer);
+              const ov = document.getElementById('mc-timeout-overlay');
+              if (ov) ov.classList.add('hidden');
               return;
             }
             if (msg && msg.type === 'ANSWERS_SUMMARY') {
