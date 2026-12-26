@@ -1179,36 +1179,109 @@
       return item.q || item.word || JSON.stringify(item);
     }
 
-    // ---------- CROSS-MODE TOPIC DEDUPLICATION ----------
-    const TOPIC_STORAGE_KEY = 'trivi_used_topics_v1';
+    // ---------- STRICT CROSS-MODE TOPIC & ANSWER DEDUPLICATION ----------
+    const TOPIC_STORAGE_KEY = 'trivi_used_topics_v2';
     let usedTopics = [];
     try { usedTopics = JSON.parse(localStorage.getItem(TOPIC_STORAGE_KEY)) || []; } catch (e) { usedTopics = []; }
     const sessionTopics = new Set();
 
     function saveUsedTopics() {
-      try { localStorage.setItem(TOPIC_STORAGE_KEY, JSON.stringify(usedTopics.slice(-600))); } catch (e) {}
+      try { localStorage.setItem(TOPIC_STORAGE_KEY, JSON.stringify(usedTopics.slice(-1500))); } catch (e) {}
+    }
+
+    function stripStopwords(txt) {
+      const stop = new Set([
+        'que','cual','cuales','como','donde','cuando','quien','quienes','por','para','con','sin',
+        'del','las','los','una','uno','unos','unas','este','esta','estos','estas','ese','esa',
+        'esos','esas','mas','pero','sobre','entre','hasta','desde','fue','era','son','esta','estan',
+        'pais','ciudad','estado','capital','bandera','musica','deporte','historia','cultura','navidad',
+        'empieza','contiene','letra','palabra','pregunta','verdadero','falso','mundial','nacional',
+        'ano','anos','segun','llama','nombre','tiene','hace','hacen','tipo','forma','parte'
+      ]);
+      return normalize(txt)
+        .replace(/[^a-z0-9ñ\s]/g, ' ')
+        .split(/\s+/)
+        .filter(w => w.length >= 3 && !stop.has(w));
     }
 
     function extractTopicKeys(item) {
-      const text = normalize(
-        typeof item === 'string' ? item :
-        Array.isArray(item) ? item.join(' ') :
-        `${item?.q || ''} ${item?.word || ''} ${item?.ans || ''} ${(item?.opts || []).join(' ')}`
-      );
-      const entities = [
-        'tokio', 'japon', 'paris', 'francia', 'londres', 'inglaterra', 'roma', 'italia',
-        'berlin', 'alemania', 'madrid', 'espana', 'brasil', 'egipto', 'china', 'grecia',
-        'marte', 'jupiter', 'saturno', 'urano', 'neptuno', 'venus', 'mercurio', 'pluton',
-        'hallaca', 'gaita', 'arepa', 'cuatro', 'ponche', 'cachapa', 'tequeno', 'araguaney',
-        'turpial', 'orquidea', 'bolivar', 'carabobo', 'maracaibo', 'valencia', 'merida',
-        'roraima', 'salto angel', 'vinotinto', 'magallanes', 'leones', 'tigres', 'aguilas',
-        'beethoven', 'mozart', 'beatles', 'einstein', 'machu picchu', 'nilo', 'amazonas'
+      const keys = new Set();
+      if (!item) return [];
+
+      if (typeof item === 'string') {
+        keys.add('tok:' + normalize(item));
+        return Array.from(keys);
+      }
+      if (Array.isArray(item)) {
+        item.forEach(w => {
+          const nw = normalize(w);
+          if (nw) { keys.add('tok:' + nw); keys.add('ans:' + nw); keys.add('word:' + nw); }
+        });
+        return Array.from(keys);
+      }
+
+      // Direct answer / word / option-correct keys
+      if (item.ans) {
+        const na = normalize(item.ans);
+        if (na) keys.add('ans:' + na);
+      }
+      if (item.word) {
+        const nw = normalize(item.word);
+        if (nw) keys.add('word:' + nw);
+      }
+      if (Array.isArray(item.opts) && typeof item.a === 'number' && item.opts[item.a]) {
+        const correctOpt = normalize(item.opts[item.a]);
+        if (correctOpt) keys.add('ans:' + correctOpt);
+      }
+      if (item.flag) {
+        keys.add('flag:' + normalize(item.flag));
+      }
+
+      // Extract distinctive tokens from question/clue/answer
+      const combined = `${item.q || ''} ${item.clue || ''} ${item.ans || ''} ${item.word || ''} ${(Array.isArray(item.opts) && typeof item.a === 'number') ? item.opts[item.a] : ''}`;
+      const tokens = stripStopwords(combined);
+      tokens.forEach(t => keys.add('tok:' + t));
+
+      // Canonical entity aliases (e.g. tokio <-> japon, paris <-> francia)
+      const aliasGroups = [
+        ['tokio', 'japon'],
+        ['paris', 'francia'],
+        ['londres', 'inglaterra', 'reino unido'],
+        ['roma', 'italia', 'venecia'],
+        ['berlin', 'alemania'],
+        ['madrid', 'espana'],
+        ['brasil', 'rio', 'samba'],
+        ['egipto', 'nilo', 'piramides', 'giza'],
+        ['china', 'muralla', 'pekin'],
+        ['grecia', 'atenas', 'olimpiadas'],
+        ['hallaca', 'navidad ve', 'hoja de platano'],
+        ['gaita', 'zulia', 'maracaibo'],
+        ['arepa', 'harina de maiz'],
+        ['cuatro', 'instrumento de cuatro'],
+        ['ponche', 'ponche crema'],
+        ['cachapa', 'maiz tierno'],
+        ['tequeno', 'queso'],
+        ['araguaney', 'arbol nacional'],
+        ['turpial', 'ave nacional'],
+        ['orquidea', 'flor nacional'],
+        ['bolivar', 'libertador'],
+        ['salto angel', 'kerepakupai', 'canaima', 'roraima'],
+        ['vinotinto', 'seleccion de futbol'],
+        ['magallanes', 'leones', 'lvbp'],
+        ['beethoven', 'novena sinfonia'],
+        ['mozart', 'austria'],
+        ['beatles', 'liverpool'],
+        ['einstein', 'relatividad'],
+        ['machu picchu', 'inca']
       ];
-      const keys = [];
-      entities.forEach(ent => { if (text.includes(ent)) keys.push('ent:' + ent); });
-      if (item && item.ans) keys.push('ans:' + normalize(item.ans));
-      if (item && item.word) keys.push('word:' + normalize(item.word));
-      return keys;
+      const normAll = normalize(combined);
+      aliasGroups.forEach((grp, idx) => {
+        if (grp.some(term => normAll.includes(term))) {
+          keys.add('grp:' + idx);
+        }
+      });
+
+      return Array.from(keys);
     }
 
     function markItemTopicsUsed(item) {
@@ -1222,7 +1295,21 @@
 
     function isItemTopicConflict(item) {
       const keys = extractTopicKeys(item);
-      return keys.some(k => sessionTopics.has(k) || usedTopics.includes(k));
+      // Only check strong keys (ans:, word:, flag:, grp:) so minor common words don't exhaust pools
+      const strongKeys = keys.filter(k => k.startsWith('ans:') || k.startsWith('word:') || k.startsWith('flag:') || k.startsWith('grp:'));
+      return strongKeys.some(k => sessionTopics.has(k) || usedTopics.includes(k));
+    }
+
+    function filterNonConflictingPool(pool, key) {
+      const bucket = `${key}_${region}`;
+      const persisted = usedHistory[bucket] || [];
+      const unused = pool.filter(item => {
+        const sig = getItemSignature(item);
+        return !persisted.includes(sig) && (!sessionUsed[key] || !sessionUsed[key].has(sig));
+      });
+      const base = unused.length ? unused : pool;
+      const clean = base.filter(item => !isItemTopicConflict(item));
+      return clean.length ? clean : base;
     }
 
     function clearUsedHistory() {
@@ -2394,7 +2481,7 @@
     let curTrivia = null;
     function initTrivia() {
       const pool = filterCat(triviaBank[region][difficulty]);
-      curTrivia = nextFromQueue('trivia', pool);
+      curTrivia = nextFromQueue('trivia', filterNonConflictingPool(pool, 'trivia'));
       document.getElementById('trivia-cat').innerText = `${curTrivia.cat} • ${difficulty.toUpperCase()}`;
       const remEl = document.getElementById('trivia-remaining');
       if (remEl) remEl.innerText = `Quedan ${getRemainingCount('trivia', pool)} sin usar`;
@@ -2447,7 +2534,7 @@
     let curVF = null;
     function initVF() {
       const pool = filterCat(vfBank[region][difficulty]);
-      curVF = nextFromQueue('vf', pool);
+      curVF = nextFromQueue('vf', filterNonConflictingPool(pool, 'vf'));
       document.getElementById('vf-cat').innerText = `${curVF.cat} • ${difficulty.toUpperCase()}`;
       const vfRem = document.getElementById('vf-remaining');
       if (vfRem) vfRem.innerText = `Quedan ${getRemainingCount('vf', pool)} sin usar`;
@@ -3204,7 +3291,7 @@
     let hmWord = ''; let hmGuessed = []; let hmWrong = 0;
     function initHangman() {
       const pool = filterCat(hangmanBank[region][difficulty]);
-      const pick = nextFromQueue('hangman', pool);
+      const pick = nextFromQueue('hangman', filterNonConflictingPool(pool, 'hangman'));
       hmWord = pick.word.toUpperCase(); hmGuessed = []; hmWrong = 0;
       document.getElementById('hangman-cat').innerText = pick.cat;
       document.getElementById('hangman-hint').innerText = `Pista: ${pick.hint}`;
@@ -3255,7 +3342,9 @@
     let turnMistakes = { pasapalabra: [], ahorcado: [], sopa: [] };
     function initSopa() {
       sopaSel = []; sopaFound = [];
-      curSopaWords = nextFromQueue('sopa', sopaSets[region]);
+      const sopaCandidates = filterNonConflictingPool(sopaSets[region], 'sopa');
+      curSopaWords = nextFromQueue('sopa', sopaCandidates);
+      curSopaWords.forEach(w => markItemTopicsUsed({ word: w }));
       const sz = 12;
       const grid = Array.from({ length: sz }, () => Array(sz).fill(''));
       const letters = 'ABCDEFGHIJKLMNOPQRSTUVWXYZ';
