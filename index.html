@@ -627,6 +627,15 @@
         </div>
       </div>
 
+      <!-- Fullscreen answer feedback on mobile -->
+      <div id="mc-answer-anim" class="hidden fixed inset-0 z-50 bg-black/90 backdrop-blur-md flex items-center justify-center p-6">
+        <div id="mc-aa-card" class="glass rounded-3xl max-w-sm w-full p-8 text-center border-4 border-green-400 space-y-3 animate-pop-timeout">
+          <div id="mc-aa-icon" class="text-7xl animate-bounce">🎉</div>
+          <h3 id="mc-aa-title" class="text-3xl font-display font-bold text-green-400">¡CORRECTO!</h3>
+          <p id="mc-aa-sub" class="text-sm text-slate-200 font-semibold"></p>
+        </div>
+      </div>
+
       <!-- Answers summary on mobile -->
       <div id="mc-answers-overlay" class="hidden fixed inset-0 z-50 bg-slate-950/95 backdrop-blur-md flex items-center justify-center p-6">
         <div class="glass rounded-3xl max-w-sm w-full p-6 text-center border-2 border-cyan-400 space-y-3 animate-pop-timeout">
@@ -731,6 +740,15 @@
       <button onclick="closeTurnAnswersAndProceed()" class="w-full py-3.5 rounded-2xl bg-gradient-to-r from-yellow-400 to-orange-500 text-slate-950 font-display text-lg font-bold shadow-lg transition">
         Continuar →
       </button>
+    </div>
+  </div>
+
+  <!-- FULLSCREEN ANSWER FEEDBACK MODAL (TV) -->
+  <div id="modal-answer-anim" class="hidden fixed inset-0 z-50 bg-black/90 backdrop-blur-md flex items-center justify-center p-6">
+    <div id="aa-card" class="glass rounded-3xl max-w-lg w-full p-10 text-center border-4 border-green-400 shadow-2xl space-y-4 animate-pop-timeout">
+      <div id="aa-icon" class="text-8xl animate-bounce">🎉</div>
+      <h2 id="aa-title" class="text-4xl sm:text-5xl font-display font-bold text-green-400">¡CORRECTO!</h2>
+      <p id="aa-sub" class="text-lg text-slate-200 font-semibold"></p>
     </div>
   </div>
 
@@ -851,6 +869,27 @@
     let lastTimerTimeoutCb = null;
 
 
+
+
+    function showAnswerFullscreenAnim(isCorrect, subText) {
+      const modal = document.getElementById('modal-answer-anim');
+      const card = document.getElementById('aa-card');
+      const icon = document.getElementById('aa-icon');
+      const title = document.getElementById('aa-title');
+      const sub = document.getElementById('aa-sub');
+      if (modal && card && icon && title && sub) {
+        icon.innerText = isCorrect ? '🎉✅' : '💥❌';
+        title.innerText = isCorrect ? '¡CORRECTO!' : '¡INCORRECTO!';
+        title.className = `text-4xl sm:text-5xl font-display font-bold ${isCorrect ? 'text-green-400' : 'text-red-400'}`;
+        card.className = `glass rounded-3xl max-w-lg w-full p-10 text-center border-4 ${isCorrect ? 'border-green-400' : 'border-red-500'} shadow-2xl space-y-4 ${isCorrect ? 'animate-pop-timeout' : 'animate-shake'}`;
+        sub.innerText = subText || '';
+        modal.classList.remove('hidden');
+        setTimeout(() => modal.classList.add('hidden'), 1500);
+      }
+      if (hostConn && hostConn.open) {
+        hostConn.send({ type: 'ANSWER_ANIM', isCorrect: Boolean(isCorrect), sub: subText || '' });
+      }
+    }
 
     function triggerTurnEndAnimation(msg) {
       if (typeof confetti === 'function') {
@@ -1692,13 +1731,14 @@
       const blocksNeeded = Math.max(1, Math.ceil(totalRoundsPerPlayer / 5));
       if (!p.usedMembers) p.usedMembers = [];
       p.activeQueue = [];
+      const cyclePool = [];
       for (let b = 0; b < blocksNeeded; b++) {
-        let available = p.members.filter(m => !p.usedMembers.includes(m));
-        if (available.length === 0) {
-          p.usedMembers = [];
-          available = p.members.slice();
+        if (cyclePool.length === 0) {
+          const unused = p.members.filter(m => !p.usedMembers.includes(m));
+          const source = unused.length > 0 ? unused : p.members.slice();
+          shuffle(source).forEach(m => cyclePool.push(m));
         }
-        const picked = available[Math.floor(Math.random() * available.length)];
+        const picked = cyclePool.shift();
         p.usedMembers.push(picked);
         p.activeQueue.push(picked);
       }
@@ -2017,12 +2057,12 @@
       if (idx === curTrivia.a) {
         document.getElementById(`t-opt-${idx}`).classList.add('bg-green-600');
         fb.innerHTML = `<span class="text-green-400">¡Correcto! +10 pts para ${participants[currentIdx].name} 🎉</span>`;
-        participants[currentIdx].score += 10; playTone(620, 0.25);
+        participants[currentIdx].score += 10; playTone(620, 0.25); showAnswerFullscreenAnim(true, `+10 pts para ${participants[currentIdx].name}`);
       } else {
         document.getElementById(`t-opt-${idx}`).classList.add('bg-red-600');
         document.getElementById(`t-opt-${curTrivia.a}`).classList.add('bg-green-600');
         fb.innerHTML = `<span class="text-red-400">Incorrecto. Era: ${curTrivia.opts[curTrivia.a]}</span>`;
-        playTone(220, 0.3, 'sawtooth');
+        playTone(220, 0.3, 'sawtooth'); showAnswerFullscreenAnim(false, `Era: ${curTrivia.opts[curTrivia.a]}`);
       }
       document.getElementById('trivia-next-btn').classList.remove('hidden');
       triggerTurnEndAnimation('¡Pregunta completada!');
@@ -2069,10 +2109,10 @@
       const fb = document.getElementById('vf-feedback');
       if (val === curVF.a) {
         fb.innerHTML = `<span class="text-green-400">¡Correcto! +10 pts para ${participants[currentIdx].name} 🎉</span>`;
-        participants[currentIdx].score += 10; playTone(640, 0.2);
+        participants[currentIdx].score += 10; playTone(640, 0.2); showAnswerFullscreenAnim(true, `+10 pts para ${participants[currentIdx].name}`);
       } else {
         fb.innerHTML = `<span class="text-red-400">Era ${curVF.a ? 'VERDADERO' : 'FALSO'}.</span>`;
-        playTone(220, 0.25, 'sawtooth');
+        playTone(220, 0.25, 'sawtooth'); showAnswerFullscreenAnim(false, `Era ${curVF.a ? 'VERDADERO' : 'FALSO'}.`);
       }
       document.getElementById('vf-next-btn').classList.remove('hidden');
       triggerTurnEndAnimation('¡Respuesta registrada!');
@@ -2474,6 +2514,23 @@
             if (gate) gate.classList.remove('hidden');
           });
           mobileConn.on('data', (msg) => {
+            if (msg && msg.type === 'ANSWER_ANIM') {
+              const ov = document.getElementById('mc-answer-anim');
+              const card = document.getElementById('mc-aa-card');
+              const icon = document.getElementById('mc-aa-icon');
+              const title = document.getElementById('mc-aa-title');
+              const sub = document.getElementById('mc-aa-sub');
+              if (ov && card && icon && title && sub) {
+                icon.innerText = msg.isCorrect ? '🎉✅' : '💥❌';
+                title.innerText = msg.isCorrect ? '¡CORRECTO!' : '¡INCORRECTO!';
+                title.className = `text-3xl font-display font-bold ${msg.isCorrect ? 'text-green-400' : 'text-red-400'}`;
+                card.className = `glass rounded-3xl max-w-sm w-full p-8 text-center border-4 ${msg.isCorrect ? 'border-green-400' : 'border-red-500'} space-y-3 ${msg.isCorrect ? 'animate-pop-timeout' : 'animate-shake'}`;
+                sub.innerText = msg.sub || '';
+                ov.classList.remove('hidden');
+                setTimeout(() => ov.classList.add('hidden'), 1500);
+              }
+              return;
+            }
             if (msg && msg.type === 'TURN_PREP') {
               const ov = document.getElementById('mc-prep-overlay');
               if (ov) {
