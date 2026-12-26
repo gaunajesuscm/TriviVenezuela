@@ -51,7 +51,7 @@
     .rosco-correct { background: #16a34a; border: 2px solid #86efac; color: white; }
     .rosco-wrong { background: #dc2626; border: 2px solid #fca5a5; color: white; }
     .rosco-pass { background: #ea580c; border: 2px solid #fdba74; color: white; }
-    .word-cell { user-select: none; cursor: pointer; transition: all 0.15s ease; }
+    .word-cell { user-select: none; -webkit-user-select: none; -webkit-touch-callout: none; touch-action: manipulation; cursor: pointer; transition: all 0.15s ease; }
     .word-cell.selected { background-color: #facc15 !important; color: #0f172a !important; font-weight: 800; transform: scale(1.06); }
     .word-cell.found { background-color: #16a34a !important; color: #ffffff !important; font-weight: 800; }
     .timer-urgent { color: #ef4444 !important; animation: pulse 0.8s infinite; }
@@ -83,6 +83,9 @@
       #hangman-word { font-size: 3rem; }
       #hangman-keyboard button { width: 3.1rem; height: 3.1rem; font-size: 1.05rem; }
     }
+
+
+    #view-sopa, #sopa-grid, #mc-sopa-grid { touch-action: manipulation; -webkit-tap-highlight-color: transparent; }
 
   </style>
 </head>
@@ -799,6 +802,16 @@
     let isGamePaused = false;
     let lastTimerTimeoutCb = null;
 
+
+
+    function triggerTurnEndAnimation(msg) {
+      if (typeof confetti === 'function') {
+        confetti({ particleCount: 90, spread: 75, origin: { y: 0.65 } });
+      }
+      if (hostConn && hostConn.open) {
+        hostConn.send({ type: 'TURN_END_ANIM', message: msg || '¡Turno completado!' });
+      }
+    }
 
     function showTimeoutAnimation(detailMsg, isPasapalabra) {
       const modal = document.getElementById('modal-timeout');
@@ -1651,6 +1664,7 @@
       document.getElementById('active-turn-bar').classList.add('hidden');
       const p = participants[currentIdx];
       if (lastQrTeamIdx !== currentIdx) {
+        turnQRModeActive = false;
         resetHostPeerForTurn();
         lastQrTeamIdx = currentIdx;
       }
@@ -1691,6 +1705,7 @@
     }
 
     function beginCurrentTurn() {
+      turnQRModeActive = false;
       const p = participants[currentIdx];
       syncTeamMemberForTurn(p);
       activeGameMode = pendingGameMode;
@@ -1699,9 +1714,9 @@
     }
 
     function beginCurrentTurnWithQR() {
+      turnQRModeActive = true;
       autoQRForTurn = true;
       beginCurrentTurn();
-      openQRModal(true);
     }
 
     function advanceTurn() {
@@ -1845,6 +1860,8 @@
       if (autoQRForTurn) {
         autoQRForTurn = false;
         setTimeout(() => openQRModal(false), 200);
+      } else if (turnQRModeActive && hostConn && hostConn.open) {
+        broadcastGameStateToMobile();
       } else {
         broadcastGameStateToMobile();
       }
@@ -1905,6 +1922,7 @@
         playTone(220, 0.3, 'sawtooth');
       }
       document.getElementById('trivia-next-btn').classList.remove('hidden');
+      triggerTurnEndAnimation('¡Pregunta completada!');
       broadcastGameStateToMobile();
     }
 
@@ -1954,6 +1972,7 @@
         playTone(220, 0.25, 'sawtooth');
       }
       document.getElementById('vf-next-btn').classList.remove('hidden');
+      triggerTurnEndAnimation('¡Respuesta registrada!');
       broadcastGameStateToMobile();
     }
 
@@ -2002,7 +2021,7 @@
         const _p = roscoState.filter(x => x.status === 'pending' || x.status === 'pass').length;
         showTimeoutAnimation(`Acertaste ${_c} letras. Te quedaron ${_p} pendientes.`, _p > 0);
       });
-      if (mode === 'qr') {
+      if (mode === 'qr' && !turnQRModeActive) {
         openQRModal();
       }
     }
@@ -2135,6 +2154,7 @@
     let mobilePeer = null;
     let mobileConn = null;
     let autoQRForTurn = false;
+    let turnQRModeActive = false;
     let lastQrTeamIdx = -1;
     let waitingMobileReady = false;
 
@@ -2284,6 +2304,7 @@
                   if (sopaFound.length === curSopaWords.length) {
                     stopTimer();
                     document.getElementById('sopa-feedback').innerHTML = `<span class="text-yellow-300">¡Completaste toda la sopa! 🎉</span>`;
+          triggerTurnEndAnimation('¡Sopa completada!');
                   }
                 }
               } else if (msg.type === 'SOPA_CLEAR' && activeGameMode === 'sopa') {
@@ -2346,6 +2367,16 @@
             if (gate) gate.classList.remove('hidden');
           });
           mobileConn.on('data', (msg) => {
+            if (msg && msg.type === 'TURN_END_ANIM') {
+              const fb = document.getElementById('mc-feedback');
+              if (fb) {
+                fb.classList.remove('animate-pop-timeout');
+                void fb.offsetWidth;
+                fb.classList.add('animate-pop-timeout');
+                fb.innerText = `🎉 ${msg.message || '¡Juego terminado!'}`;
+              }
+              return;
+            }
             if (msg && msg.type === 'TIMER_TICK') {
               const tEl = document.getElementById('mc-timer');
               if (tEl) {
@@ -2545,11 +2576,13 @@
         document.getElementById('hangman-keyboard').querySelectorAll('button').forEach(b => b.disabled = true);
         document.getElementById('hangman-feedback').innerHTML = `<span class="text-green-400">¡Ganaste! +15 pts 🎉</span>`;
         document.getElementById('hangman-next-btn').classList.remove('hidden');
+        triggerTurnEndAnimation('¡Palabra resuelta!');
       } else if (hmWrong >= 6) {
         stopTimer();
         document.getElementById('hangman-keyboard').querySelectorAll('button').forEach(b => b.disabled = true);
         document.getElementById('hangman-feedback').innerHTML = `<span class="text-red-400">Perdiste. Era: ${hmWord}</span>`;
         document.getElementById('hangman-next-btn').classList.remove('hidden');
+        triggerTurnEndAnimation('Fin del ahorcado');
       }
     }
 
@@ -2827,6 +2860,34 @@
         } catch (e) {}
       }
 }
+
+    // ---------- EXTRA BANK EXPANSION (+97 ITEMS) ----------
+    (function injectExtraBanks() {
+      const addUnique = (arr, items, keyFn) => {
+        const seen = new Set(arr.map(keyFn));
+        items.forEach(it => {
+          const k = keyFn(it);
+          if (!seen.has(k)) { arr.push(it); seen.add(k); }
+        });
+      };
+      addUnique(triviaBank.ve.familiar, [{"cat": "Navidad", "q": "¿Qué dulce navideño venezolano se hace con yuca o coco y suele ir en cajitas?", "opts": ["Conserva de coco", "Torta tres leches", "Quesillo", "Golfeado"], "a": 0}, {"cat": "Navidad", "q": "¿Con qué se decora tradicionalmente el pesebre en Venezuela?", "opts": ["Musgo y papel metalizado", "Nieve artificial", "Hojas de otoño", "Arena del desierto"], "a": 0}, {"cat": "Deportes", "q": "¿Cómo se llama el estadio de béisbol de Valencia, estado Carabobo?", "opts": ["José Bernardo Pérez", "Universitario", "Monumental", "Luis Aparicio"], "a": 0}, {"cat": "Música", "q": "¿Cuál de estos es un baile tradicional venezolano?", "opts": ["Joropo", "Tango", "Flamenco", "Samba"], "a": 0}, {"cat": "Cultura", "q": "¿Qué plato se come comúnmente con queso de mano y nata en Venezuela?", "opts": ["Cachapa", "Paella", "Sushi", "Ramen"], "a": 0}, {"cat": "Historia", "q": "¿Cuál es el lago más grande de Venezuela?", "opts": ["Lago de Maracaibo", "Lago de Valencia", "Embalse de Guri", "Laguna de Tacarigua"], "a": 0}], x => x.q);
+      addUnique(triviaBank.ve.adultos, [{"cat": "Deportes", "q": "¿En qué año ganó Yulimar Rojas el oro olímpico en Tokio?", "opts": ["2016", "2020", "2021", "2024"], "a": 2}, {"cat": "Deportes", "q": "¿Qué pelotero venezolano conectó 500 jonrones en Grandes Ligas?", "opts": ["Andrés Galarraga", "Miguel Cabrera", "Magglio Ordóñez", "Bob Abreu"], "a": 1}, {"cat": "Deportes", "q": "¿En qué año fue la Vinotinto Sub-20 subcampeona del mundo?", "opts": ["2009", "2017", "2019", "2023"], "a": 1}, {"cat": "Música", "q": "¿Qué agrupación zuliana popularizó 'Sin Rencor' y 'Sentir Zuliano'?", "opts": ["Guaco", "Rincón Morales", "Cardenales del Éxito", "Gran Coquivacoa"], "a": 0}, {"cat": "Música", "q": "¿Quién compuso la música del Himno Nacional 'Gloria al Bravo Pueblo'?", "opts": ["Juan José Landaeta", "Vicente Salias", "Andrés Bello", "Teresa Carreño"], "a": 0}, {"cat": "Cultura", "q": "¿En qué estado venezolano se encuentra el Parque Nacional Mochima?", "opts": ["Sucre y Anzoátegui", "Falcón y Lara", "Mérida y Trujillo", "Apure y Barinas"], "a": 0}, {"cat": "Historia", "q": "¿En qué año se proclamó el Acta de Independencia de Venezuela?", "opts": ["1810", "1811", "1821", "1830"], "a": 1}, {"cat": "Historia", "q": "¿Cuál es el nombre original del Salto Ángel en lengua pemón?", "opts": ["Kerepakupai Vená", "Roraima Tepuy", "Auyantepui", "Canaima"], "a": 0}, {"cat": "Navidad", "q": "¿Qué ciudad venezolana celebra con mayor fuerza la bajada de La Chinita cada 18 de noviembre?", "opts": ["Maracaibo", "Barquisimeto", "Valencia", "Maturín"], "a": 0}], x => x.q);
+      addUnique(triviaBank.intl.familiar, [{"cat": "Navidad", "q": "¿Qué animal tiene la nariz roja en los cuentos navideños?", "opts": ["Rodolfo el reno", "Un oso polar", "Un pingüino", "Un camello"], "a": 0}, {"cat": "Deportes", "q": "¿En qué deporte se usa una raqueta y una pelota amarilla?", "opts": ["Tenis", "Golf", "Natación", "Boxeo"], "a": 0}, {"cat": "Música", "q": "¿Qué instrumento tiene teclas blancas y negras?", "opts": ["Piano", "Batería", "Flauta", "Arpa"], "a": 0}, {"cat": "Cultura", "q": "¿Cuántos colores tiene el arcoíris tradicionalmente?", "opts": ["5", "7", "9", "10"], "a": 1}, {"cat": "Historia", "q": "¿Qué civilización antigua construyó el Coliseo?", "opts": ["Romana", "Egipcia", "Maya", "Vikinga"], "a": 0}], x => x.q);
+      addUnique(triviaBank.intl.adultos, [{"cat": "Historia", "q": "¿En qué año llegó el ser humano a la Luna por primera vez?", "opts": ["1965", "1969", "1972", "1975"], "a": 1}, {"cat": "Historia", "q": "¿Qué tratado puso fin a la Primera Guerra Mundial en 1919?", "opts": ["Tratado de Versalles", "Tratado de París", "Pacto de Varsovia", "Tratado de Utrecht"], "a": 0}, {"cat": "Cultura", "q": "¿Cuál es el metal líquido a temperatura ambiente?", "opts": ["Mercurio", "Galio", "Zinc", "Cobalto"], "a": 0}, {"cat": "Cultura", "q": "¿Quién pintó 'La noche estrellada'?", "opts": ["Vincent van Gogh", "Claude Monet", "Pablo Picasso", "Salvador Dalí"], "a": 0}, {"cat": "Deportes", "q": "¿Qué selección ganó el Mundial de Fútbol de Catar 2022?", "opts": ["Francia", "Argentina", "Croacia", "Brasil"], "a": 1}, {"cat": "Música", "q": "¿Qué compositor alemán quedó sordo al final de su vida?", "opts": ["Beethoven", "Bach", "Mozart", "Haydn"], "a": 0}, {"cat": "Navidad", "q": "¿En qué país es popular esconder una figura dentro de la rosca o pastel de Reyes?", "opts": ["España y México", "Noruega", "Japón", "Canadá"], "a": 0}], x => x.q);
+      addUnique(vfBank.ve.familiar, [{"cat": "Navidad", "q": "La hallaca venezolana se cocina hervida en agua.", "a": true}, {"cat": "Deportes", "q": "El estadio Monumental Simón Bolívar está en Caracas.", "a": true}, {"cat": "Música", "q": "El arpa llanera es un instrumento de viento.", "a": false}, {"cat": "Cultura", "q": "El Parque Nacional Canaima está en el estado Bolívar.", "a": true}, {"cat": "Historia", "q": "La Batalla Naval del Lago de Maracaibo ocurrió en 1823.", "a": true}, {"cat": "Navidad", "q": "El dulce de lechoza es un postre navideño tradicional en Venezuela.", "a": true}, {"cat": "Deportes", "q": "Venezuela nunca ha participado en una Serie del Caribe.", "a": false}, {"cat": "Cultura", "q": "La mandoca es un alimento típico del estado Zulia.", "a": true}, {"cat": "Historia", "q": "El Pico Humboldt está en el estado Carabobo.", "a": false}, {"cat": "Música", "q": "Venezuela tiene el Sistema Nacional de Orquestas Juveniles e Infantiles.", "a": true}], x => x.q);
+      addUnique(vfBank.ve.adultos, [{"cat": "Navidad", "q": "La hallaca venezolana se cocina hervida en agua.", "a": true}, {"cat": "Deportes", "q": "El estadio Monumental Simón Bolívar está en Caracas.", "a": true}, {"cat": "Música", "q": "El arpa llanera es un instrumento de viento.", "a": false}, {"cat": "Cultura", "q": "El Parque Nacional Canaima está en el estado Bolívar.", "a": true}, {"cat": "Historia", "q": "La Batalla Naval del Lago de Maracaibo ocurrió en 1823.", "a": true}, {"cat": "Navidad", "q": "El dulce de lechoza es un postre navideño tradicional en Venezuela.", "a": true}, {"cat": "Deportes", "q": "Venezuela nunca ha participado en una Serie del Caribe.", "a": false}, {"cat": "Cultura", "q": "La mandoca es un alimento típico del estado Zulia.", "a": true}, {"cat": "Historia", "q": "El Pico Humboldt está en el estado Carabobo.", "a": false}, {"cat": "Música", "q": "Venezuela tiene el Sistema Nacional de Orquestas Juveniles e Infantiles.", "a": true}], x => x.q);
+      addUnique(vfBank.intl.familiar, [{"cat": "Historia", "q": "El Imperio Inca se desarrolló principalmente en los Andes.", "a": true}, {"cat": "Cultura", "q": "El agua hierve a 100°C a nivel del mar.", "a": true}, {"cat": "Deportes", "q": "En el tenis, la puntuación 40-40 se llama 'deuce' o iguales.", "a": true}, {"cat": "Música", "q": "Queen es una banda originaria de Estados Unidos.", "a": false}, {"cat": "Navidad", "q": "En Suecia se celebra Santa Lucía en diciembre.", "a": true}, {"cat": "Historia", "q": "Napoleón Bonaparte fue emperador de Francia.", "a": true}, {"cat": "Cultura", "q": "El ADN tiene forma de doble hélice.", "a": true}, {"cat": "Deportes", "q": "Los anillos olímpicos son seis en total.", "a": false}], x => x.q);
+      addUnique(vfBank.intl.adultos, [{"cat": "Historia", "q": "El Imperio Inca se desarrolló principalmente en los Andes.", "a": true}, {"cat": "Cultura", "q": "El agua hierve a 100°C a nivel del mar.", "a": true}, {"cat": "Deportes", "q": "En el tenis, la puntuación 40-40 se llama 'deuce' o iguales.", "a": true}, {"cat": "Música", "q": "Queen es una banda originaria de Estados Unidos.", "a": false}, {"cat": "Navidad", "q": "En Suecia se celebra Santa Lucía en diciembre.", "a": true}, {"cat": "Historia", "q": "Napoleón Bonaparte fue emperador de Francia.", "a": true}, {"cat": "Cultura", "q": "El ADN tiene forma de doble hélice.", "a": true}, {"cat": "Deportes", "q": "Los anillos olímpicos son seis en total.", "a": false}], x => x.q);
+      addUnique(hangmanBank.ve.familiar, [{"cat": "Navidad", "word": "PONCHE", "hint": "Bebida navideña cremosa venezolana"}, {"cat": "Deportes", "word": "MAGALLANES", "hint": "Navegantes de Valencia en la LVBP"}, {"cat": "Cultura", "word": "CACHAPA", "hint": "Panqueca de maíz tierno con queso"}, {"cat": "Historia", "word": "MERIDA", "hint": "Ciudad andina con teleférico"}, {"cat": "Música", "word": "TAMBORA", "hint": "Percusión clave en la gaita y tambores"}], x => x.word);
+      addUnique(hangmanBank.ve.adultos, [{"cat": "Navidad", "word": "PONCHE", "hint": "Bebida navideña cremosa venezolana"}, {"cat": "Deportes", "word": "MAGALLANES", "hint": "Navegantes de Valencia en la LVBP"}, {"cat": "Cultura", "word": "CACHAPA", "hint": "Panqueca de maíz tierno con queso"}, {"cat": "Historia", "word": "MERIDA", "hint": "Ciudad andina con teleférico"}, {"cat": "Música", "word": "TAMBORA", "hint": "Percusión clave en la gaita y tambores"}], x => x.word);
+      addUnique(hangmanBank.intl.familiar, [{"cat": "Cultura", "word": "GALAXIA", "hint": "Conjunto de millones de estrellas"}, {"cat": "Historia", "word": "ROMA", "hint": "Capital de Italia"}, {"cat": "Deportes", "word": "MARATON", "hint": "Carrera de larga distancia (42 km)"}, {"cat": "Música", "word": "SINFONIA", "hint": "Obra extensa para orquesta"}, {"cat": "Navidad", "word": "VILLANCICO", "hint": "Canción popular navideña"}], x => x.word);
+      addUnique(hangmanBank.intl.adultos, [{"cat": "Cultura", "word": "GALAXIA", "hint": "Conjunto de millones de estrellas"}, {"cat": "Historia", "word": "ROMA", "hint": "Capital de Italia"}, {"cat": "Deportes", "word": "MARATON", "hint": "Carrera de larga distancia (42 km)"}, {"cat": "Música", "word": "SINFONIA", "hint": "Obra extensa para orquesta"}, {"cat": "Navidad", "word": "VILLANCICO", "hint": "Canción popular navideña"}], x => x.word);
+      addUnique(roscoBank.ve, [{"l": "K", "type": "Empieza por", "clue": "Nombre pemón del Salto Ángel: _____pakupai Vená.", "ans": "kere"}, {"l": "U", "type": "Empieza por", "clue": "Apellido del prócer zuliano Rafael _____.", "ans": "urdaneta"}, {"l": "X", "type": "Contiene la", "clue": "Instrumento de percusión con láminas de madera.", "ans": "xilofono"}], x => x.clue);
+      addUnique(roscoBank.intl, [{"l": "S", "type": "Empieza por", "clue": "Estrella central del sistema solar.", "ans": "sol"}, {"l": "V", "type": "Empieza por", "clue": "Ciudad italiana famosa por sus canales.", "ans": "venecia"}, {"l": "X", "type": "Contiene la", "clue": "Instrumento musical de percusión.", "ans": "xilofono"}], x => x.clue);
+      addUnique(sopaSets.ve, [["GUARICO", "MONAGAS", "ANZOATEGUI", "CARABOBO", "MIRANDA", "ARAGUA"], ["HALLACAS", "BOLLOS", "PERNIL", "ENSALADA", "DULCE", "LECHOZA"], ["PELOTA", "BATE", "GUANTE", "JONRON", "PITCHER", "CATCHER"]], x => x.join('|'));
+      addUnique(sopaSets.intl, [["MADRID", "BERLIN", "LISBOA", "ATENAS", "DUBLIN", "VIENA"], ["SATURNO", "URANO", "NEPTUNO", "VENUS", "MERCURIO", "PLUTON"], ["PIANO", "VIOLIN", "FLAUTA", "TROMPETA", "CHELO", "ARPA"]], x => x.join('|'));
+    })();
+
     loadExternalBanks();
 
 
@@ -2860,6 +2921,20 @@
 
     document.addEventListener('fullscreenchange', syncFullscreenButton);
     document.addEventListener('webkitfullscreenchange', syncFullscreenButton);
+
+
+    let lastTouchEndTime = 0;
+    document.addEventListener('touchend', (e) => {
+      const target = e.target;
+      if (target && (target.closest('#view-sopa') || target.closest('#mc-sopa-grid'))) {
+        if (e.touches && e.touches.length >= 2) return; // allow 2-finger pinch zoom
+        const now = Date.now();
+        if (now - lastTouchEndTime <= 320) {
+          e.preventDefault();
+        }
+        lastTouchEndTime = now;
+      }
+    }, { passive: false });
 
     // ---------- INIT ----------
     const params = new URLSearchParams(window.location.search);
