@@ -614,6 +614,11 @@
       </div>
 
       <div id="mc-feedback" class="text-center text-sm font-bold min-h-[22px] text-cyan-300"></div>
+      <div class="pt-2 border-t border-white/10">
+        <button type="button" onclick="mobileSendAction('NEXT_GAME')" class="w-full py-3 rounded-xl bg-yellow-400 hover:bg-yellow-300 text-slate-950 font-display font-bold text-base shadow-lg transition">
+          Siguiente Juego →
+        </button>
+      </div>
     </section>
 
   </main>
@@ -2285,6 +2290,8 @@
                 clearSopaSelection();
                 broadcastGameStateToMobile();
               } else if (msg.type === 'SOPANEXT' && activeGameMode === 'sopa') {
+                advanceTurn();
+              } else if (msg.type === 'NEXT_GAME') {
                 advanceTurn();
               } else if (msg.type === 'ANSWER' && activeGameMode === 'pasapalabra' && roscoIdx >= 0 && roscoState[roscoIdx]) {
                 const inp = document.getElementById('rosco-answer-input');
