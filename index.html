@@ -1317,7 +1317,7 @@
       usedTopics = [];
       sessionTopics.clear();
       try { localStorage.removeItem(USED_STORAGE_KEY); localStorage.removeItem(TOPIC_STORAGE_KEY); } catch (e) {}
-      resetQueues(); Object.keys(sessionUsed).forEach(k => sessionUsed[k].clear());
+      resetQueues(); Object.keys(sessionUsed).forEach(k => sessionUsed[k].clear()); window._roscoUsedAnswers = {};
       alert('✅ Historial de preguntas reiniciado. Todas las preguntas volverán a salir.');
     }
     const queues = {
@@ -2627,34 +2627,54 @@
     function initRosco() {
       const bucket = `rosco_${region}`;
       if (!usedHistory[bucket]) usedHistory[bucket] = [];
+      if (!window._roscoUsedAnswers) window._roscoUsedAnswers = {};
+      if (!window._roscoUsedAnswers[region]) window._roscoUsedAnswers[region] = new Set();
+      const usedAns = window._roscoUsedAnswers[region];
+
       const all = roscoBank[region].slice();
-      // Group by letter so each rosco has distinct letters with non-repeating clues (persisted in localStorage)
       const byLetter = {};
       all.forEach(item => {
         if (!byLetter[item.l]) byLetter[item.l] = [];
         byLetter[item.l].push(item);
       });
+
       const picked = [];
-      if (!window._roscoSessionUsed) window._roscoSessionUsed = new Set();
+      const pickedAnswers = new Set();
       const letterKeys = shuffle(Object.keys(byLetter));
+
       letterKeys.forEach(letter => {
         const candidates = byLetter[letter];
-        let unused = candidates.filter(c => !usedHistory[bucket].includes(c.clue) && !window._roscoSessionUsed.has(c.clue));
-        if (unused.length === 0) {
-          unused = candidates.filter(c => !window._roscoSessionUsed.has(c.clue));
+        // Prioridad 1: pista y respuesta nunca usadas ni en localStorage ni en esta partida
+        let pool = candidates.filter(c =>
+          !usedHistory[bucket].includes(c.clue) &&
+          !usedAns.has(normalize(c.ans)) &&
+          !pickedAnswers.has(normalize(c.ans))
+        );
+        // Prioridad 2: respuesta no usada en este rosco ni en el historial reciente
+        if (pool.length === 0) {
+          pool = candidates.filter(c =>
+            !pickedAnswers.has(normalize(c.ans)) &&
+            !usedHistory[bucket].slice(-25).includes(c.clue)
+          );
         }
-        if (unused.length === 0) {
-          usedHistory[bucket] = usedHistory[bucket].filter(clue => !candidates.some(c => c.clue === clue));
-          unused = candidates;
+        // Prioridad 3: cualquier pista distinta a la ya elegida en este rosco
+        if (pool.length === 0) {
+          pool = candidates.filter(c => !pickedAnswers.has(normalize(c.ans)));
         }
-        const poolNoConflict = unused.filter(c => !isItemTopicConflict(c));
-        const finalPool = poolNoConflict.length ? poolNoConflict : unused;
-        const chosen = finalPool[Math.floor(Math.random() * finalPool.length)];
+        if (pool.length === 0) pool = candidates;
+
+        const chosen = shuffle(pool)[0];
+        const normAns = normalize(chosen.ans);
+        pickedAnswers.add(normAns);
+        usedAns.add(normAns);
         usedHistory[bucket].push(chosen.clue);
-        window._roscoSessionUsed.add(chosen.clue);
+        if (usedHistory[bucket].length > 80) {
+          usedHistory[bucket] = usedHistory[bucket].slice(-80);
+        }
         markItemTopicsUsed(chosen);
         picked.push({ cat: chosen.cat || 'Rosco', ...chosen, status: 'pending' });
       });
+
       saveUsedHistory();
       const shuffledPicked = shuffle(picked);
       const turnOffset = (participants[currentIdx]?.turns || 0) % Math.max(1, shuffledPicked.length);
