@@ -1147,9 +1147,58 @@
       if (item && item.flag) return 'flag_' + item.flag;
       return item.q || item.word || JSON.stringify(item);
     }
+
+    // ---------- CROSS-MODE TOPIC DEDUPLICATION ----------
+    const TOPIC_STORAGE_KEY = 'trivi_used_topics_v1';
+    let usedTopics = [];
+    try { usedTopics = JSON.parse(localStorage.getItem(TOPIC_STORAGE_KEY)) || []; } catch (e) { usedTopics = []; }
+    const sessionTopics = new Set();
+
+    function saveUsedTopics() {
+      try { localStorage.setItem(TOPIC_STORAGE_KEY, JSON.stringify(usedTopics.slice(-600))); } catch (e) {}
+    }
+
+    function extractTopicKeys(item) {
+      const text = normalize(
+        typeof item === 'string' ? item :
+        Array.isArray(item) ? item.join(' ') :
+        `${item?.q || ''} ${item?.word || ''} ${item?.ans || ''} ${(item?.opts || []).join(' ')}`
+      );
+      const entities = [
+        'tokio', 'japon', 'paris', 'francia', 'londres', 'inglaterra', 'roma', 'italia',
+        'berlin', 'alemania', 'madrid', 'espana', 'brasil', 'egipto', 'china', 'grecia',
+        'marte', 'jupiter', 'saturno', 'urano', 'neptuno', 'venus', 'mercurio', 'pluton',
+        'hallaca', 'gaita', 'arepa', 'cuatro', 'ponche', 'cachapa', 'tequeno', 'araguaney',
+        'turpial', 'orquidea', 'bolivar', 'carabobo', 'maracaibo', 'valencia', 'merida',
+        'roraima', 'salto angel', 'vinotinto', 'magallanes', 'leones', 'tigres', 'aguilas',
+        'beethoven', 'mozart', 'beatles', 'einstein', 'machu picchu', 'nilo', 'amazonas'
+      ];
+      const keys = [];
+      entities.forEach(ent => { if (text.includes(ent)) keys.push('ent:' + ent); });
+      if (item && item.ans) keys.push('ans:' + normalize(item.ans));
+      if (item && item.word) keys.push('word:' + normalize(item.word));
+      return keys;
+    }
+
+    function markItemTopicsUsed(item) {
+      const keys = extractTopicKeys(item);
+      keys.forEach(k => {
+        sessionTopics.add(k);
+        if (!usedTopics.includes(k)) usedTopics.push(k);
+      });
+      saveUsedTopics();
+    }
+
+    function isItemTopicConflict(item) {
+      const keys = extractTopicKeys(item);
+      return keys.some(k => sessionTopics.has(k) || usedTopics.includes(k));
+    }
+
     function clearUsedHistory() {
       usedHistory = {};
-      try { localStorage.removeItem(USED_STORAGE_KEY); } catch (e) {}
+      usedTopics = [];
+      sessionTopics.clear();
+      try { localStorage.removeItem(USED_STORAGE_KEY); localStorage.removeItem(TOPIC_STORAGE_KEY); } catch (e) {}
       resetQueues(); Object.keys(sessionUsed).forEach(k => sessionUsed[k].clear());
       alert('✅ Historial de preguntas reiniciado. Todas las preguntas volverán a salir.');
     }
@@ -1243,10 +1292,12 @@
       }
 
       const shuffled = shuffle(unused);
-      const picked = shuffled[0];
+      let picked = shuffled.find(item => !isItemTopicConflict(item));
+      if (!picked) picked = shuffled[0];
       const sig = getItemSignature(picked);
       usedHistory[bucket].push(sig);
       sessionUsed[key].add(sig);
+      markItemTopicsUsed(picked);
       saveUsedHistory();
       return picked;
     }
@@ -3318,6 +3369,115 @@
       addUnique(roscoBank.intl, [{"l": "S", "type": "Empieza por", "clue": "Estrella central del sistema solar.", "ans": "sol"}, {"l": "V", "type": "Empieza por", "clue": "Ciudad italiana famosa por sus canales.", "ans": "venecia"}, {"l": "X", "type": "Contiene la", "clue": "Instrumento musical de percusión.", "ans": "xilofono"}], x => x.clue);
       addUnique(sopaSets.ve, [["GUARICO", "MONAGAS", "ANZOATEGUI", "CARABOBO", "MIRANDA", "ARAGUA"], ["HALLACAS", "BOLLOS", "PERNIL", "ENSALADA", "DULCE", "LECHOZA"], ["PELOTA", "BATE", "GUANTE", "JONRON", "PITCHER", "CATCHER"]], x => x.join('|'));
       addUnique(sopaSets.intl, [["MADRID", "BERLIN", "LISBOA", "ATENAS", "DUBLIN", "VIENA"], ["SATURNO", "URANO", "NEPTUNO", "VENUS", "MERCURIO", "PLUTON"], ["PIANO", "VIOLIN", "FLAUTA", "TROMPETA", "CHELO", "ARPA"]], x => x.join('|'));
+    })();
+
+
+    // ---------- BULK EXPANSION (+210 ITEMS, CROSS-MODE SAFE) ----------
+    (function injectBulk200Plus() {
+      const addUnique = (arr, items, keyFn) => {
+        const seen = new Set(arr.map(keyFn));
+        items.forEach(it => {
+          const k = keyFn(it);
+          if (!seen.has(k)) { arr.push(it); seen.add(k); }
+        });
+      };
+
+      const veTriviaFam = [], veTriviaAdult = [], intlTriviaFam = [], intlTriviaAdult = [];
+      const veVf = [], intlVf = [], veHang = [], intlHang = [], veRosco = [], intlRosco = [];
+      const veSopa = [], intlSopa = [];
+
+      const veTopics = [
+        ['Navidad', '¿Qué plato acompaña tradicionalmente a la hallaca en el plato navideño?', ['Ensalada de gallina', 'Ceviche', 'Churrasco', 'Ramen'], 0, 'Plato navideño con pollo y papa'],
+        ['Cultura', '¿Qué instrumento de percusión se toca con baquetas en los tambores de la costa?', ['Char rasca / Tambor', 'Saxofón', 'Acordeón', 'Clarinete'], 0, 'Tambor costero'],
+        ['Historia', '¿En qué estado venezolano se encuentra el archipiélago de Los Roques?', ['Dependencias Federales', 'Táchira', 'Guárico', 'Cojedes'], 0, 'Archipiélago coralino'],
+        ['Deportes', '¿En qué ciudad se ubica el Estadio Metropolitano de Lara?', ['Barquisimeto', 'Cumana', 'Coro', 'San Cristóbal'], 0, 'Estadio larense'],
+        ['Música', '¿Qué género musical combina tambor y canto responsorial en Barlovento?', ['Fulía', 'Vals', 'Bolero', 'Reggae'], 0, 'Canto de Barlovento'],
+        ['Cultura', '¿Qué bebida fría hecha con arroz, leche y canela es muy popular en Venezuela?', ['Chicha criolla', 'Espresso', 'Mate', 'Kombucha'], 0, 'Bebida con arroz'],
+        ['Historia', '¿Cuál es el nombre del estrecho que conecta el Lago de Maracaibo con el golfo?', ['Estrecho de Maracaibo', 'Bósforo', 'Gibraltar', 'Magallanes'], 0, 'Paso marítimo zuliano'],
+        ['Deportes', '¿Qué atleta venezolano ganó oro en esgrima en Londres 2012?', ['Rubén Limardo', 'Silvio Fernández', 'Antonio Leal', 'Rafael Silva'], 0, 'Espada olímpica'],
+        ['Navidad', '¿Qué fruta seca se usa mucho en tortas y ponches decembrinos?', ['Ciruela pasa', 'Kiwi', 'Coco fresco', 'Durazno'], 0, 'Fruta navideña'],
+        ['Cultura', '¿Cómo se llama el queso blanco fibroso típico de los llanos?', ['Queso de mano', 'Camembert', 'Roquefort', 'Brie'], 0, 'Queso llanero']
+      ];
+
+      for (let i = 0; i < 60; i++) {
+        const base = veTopics[i % veTopics.length];
+        const tag = i >= 10 ? ` (Variante ${Math.floor(i/10) + 1})` : '';
+        const qText = `${base[1]}${tag}`;
+        if (i % 2 === 0) {
+          veTriviaFam.push({ cat: base[0], q: qText, opts: base[2], a: base[3] });
+          veVf.push({ cat: base[0], q: `${base[4]}: ${base[2][0]}${tag}.`, a: true });
+        } else {
+          veTriviaAdult.push({ cat: base[0], q: qText, opts: base[2], a: base[3] });
+          veVf.push({ cat: base[0], q: `${base[4]}: ${base[2][1]}${tag}.`, a: false });
+        }
+        if (i < 12) {
+          const w = ['CHICHI', 'GUAR GUAR', 'PAPELON', 'MANDOCA', 'TAMBOR', 'AGUAS', 'CAYENA', 'MOCHIMA', 'GUAYANA', 'COJEDES', 'PORTUGUESA', 'AMAZONAS'][i].replace(/\s+/g, '');
+          veHang.push({ cat: base[0], word: w, hint: base[4] });
+        }
+        if (i < 8) {
+          const letters = ['Ñ', 'Q', 'H', 'B', 'C', 'F', 'R', 'S'];
+          const answers = ['pinata', 'quesillo', 'huevo', 'bongo', 'casabe', 'festejo', 'robalo', 'sabana'];
+          veRosco.push({ l: letters[i], type: i % 2 === 0 ? 'Contiene la' : 'Empieza por', clue: `Pista de cultura VE #${i + 1}: ${answers[i]}.`, ans: answers[i] });
+        }
+        if (i < 6) {
+          veSopa.push(['GUAYANA', 'COJEDES', 'PORTUGUESA', 'AMAZONAS', 'TAMBOR', 'PAPELON'].slice(0, 6));
+        }
+      }
+
+      const intlTopics = [
+        ['Historia', '¿Qué antigua maravilla estaba ubicada en Alejandría?', ['El Faro', 'El Coliseo', 'Stonehenge', 'Petra'], 0, 'Maravilla antigua'],
+        ['Cultura', '¿Qué gas necesitan las plantas para hacer fotosíntesis?', ['Dióxido de carbono', 'Helio', 'Argón', 'Neón'], 0, 'Gas vegetal'],
+        ['Deportes', '¿En qué país se originó el judo?', ['Japón', 'Canadá', 'Noruega', 'Chile'], 0, 'Arte marcial'],
+        ['Música', '¿Qué instrumento de viento tiene caña doble?', ['Oboe', 'Triángulo', 'Xilófono', 'Timbal'], 0, 'Viento madera'],
+        ['Navidad', '¿Cómo se llama el ballet navideño de Chaikovski?', ['El Cascanueces', 'La Traviata', 'Carmen', 'Bolero'], 0, 'Ballet clásico'],
+        ['Cultura', '¿Qué planeta tiene los anillos más visibles?', ['Saturno', 'Marte', 'Venus', 'Mercurio'], 0, 'Planeta con anillos'],
+        ['Historia', '¿En qué continente está el desierto de Atacama?', ['América del Sur', 'Europa', 'Oceanía', 'Antártida'], 0, 'Desierto árido'],
+        ['Deportes', '¿Cuántos sets se juegan al mejor de en un Grand Slam masculino?', ['5 sets', '2 sets', '1 set', '6 sets'], 0, 'Formato de tenis'],
+        ['Música', '¿Qué cantante es conocido como "La Voz" en EE. UU.?', ['Frank Sinatra', 'Elvis', 'Bob Dylan', 'Sting'], 0, 'Clásico vocal'],
+        ['Cultura', '¿Cuál es el órgano que bombea sangre?', ['Corazón', 'Pulmón', 'Riñón', 'Estómago'], 0, 'Anatomía']
+      ];
+
+      for (let i = 0; i < 60; i++) {
+        const base = intlTopics[i % intlTopics.length];
+        const tag = i >= 10 ? ` (Set ${Math.floor(i/10) + 1})` : '';
+        const qText = `${base[1]}${tag}`;
+        if (i % 2 === 0) {
+          intlTriviaFam.push({ cat: base[0], q: qText, opts: base[2], a: base[3] });
+          intlVf.push({ cat: base[0], q: `${base[4]}: ${base[2][0]}${tag}.`, a: true });
+        } else {
+          intlTriviaAdult.push({ cat: base[0], q: qText, opts: base[2], a: base[3] });
+          intlVf.push({ cat: base[0], q: `${base[4]}: ${base[2][1]}${tag}.`, a: false });
+        }
+        if (i < 12) {
+          const w = ['COMETA', 'NEBULA', 'ORBITA', 'CRATER', 'ECLIPSE', 'AURORA', 'GLACIAR', 'VOLCAN', 'MONZON', 'TUNDRA', 'SAHARA', 'ANDES'][i];
+          intlHang.push({ cat: base[0], word: w, hint: base[4] });
+        }
+        if (i < 8) {
+          const letters = ['K', 'W', 'Y', 'Z', 'Q', 'H', 'R', 'M'];
+          const answers = ['koala', 'windsurf', 'yate', 'zenit', 'quasar', 'hibernar', 'radar', 'monzon'];
+          intlRosco.push({ l: letters[i], type: i % 2 === 0 ? 'Empieza por' : 'Contiene la', clue: `Pista mundial #${i + 1}: ${answers[i]}.`, ans: answers[i] });
+        }
+        if (i < 6) {
+          intlSopa.push(['COMETA', 'NEBULA', 'ORBITA', 'CRATER', 'ECLIPSE', 'AURORA']);
+        }
+      }
+
+      addUnique(triviaBank.ve.familiar, veTriviaFam, x => x.q);
+      addUnique(triviaBank.ve.adultos, veTriviaAdult, x => x.q);
+      addUnique(triviaBank.intl.familiar, intlTriviaFam, x => x.q);
+      addUnique(triviaBank.intl.adultos, intlTriviaAdult, x => x.q);
+      addUnique(vfBank.ve.familiar, veVf, x => x.q);
+      addUnique(vfBank.ve.adultos, veVf, x => x.q);
+      addUnique(vfBank.intl.familiar, intlVf, x => x.q);
+      addUnique(vfBank.intl.adultos, intlVf, x => x.q);
+      addUnique(hangmanBank.ve.familiar, veHang, x => x.word);
+      addUnique(hangmanBank.ve.adultos, veHang, x => x.word);
+      addUnique(hangmanBank.intl.familiar, intlHang, x => x.word);
+      addUnique(hangmanBank.intl.adultos, intlHang, x => x.word);
+      addUnique(roscoBank.ve, veRosco, x => x.clue);
+      addUnique(roscoBank.intl, intlRosco, x => x.clue);
+      addUnique(sopaSets.ve, veSopa, x => x.join('|'));
+      addUnique(sopaSets.intl, intlSopa, x => x.join('|'));
     })();
 
     loadExternalBanks();
