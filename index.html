@@ -488,7 +488,7 @@
       <div class="flex flex-wrap items-center justify-between gap-3 mb-4">
         <div>
           <h2 class="text-2xl font-bold">🔤 El Rosco de Pasapalabra</h2>
-          <p class="text-xs text-slate-300">Mezcla de "Empieza por" y "Contiene la" • +15 pts por acierto</p>
+          <p class="text-xs text-slate-300">Mezcla de "Empieza por" y "Contiene la" • +10 pts por acierto</p>
         </div>
         <button onclick="openQRModal()" class="px-4 py-2 rounded-xl bg-blue-600 hover:bg-blue-500 text-white font-bold text-sm shadow-lg">📱 Jugar por QR</button>
       </div>
@@ -1615,7 +1615,15 @@
         { l: 'T', type: 'Empieza por', clue: 'Ave nacional de Venezuela de colores naranja y negro.', ans: 'turpial' },
         { l: 'V', type: 'Empieza por', clue: 'Ciudad capital del estado Carabobo.', ans: 'valencia' },
         { l: 'Y', type: 'Contiene la', clue: 'Árbol nacional de Venezuela de flores amarillas.', ans: 'araguaney' },
-        { l: 'Z', type: 'Empieza por', clue: 'Estado petrolero y cuna de la gaita.', ans: 'zulia' }
+        { l: 'Z', type: 'Empieza por', clue: 'Estado petrolero y cuna de la gaita.', ans: 'zulia' },
+        { l: 'A', type: 'Contiene la', clue: 'Hortaliza de tierra usada en sopas y hervidos criollos.', ans: 'auyama' },
+        { l: 'C', type: 'Contiene la', clue: 'Dulce de maíz tierno enrollado con queso de mano.', ans: 'cachapa' },
+        { l: 'E', type: 'Contiene la', clue: 'Ciudad andina famosa por su teleférico y nevadas.', ans: 'merida' },
+        { l: 'L', type: 'Contiene la', clue: 'Plato navideño de carnes y aceitunas en hoja de plátano.', ans: 'hallaca' },
+        { l: 'M', type: 'Contiene la', clue: 'Capital de Aragua conocida como la Ciudad Jardín.', ans: 'maracay' },
+        { l: 'O', type: 'Contiene la', clue: 'Río principal que atraviesa el sur y este de Venezuela.', ans: 'orinoco' },
+        { l: 'R', type: 'Contiene la', clue: 'Capital de Lara famosa por sus crepúsculos.', ans: 'barquisimeto' },
+        { l: 'S', type: 'Contiene la', clue: 'Postre criollo de leche, huevo y caramelo.', ans: 'quesillo' }
       ],
       intl: [
         { l: 'A', type: 'Empieza por', clue: 'Continente donde se encuentran Brasil y Venezuela.', ans: 'america' },
@@ -1631,7 +1639,14 @@
         { l: 'N', type: 'Empieza por', clue: 'Río más famoso de Egipto.', ans: 'nilo' },
         { l: 'O', type: 'Empieza por', clue: 'Gran masa de agua salada que cubre el planeta.', ans: 'oceano' },
         { l: 'P', type: 'Empieza por', clue: 'Capital de Francia.', ans: 'paris' },
-        { l: 'T', type: 'Empieza por', clue: 'Capital de Japón.', ans: 'tokio' }
+        { l: 'T', type: 'Empieza por', clue: 'Capital de Japón.', ans: 'tokio' },
+        { l: 'A', type: 'Contiene la', clue: 'Cordillera más larga de Sudamérica.', ans: 'andes' },
+        { l: 'E', type: 'Contiene la', clue: 'Capital de Alemania.', ans: 'berlin' },
+        { l: 'I', type: 'Contiene la', clue: 'Capital de España.', ans: 'madrid' },
+        { l: 'L', type: 'Contiene la', clue: 'Océano más grande del planeta.', ans: 'pacifico' },
+        { l: 'O', type: 'Contiene la', clue: 'Capital de Italia.', ans: 'roma' },
+        { l: 'R', type: 'Contiene la', clue: 'País de la samba y el Carnaval de Río.', ans: 'brasil' },
+        { l: 'S', type: 'Contiene la', clue: 'Continente donde se ubica Egipto.', ans: 'africa' }
       ]
     };
 
@@ -1940,7 +1955,7 @@
     function startSelectedMatch() {
       if (selectedGames.length === 0) selectedGames = ['trivia'];
       if (selectedCategories.length === 0) selectedCategories = catsByRegion[region].map(c => c.id);
-      participants.forEach(p => { p.score = 0; p.turns = 0; p.roundsWon = 0; p.hintsLeft = matchHintsLimit; p.activeQueue = []; p.currentMember = ''; if (!p.usedMembers) p.usedMembers = []; });
+      participants.forEach(p => { p.score = 0; p.turns = 0; p.roundsWon = 0; p.usedLongModes = []; p.hintsLeft = matchHintsLimit; p.activeQueue = []; p.currentMember = ''; if (!p.usedMembers) p.usedMembers = []; });
       currentIdx = 0;
       activeQrOwnerIdx = -1;
       resetHostPeerForTurn();
@@ -1956,7 +1971,7 @@
     }
 
     function restartMatch() {
-      participants.forEach(p => { p.score = 0; p.turns = 0; p.roundsWon = 0; p.hintsLeft = matchHintsLimit; p.activeQueue = []; p.currentMember = ''; if (!p.usedMembers) p.usedMembers = []; });
+      participants.forEach(p => { p.score = 0; p.turns = 0; p.roundsWon = 0; p.usedLongModes = []; p.hintsLeft = matchHintsLimit; p.activeQueue = []; p.currentMember = ''; if (!p.usedMembers) p.usedMembers = []; });
       currentIdx = 0;
       activeQrOwnerIdx = -1;
       resetHostPeerForTurn();
@@ -2198,7 +2213,7 @@
 
     function startNextGlobalRound() {
       document.getElementById('modal-round-summary').classList.add('hidden');
-      participants.forEach(p => { p.score = 0; p.turns = 0; p.activeQueue = []; p.currentMember = ''; });
+      participants.forEach(p => { p.score = 0; p.turns = 0; p.usedLongModes = []; p.activeQueue = []; p.currentMember = ''; });
       currentIdx = 0;
       if (isRuletaMode) spinRuleta();
       else { pendingGameMode = activeGameMode; showPauseScreen(); }
@@ -2221,6 +2236,35 @@
       playTone(660, 0.25); setTimeout(() => playTone(880, 0.35), 220);
     }
 
+    function pickFairGameMode(modes) {
+      const cp = participants[currentIdx] || {};
+      if (!cp.usedLongModes) cp.usedLongModes = [];
+      const longModes = ['pasapalabra', 'sopa', 'ahorcado'];
+      const shortModes = modes.filter(m => !longModes.includes(m));
+      const availableLongs = modes.filter(m => longModes.includes(m) && !cp.usedLongModes.includes(m));
+
+      let candidates = modes.slice();
+      if (availableLongs.length === 0 && shortModes.length > 0) {
+        candidates = shortModes.slice();
+      } else {
+        const weighted = [];
+        modes.forEach(m => {
+          if (longModes.includes(m)) {
+            if (!cp.usedLongModes.includes(m)) weighted.push(m);
+          } else {
+            weighted.push(m, m, m);
+          }
+        });
+        if (weighted.length > 0) candidates = weighted;
+      }
+
+      const filtered = candidates.filter(m => m !== activeGameMode);
+      const pool = filtered.length > 0 ? filtered : candidates;
+      const pick = pool[Math.floor(Math.random() * pool.length)];
+      if (longModes.includes(pick)) cp.usedLongModes.push(pick);
+      return pick;
+    }
+
     function spinRuleta() {
       const modes = selectedGames.length ? selectedGames : ['trivia'];
       const modal = document.getElementById('modal-ruleta');
@@ -2229,18 +2273,14 @@
       modal.classList.remove('hidden');
       let ticks = 0;
       const iv = setInterval(() => {
-        const weightedModes = [];
-        modes.forEach(m => {
-          const weight = (m === 'sopa') ? 1 : 4; // Sopa aparece mucho menos seguido
-          for (let w = 0; w < weight; w++) weightedModes.push(m);
-        });
-        const pick = weightedModes[Math.floor(Math.random() * weightedModes.length)];
+        const pick = modes[Math.floor(Math.random() * modes.length)];
         disp.innerText = modeLabels[pick];
         playTone(300 + ticks * 30, 0.06);
         ticks++;
         if (ticks >= 12) {
           clearInterval(iv);
-          pendingGameMode = pick;
+          pendingGameMode = pickFairGameMode(modes);
+          disp.innerText = modeLabels[pendingGameMode];
           setTimeout(() => {
             modal.classList.add('hidden');
             const cp = participants[currentIdx];
@@ -2579,7 +2619,7 @@
       const c = roscoState.filter(x => x.status === 'correct').length;
       const w = roscoState.filter(x => x.status === 'wrong').length;
       const p = roscoState.filter(x => x.status === 'pending' || x.status === 'pass').length;
-      const subText = `Llevas ${c} aciertos (${c * 15} pts) y te quedan ${p} pasapalabras. ¿Quieren reintentarlas o cerrar el turno con estos puntos?`;
+      const subText = `Llevas ${c} aciertos (${c * 10} pts) y te quedan ${p} pasapalabras. ¿Quieren reintentarlas o cerrar el turno con estos puntos?`;
       document.getElementById('rd-correct').innerText = c;
       document.getElementById('rd-wrong').innerText = w;
       document.getElementById('rd-pass').innerText = p;
@@ -2596,7 +2636,7 @@
       document.getElementById('rosco-complete-player').innerText = participants[currentIdx].name;
       document.getElementById('rc-correct').innerText = correctCount;
       document.getElementById('rc-wrong').innerText = wrongCount;
-      document.getElementById('rc-pts').innerText = correctCount * 15;
+      document.getElementById('rc-pts').innerText = correctCount * 10;
       document.getElementById('modal-rosco-complete').classList.remove('hidden');
 
       playTone(523, 0.15);
@@ -2646,7 +2686,7 @@
     function checkRoscoAnswer() {
       const val = normalize(document.getElementById('rosco-answer-input').value); if (!val) return;
       const cur = roscoState[roscoIdx];
-      if (val === normalize(cur.ans)) { cur.status = 'correct'; participants[currentIdx].score += 15; document.getElementById('rosco-feedback').innerHTML = `<span class="text-green-400">¡Correcto! +15 pts 🎉</span>`; playTone(680, 0.2); }
+      if (val === normalize(cur.ans)) { cur.status = 'correct'; participants[currentIdx].score += 10; document.getElementById('rosco-feedback').innerHTML = `<span class="text-green-400">¡Correcto! +10 pts 🎉</span>`; playTone(680, 0.2); }
       else { cur.status = 'wrong'; turnMistakes.pasapalabra.push({ letter: cur.l, clue: cur.clue, answer: cur.ans.toUpperCase() }); document.getElementById('rosco-feedback').innerHTML = `<span class="text-red-400">Era: ${cur.ans.toUpperCase()}</span>`; playTone(210, 0.25, 'sawtooth'); }
       advanceRosco();
     }
@@ -3194,10 +3234,10 @@
       renderHangman();
       broadcastGameStateToMobile();
       if (hmWord.split('').every(ch => hmGuessed.includes(ch))) {
-        stopTimer(); participants[currentIdx].score += 15;
+        stopTimer(); participants[currentIdx].score += 10;
         document.getElementById('hangman-keyboard').querySelectorAll('button').forEach(b => b.disabled = true);
-        document.getElementById('hangman-feedback').innerHTML = `<span class="text-green-400">¡Ganaste! +15 pts 🎉</span>`;
-        showAnswerFullscreenAnim(true, `¡Adivinaste ${hmWord}! +15 pts`);
+        document.getElementById('hangman-feedback').innerHTML = `<span class="text-green-400">¡Ganaste! +10 pts 🎉</span>`;
+        showAnswerFullscreenAnim(true, `¡Adivinaste ${hmWord}! +10 pts`);
         triggerTurnEndAnimation('¡Juego terminado! Palabra resuelta 🎉');
         clearTimeout(window._autoAdvanceTimeout); window._autoAdvanceTimeout = setTimeout(() => advanceTurn(), 1700);
       } else if (hmWrong >= 6) {
