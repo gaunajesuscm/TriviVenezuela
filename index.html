@@ -624,10 +624,11 @@
 
       <!-- Rosco controls -->
       <div id="mc-rosco-box" class="hidden space-y-2.5">
+        <div id="mc-rosco-dots" class="flex flex-wrap justify-center gap-1 pb-1"></div>
         <input id="mc-rosco-input" type="text" placeholder="Escribe la respuesta del rosco..." class="w-full px-4 py-3 rounded-xl bg-slate-900 border border-white/20 text-white text-center font-semibold" onkeypress="if(event.key==='Enter') mobileSendRoscoAnswer()" />
         <div class="grid grid-cols-2 gap-2">
           <button onclick="mobileSendRoscoAnswer()" class="py-3 rounded-xl bg-green-600 hover:bg-green-500 font-bold text-sm">✓ Responder</button>
-          <button onclick="mobileSendAction('ROSCOPASS')" class="py-3 rounded-xl bg-orange-500 hover:bg-orange-400 font-bold text-sm">↻ Pasapalabra</button>
+          <button onclick="mobileSendAction('PASS')" class="py-3 rounded-xl bg-orange-500 hover:bg-orange-400 font-bold text-sm">↻ Pasapalabra</button>
         </div>
       </div>
 
@@ -679,6 +680,23 @@
           <div id="mc-aa-icon" class="text-7xl animate-bounce">🎉</div>
           <h3 id="mc-aa-title" class="text-3xl font-display font-bold text-green-400">¡CORRECTO!</h3>
           <p id="mc-aa-sub" class="text-sm text-slate-200 font-semibold"></p>
+        </div>
+      </div>
+
+      <!-- Rosco retry/finish decision overlay on mobile -->
+      <div id="mc-rosco-decision-overlay" class="hidden fixed inset-0 z-50 bg-slate-950/95 backdrop-blur-md flex items-center justify-center p-6">
+        <div class="glass rounded-3xl max-w-sm w-full p-7 text-center border-2 border-orange-400 space-y-4 animate-pop-timeout">
+          <div class="text-5xl">🔄🔤</div>
+          <h3 class="text-2xl font-display font-bold text-orange-400">¡Vuelta Completada!</h3>
+          <p id="mc-rd-sub" class="text-xs text-slate-200"></p>
+          <div class="space-y-2 pt-1">
+            <button onclick="mobileSendAction('ROSCO_RETRY')" class="w-full py-3.5 rounded-2xl bg-gradient-to-r from-orange-500 to-yellow-400 text-slate-950 font-display text-base font-bold shadow-lg">
+              ↻ Reintentar Pasapalabras
+            </button>
+            <button onclick="mobileSendAction('ROSCO_FINISH')" class="w-full py-3 rounded-xl bg-white/10 hover:bg-white/20 text-white font-bold text-sm">
+              ✓ Quedarme con estos puntos
+            </button>
+          </div>
         </div>
       </div>
 
@@ -2493,6 +2511,7 @@
 
     function retryPassedRoscoLetters() {
       document.getElementById('modal-rosco-decision').classList.add('hidden');
+      if (hostConn && hostConn.open) hostConn.send({ type: 'HIDE_ROSCO_DECISION' });
       const firstPending = roscoState.findIndex(x => x.status === 'pending' || x.status === 'pass');
       if (firstPending >= 0) {
         roscoIdx = firstPending;
@@ -2510,6 +2529,7 @@
 
     function finishRoscoWithProportionalPoints() {
       document.getElementById('modal-rosco-decision').classList.add('hidden');
+      if (hostConn && hostConn.open) hostConn.send({ type: 'HIDE_ROSCO_DECISION' });
       stopTimer();
       roscoIdx = -1;
       renderRosco();
@@ -2521,12 +2541,15 @@
       const c = roscoState.filter(x => x.status === 'correct').length;
       const w = roscoState.filter(x => x.status === 'wrong').length;
       const p = roscoState.filter(x => x.status === 'pending' || x.status === 'pass').length;
+      const subText = `Llevas ${c} aciertos (${c * 15} pts) y te quedan ${p} pasapalabras. ¿Quieren reintentarlas o cerrar el turno con estos puntos?`;
       document.getElementById('rd-correct').innerText = c;
       document.getElementById('rd-wrong').innerText = w;
       document.getElementById('rd-pass').innerText = p;
-      document.getElementById('rosco-decision-subtitle').innerText =
-        `Llevas ${c} aciertos (${c * 15} pts) y te quedan ${p} pasapalabras. ¿Quieren reintentarlas o cerrar el turno con estos puntos?`;
+      document.getElementById('rosco-decision-subtitle').innerText = subText;
       document.getElementById('modal-rosco-decision').classList.remove('hidden');
+      if (hostConn && hostConn.open) {
+        hostConn.send({ type: 'ROSCO_DECISION', sub: subText });
+      }
     }
 
     function celebrateRoscoComplete() {
@@ -2547,6 +2570,11 @@
         setTimeout(() => confetti({ particleCount: 80, angle: 60, spread: 60, origin: { x: 0 } }), 250);
         setTimeout(() => confetti({ particleCount: 80, angle: 120, spread: 60, origin: { x: 1 } }), 400);
       }
+      clearTimeout(window._roscoAutoNext);
+      window._roscoAutoNext = setTimeout(() => {
+        const m = document.getElementById('modal-rosco-complete');
+        if (m && !m.classList.contains('hidden')) closeRoscoCompleteAndNext();
+      }, 2800);
     }
 
     function advanceRosco() {
@@ -2764,6 +2792,12 @@
               } else if (msg.type === 'PASS' && activeGameMode === 'pasapalabra' && roscoIdx >= 0) {
                 passRoscoLetter();
                 broadcastGameStateToMobile();
+              } else if (msg.type === 'ROSCO_RETRY' && activeGameMode === 'pasapalabra') {
+                retryPassedRoscoLetters();
+                broadcastGameStateToMobile();
+              } else if (msg.type === 'ROSCO_FINISH' && activeGameMode === 'pasapalabra') {
+                finishRoscoWithProportionalPoints();
+                broadcastGameStateToMobile();
               } else if (msg.type === 'REVEAL' && activeGameMode === 'pasapalabra' && roscoIdx >= 0) {
                 revealRoscoAnswer();
                 broadcastGameStateToMobile();
@@ -2864,6 +2898,19 @@
               if (ov) ov.classList.add('hidden');
               return;
             }
+            if (msg && msg.type === 'ROSCO_DECISION') {
+              const ov = document.getElementById('mc-rosco-decision-overlay');
+              if (ov) {
+                document.getElementById('mc-rd-sub').innerText = msg.sub || '';
+                ov.classList.remove('hidden');
+              }
+              return;
+            }
+            if (msg && msg.type === 'HIDE_ROSCO_DECISION') {
+              const ov = document.getElementById('mc-rosco-decision-overlay');
+              if (ov) ov.classList.add('hidden');
+              return;
+            }
             if (msg && msg.type === 'ANSWERS_SUMMARY') {
               const ov = document.getElementById('mc-answers-overlay');
               if (ov) {
@@ -2950,6 +2997,19 @@
         document.getElementById('mc-vf-box').classList.remove('hidden');
       } else if (snap.mode === 'pasapalabra') {
         document.getElementById('mc-rosco-box').classList.remove('hidden');
+        const dotsEl = document.getElementById('mc-rosco-dots');
+        const rList = snap.roscoState || mRemoteState || [];
+        const rIdx = (typeof snap.roscoIdx === 'number') ? snap.roscoIdx : mIdx;
+        if (dotsEl && rList.length) {
+          dotsEl.innerHTML = rList.map((it, i) => {
+            const bg = i === rIdx ? 'bg-yellow-400 text-slate-950 scale-110'
+              : it.status === 'correct' ? 'bg-green-600 text-white'
+              : it.status === 'wrong' ? 'bg-red-600 text-white'
+              : it.status === 'pass' ? 'bg-orange-500 text-white'
+              : 'bg-blue-700 text-white';
+            return `<span class="w-6 h-6 rounded-full text-[10px] font-bold flex items-center justify-center ${bg}">${it.l}</span>`;
+          }).join('');
+        }
       } else if (snap.mode === 'ahorcado') {
         const box = document.getElementById('mc-hangman-box');
         box.classList.remove('hidden');
