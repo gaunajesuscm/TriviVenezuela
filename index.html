@@ -1942,6 +1942,8 @@
       if (selectedCategories.length === 0) selectedCategories = catsByRegion[region].map(c => c.id);
       participants.forEach(p => { p.score = 0; p.turns = 0; p.roundsWon = 0; p.hintsLeft = matchHintsLimit; p.activeQueue = []; p.currentMember = ''; if (!p.usedMembers) p.usedMembers = []; });
       currentIdx = 0;
+      activeQrOwnerIdx = -1;
+      resetHostPeerForTurn();
       resetQueues();
       if (selectedGames.length > 1) {
         isRuletaMode = true;
@@ -1956,6 +1958,8 @@
     function restartMatch() {
       participants.forEach(p => { p.score = 0; p.turns = 0; p.roundsWon = 0; p.hintsLeft = matchHintsLimit; p.activeQueue = []; p.currentMember = ''; if (!p.usedMembers) p.usedMembers = []; });
       currentIdx = 0;
+      activeQrOwnerIdx = -1;
+      resetHostPeerForTurn();
       resetQueues();
       if (isRuletaMode) spinRuleta();
       else showPauseScreen();
@@ -1991,7 +1995,10 @@
       document.getElementById('active-turn-bar').classList.add('hidden');
       const p = participants[currentIdx];
       turnQRModeActive = false;
-      resetHostPeerForTurn();
+      if (activeQrOwnerIdx !== -1 && activeQrOwnerIdx !== currentIdx) {
+        resetHostPeerForTurn();
+        activeQrOwnerIdx = -1;
+      }
       lastQrTeamIdx = currentIdx;
       if (playMode === 'equipo' && (!p.activeQueue || p.activeQueue.length === 0 || p.turns === 0)) {
         prepareTeamQueue(p);
@@ -2055,7 +2062,9 @@
     function beginCurrentTurnWithQR() {
       turnQRModeActive = true;
       matchInputMode = 'qr';
-      autoQRForTurn = true;
+      const alreadyConnectedSameOwner = (activeQrOwnerIdx === currentIdx && hostRoomId && hostConn && hostConn.open);
+      autoQRForTurn = !alreadyConnectedSameOwner;
+      activeQrOwnerIdx = currentIdx;
       beginCurrentTurn();
     }
 
@@ -2304,6 +2313,12 @@
         autoQRForTurn = false;
         _launchModeNow(mode);
         setTimeout(() => openQRModal(false), 120);
+        return;
+      }
+      if (turnQRModeActive && activeQrOwnerIdx === currentIdx && hostConn && hostConn.open) {
+        showModeIntroSplash(mode, () => {
+          _launchModeNow(mode);
+        });
         return;
       }
       showModeIntroSplash(mode, () => {
@@ -2648,6 +2663,7 @@
     let turnQRModeActive = false;
     let matchInputMode = null; // 'qr' | 'screen' | null
     let lastQrTeamIdx = -1;
+    let activeQrOwnerIdx = -1;
     let waitingMobileReady = false;
 
     function buildCurrentGameSnapshot() {
@@ -2729,9 +2745,10 @@
     }
 
     function openQRModal(forceNewRoom) {
-      if (forceNewRoom || !hostRoomId) {
+      if (forceNewRoom || !hostRoomId || (activeQrOwnerIdx !== -1 && activeQrOwnerIdx !== currentIdx)) {
         resetHostPeerForTurn();
       }
+      activeQrOwnerIdx = currentIdx;
       // Pause timer while player scans and gets ready on mobile
       if (timerInterval && !isGamePaused) {
         waitingMobileReady = true;
