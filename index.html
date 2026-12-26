@@ -598,9 +598,41 @@
         <div class="flex justify-center overflow-x-auto pb-1">
           <div id="mc-sopa-grid" class="grid grid-cols-12 gap-1 bg-slate-950/90 p-2 rounded-xl border border-white/15"></div>
         </div>
-        <div class="grid grid-cols-2 gap-2">
-          <button onclick="mobileClearSopa()" class="py-3 rounded-xl bg-white/10 hover:bg-white/20 text-white font-bold text-sm">Limpiar</button>
-          <button onclick="mobileSendAction('SOPANEXT')" class="py-3 rounded-xl bg-yellow-400 text-slate-950 font-bold text-sm">Terminar turno →</button>
+        <div class="grid grid-cols-1 gap-2">
+          <button onclick="mobileClearSopa()" class="py-3 rounded-xl bg-white/10 hover:bg-white/20 text-white font-bold text-sm">Limpiar selección</button>
+          <div class="py-2.5 rounded-xl bg-slate-900/80 border border-white/10 text-slate-400 text-xs font-bold">🔒 Terminar turno solo desde la computadora</div>
+        </div>
+      </div>
+
+      <!-- Turn intro / countdown animation on mobile -->
+      <div id="mc-prep-overlay" class="hidden fixed inset-0 z-50 bg-slate-950/95 backdrop-blur-md flex items-center justify-center p-6">
+        <div class="glass rounded-3xl max-w-sm w-full p-7 text-center border-2 border-yellow-400 space-y-4 animate-pop-timeout">
+          <div class="text-5xl">🎯</div>
+          <div id="mc-prep-badge" class="text-xs uppercase tracking-widest text-yellow-300 font-bold"></div>
+          <h3 id="mc-prep-title" class="text-2xl font-display font-bold text-white"></h3>
+          <p id="mc-prep-sub" class="text-sm text-cyan-300 font-bold"></p>
+          <p class="text-xs text-slate-300">¿Preparados? Espera el QR de tu turno o pulsa comenzar.</p>
+          <button id="mc-prep-btn" onclick="mobileConfirmReadyStart()" class="w-full py-4 rounded-2xl bg-gradient-to-r from-green-500 to-emerald-600 text-white font-display text-xl font-bold shadow-lg">
+            ▶ ¡Listos, Comenzar!
+          </button>
+        </div>
+      </div>
+
+      <!-- Timeout animation on mobile -->
+      <div id="mc-timeout-overlay" class="hidden fixed inset-0 z-50 bg-black/90 backdrop-blur-md flex items-center justify-center p-6">
+        <div class="glass rounded-3xl max-w-sm w-full p-7 text-center border-2 border-red-500 space-y-4 animate-shake">
+          <div class="text-6xl animate-bounce">⏰</div>
+          <h3 class="text-3xl font-display font-bold text-red-400">¡Tiempo Agotado!</h3>
+          <p id="mc-timeout-detail" class="text-sm text-slate-200"></p>
+        </div>
+      </div>
+
+      <!-- Answers summary on mobile -->
+      <div id="mc-answers-overlay" class="hidden fixed inset-0 z-50 bg-slate-950/95 backdrop-blur-md flex items-center justify-center p-6">
+        <div class="glass rounded-3xl max-w-sm w-full p-6 text-center border-2 border-cyan-400 space-y-3 animate-pop-timeout">
+          <div class="text-4xl">📋✅</div>
+          <h3 class="text-xl font-display font-bold text-cyan-300">Respuestas Correctas</h3>
+          <div id="mc-answers-list" class="space-y-1.5 text-left text-xs max-h-60 overflow-y-auto"></div>
         </div>
       </div>
 
@@ -618,9 +650,9 @@
 
       <div id="mc-feedback" class="text-center text-sm font-bold min-h-[22px] text-cyan-300"></div>
       <div class="pt-2 border-t border-white/10">
-        <button type="button" onclick="mobileSendAction('NEXT_GAME')" class="w-full py-3 rounded-xl bg-yellow-400 hover:bg-yellow-300 text-slate-950 font-display font-bold text-base shadow-lg transition">
-          Siguiente Juego →
-        </button>
+        <div class="w-full py-3 rounded-xl bg-slate-900/80 border border-white/10 text-slate-400 font-bold text-xs text-center">
+          🔒 Control de fin de juego bloqueado (solo en computadora)
+        </div>
       </div>
     </section>
 
@@ -682,6 +714,19 @@
       </div>
       <button onclick="closeRoscoCompleteAndNext()" class="w-full py-3.5 rounded-2xl bg-gradient-to-r from-yellow-400 to-orange-500 text-slate-950 font-display text-lg font-bold shadow-lg hover:scale-[1.02] transition">
         Siguiente Turno →
+      </button>
+    </div>
+  </div>
+
+  <!-- TURN MISTAKES / CORRECT ANSWERS MODAL -->
+  <div id="modal-turn-answers" class="hidden fixed inset-0 bg-black/85 backdrop-blur-md z-50 flex items-center justify-center p-4">
+    <div class="glass rounded-3xl max-w-lg w-full p-7 text-center border-2 border-cyan-400 shadow-2xl space-y-4 animate-pop-timeout">
+      <div class="text-5xl">📋✅</div>
+      <h2 class="text-2xl sm:text-3xl font-display font-bold text-cyan-300">Respuestas Correctas del Turno</h2>
+      <p id="ta-subtitle" class="text-xs text-slate-300"></p>
+      <div id="ta-list" class="space-y-2 text-left max-h-64 overflow-y-auto pr-1"></div>
+      <button onclick="closeTurnAnswersAndProceed()" class="w-full py-3.5 rounded-2xl bg-gradient-to-r from-yellow-400 to-orange-500 text-slate-950 font-display text-lg font-bold shadow-lg transition">
+        Continuar →
       </button>
     </div>
   </div>
@@ -836,6 +881,9 @@
             </button>
           `;
         }
+      }
+      if (hostConn && hostConn.open) {
+        hostConn.send({ type: 'TIMEOUT_ANIM', detail: detailMsg || 'Se acabó el reloj.' });
       }
       if (modal) {
         modal.classList.remove('hidden');
@@ -1663,11 +1711,9 @@
       hideAll();
       document.getElementById('active-turn-bar').classList.add('hidden');
       const p = participants[currentIdx];
-      if (lastQrTeamIdx !== currentIdx) {
-        turnQRModeActive = false;
-        resetHostPeerForTurn();
-        lastQrTeamIdx = currentIdx;
-      }
+      turnQRModeActive = false;
+      resetHostPeerForTurn();
+      lastQrTeamIdx = currentIdx;
       if (playMode === 'equipo' && (!p.activeQueue || p.activeQueue.length === 0 || p.turns === 0)) {
         prepareTeamQueue(p);
       }
@@ -1695,6 +1741,14 @@
         document.getElementById('pause-game-label').innerText = `Próximo reto: ${modeLabels[pendingGameMode]}`;
       }
       document.getElementById('view-pause').classList.remove('hidden');
+      if (hostConn && hostConn.open) {
+        hostConn.send({
+          type: 'TURN_PREP',
+          badge: document.getElementById('pause-round-badge').innerText,
+          title: p.name,
+          subtitle: p.currentMember ? `Integrante: ${p.currentMember}` : ''
+        });
+      }
     }
 
     function syncTeamMemberForTurn(p) {
@@ -1719,8 +1773,53 @@
       beginCurrentTurn();
     }
 
+    let pendingAdvanceAfterAnswers = false;
+
+    function hasAnyTurnMistakes() {
+      return (turnMistakes.pasapalabra.length > 0) || (turnMistakes.ahorcado.length > 0) || (turnMistakes.sopa.length > 0);
+    }
+
+    function showTurnMistakesModal() {
+      const modal = document.getElementById('modal-turn-answers');
+      const list = document.getElementById('ta-list');
+      const sub = document.getElementById('ta-subtitle');
+      const items = [];
+
+      turnMistakes.pasapalabra.forEach(m => {
+        items.push(`<div class="p-2.5 rounded-xl bg-slate-900/80 border border-white/10 text-xs"><strong class="text-yellow-300">Letra ${m.letter}:</strong> ${m.answer} <span class="text-slate-400">(${m.clue})</span></div>`);
+      });
+      turnMistakes.ahorcado.forEach(m => {
+        items.push(`<div class="p-2.5 rounded-xl bg-slate-900/80 border border-white/10 text-xs"><strong class="text-purple-300">Ahorcado:</strong> ${m.word}</div>`);
+      });
+      turnMistakes.sopa.forEach(w => {
+        items.push(`<div class="p-2.5 rounded-xl bg-slate-900/80 border border-white/10 text-xs"><strong class="text-emerald-300">Sopa pendiente:</strong> ${w}</div>`);
+      });
+
+      if (sub) sub.innerText = `Revisemos las respuestas de ${getActiveMemberLabel(participants[currentIdx])}`;
+      if (list) list.innerHTML = items.join('');
+      if (modal) modal.classList.remove('hidden');
+
+      if (hostConn && hostConn.open) {
+        hostConn.send({ type: 'ANSWERS_SUMMARY', items });
+      }
+    }
+
+    function closeTurnAnswersAndProceed() {
+      const modal = document.getElementById('modal-turn-answers');
+      if (modal) modal.classList.add('hidden');
+      if (hostConn && hostConn.open) hostConn.send({ type: 'HIDE_ANSWERS' });
+      pendingAdvanceAfterAnswers = false;
+      advanceTurn();
+    }
+
     function advanceTurn() {
       stopTimer();
+      if (!pendingAdvanceAfterAnswers && hasAnyTurnMistakes()) {
+        pendingAdvanceAfterAnswers = true;
+        showTurnMistakesModal();
+        return;
+      }
+      pendingAdvanceAfterAnswers = false;
       // Check if all participants finished this full round
       const allDone = participants.every(p => p.turns >= totalRoundsPerPlayer);
       if (allDone) {
@@ -1851,6 +1950,7 @@
 
     function launchMode(mode) {
       hideAll();
+      turnMistakes = { pasapalabra: [], ahorcado: [], sopa: [] };
       if (mode === 'trivia') { updateTurnBar('Trivia Clásica'); initTrivia(); document.getElementById('view-trivia').classList.remove('hidden'); }
       if (mode === 'vf') { updateTurnBar('Verdadero / Falso'); initVF(); document.getElementById('view-vf').classList.remove('hidden'); }
       if (mode === 'pasapalabra') { updateTurnBar('Pasapalabra'); initRosco(); document.getElementById('view-pasapalabra').classList.remove('hidden'); }
@@ -2141,7 +2241,7 @@
       const val = normalize(document.getElementById('rosco-answer-input').value); if (!val) return;
       const cur = roscoState[roscoIdx];
       if (val === normalize(cur.ans)) { cur.status = 'correct'; participants[currentIdx].score += 15; document.getElementById('rosco-feedback').innerHTML = `<span class="text-green-400">¡Correcto! +15 pts 🎉</span>`; playTone(680, 0.2); }
-      else { cur.status = 'wrong'; document.getElementById('rosco-feedback').innerHTML = `<span class="text-red-400">Era: ${cur.ans.toUpperCase()}</span>`; playTone(210, 0.25, 'sawtooth'); }
+      else { cur.status = 'wrong'; turnMistakes.pasapalabra.push({ letter: cur.l, clue: cur.clue, answer: cur.ans.toUpperCase() }); document.getElementById('rosco-feedback').innerHTML = `<span class="text-red-400">Era: ${cur.ans.toUpperCase()}</span>`; playTone(210, 0.25, 'sawtooth'); }
       advanceRosco();
     }
     function passRoscoLetter() { roscoState[roscoIdx].status = 'pass'; document.getElementById('rosco-feedback').innerHTML = `<span class="text-orange-400">Pasapalabra ↻</span>`; advanceRosco(); }
@@ -2367,6 +2467,38 @@
             if (gate) gate.classList.remove('hidden');
           });
           mobileConn.on('data', (msg) => {
+            if (msg && msg.type === 'TURN_PREP') {
+              const ov = document.getElementById('mc-prep-overlay');
+              if (ov) {
+                document.getElementById('mc-prep-badge').innerText = msg.badge || '';
+                document.getElementById('mc-prep-title').innerText = `Turno de: ${msg.title || ''}`;
+                document.getElementById('mc-prep-sub').innerText = msg.subtitle || '';
+                ov.classList.remove('hidden');
+              }
+              return;
+            }
+            if (msg && msg.type === 'TIMEOUT_ANIM') {
+              const ov = document.getElementById('mc-timeout-overlay');
+              if (ov) {
+                document.getElementById('mc-timeout-detail').innerText = msg.detail || 'Se acabó el tiempo.';
+                ov.classList.remove('hidden');
+                setTimeout(() => ov.classList.add('hidden'), 3200);
+              }
+              return;
+            }
+            if (msg && msg.type === 'ANSWERS_SUMMARY') {
+              const ov = document.getElementById('mc-answers-overlay');
+              if (ov) {
+                document.getElementById('mc-answers-list').innerHTML = (msg.items || []).map(x => `<div class="p-2 rounded-lg bg-slate-900/90 border border-white/10">${x}</div>`).join('');
+                ov.classList.remove('hidden');
+              }
+              return;
+            }
+            if (msg && msg.type === 'HIDE_ANSWERS') {
+              const ov = document.getElementById('mc-answers-overlay');
+              if (ov) ov.classList.add('hidden');
+              return;
+            }
             if (msg && msg.type === 'TURN_END_ANIM') {
               const fb = document.getElementById('mc-feedback');
               if (fb) {
@@ -2568,7 +2700,7 @@
     function guessLetter(l) {
       const btn = document.getElementById(`hm-btn-${l}`); if (btn) btn.disabled = true;
       if (hmWord.includes(l)) { hmGuessed.push(l); if (btn) btn.classList.add('bg-green-600'); playTone(600, 0.12); }
-      else { hmWrong++; if (btn) btn.classList.add('bg-red-600/60'); document.getElementById('hangman-wrong').innerText = hmWrong; if (hmWrong <= 6) document.getElementById(`hm-${hmWrong}`).classList.remove('hidden'); playTone(220, 0.18, 'sawtooth'); }
+      else { hmWrong++; if (!turnMistakes.ahorcado.some(x => x.word === hmWord)) turnMistakes.ahorcado.push({ word: hmWord, letter: l }); if (btn) btn.classList.add('bg-red-600/60'); document.getElementById('hangman-wrong').innerText = hmWrong; if (hmWrong <= 6) document.getElementById(`hm-${hmWrong}`).classList.remove('hidden'); playTone(220, 0.18, 'sawtooth'); }
       renderHangman();
       broadcastGameStateToMobile();
       if (hmWord.split('').every(ch => hmGuessed.includes(ch))) {
@@ -2588,6 +2720,7 @@
 
     // ---------- SOPA (60s) - RANDOM SCATTERED 12x12 ----------
     let sopaSel = []; let sopaFound = []; let curSopaWords = [];
+    let turnMistakes = { pasapalabra: [], ahorcado: [], sopa: [] };
     function initSopa() {
       sopaSel = []; sopaFound = [];
       curSopaWords = nextFromQueue('sopa', sopaSets[region]);
@@ -2650,6 +2783,7 @@
       document.getElementById('sopa-feedback').innerText = '';
       startTimer(gameTimes.sopa, () => {
         document.getElementById('sopa-feedback').innerHTML = `<span class="text-red-400">⏰ ¡Se acabó el tiempo!</span>`;
+        turnMistakes.sopa = curSopaWords.filter(w => !sopaFound.includes(w));
         showTimeoutAnimation(`Encontraste ${sopaFound.length} de ${curSopaWords.length} palabras.`, false);
       });
     }
