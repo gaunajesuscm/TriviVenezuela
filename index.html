@@ -88,11 +88,20 @@
     #view-sopa, #sopa-grid, #mc-sopa-grid { touch-action: manipulation; -webkit-tap-highlight-color: transparent; }
 
 
-    body.mode-theme-trivia .glass { border-color: rgba(239, 68, 68, 0.55); box-shadow: 0 0 35px rgba(220, 38, 38, 0.18); }
-    body.mode-theme-sopa .glass { border-color: rgba(59, 130, 246, 0.6); box-shadow: 0 0 35px rgba(37, 99, 235, 0.2); }
-    body.mode-theme-vf .glass { border-color: rgba(34, 197, 94, 0.55); box-shadow: 0 0 35px rgba(239, 68, 68, 0.16); }
-    body.mode-theme-pasapalabra .glass { border-color: rgba(16, 185, 129, 0.65); box-shadow: 0 0 35px rgba(5, 150, 105, 0.22); }
-    body.mode-theme-ahorcado .glass { border-color: rgba(168, 85, 247, 0.6); box-shadow: 0 0 35px rgba(147, 51, 234, 0.2); }
+    body.mode-theme-trivia { background: radial-gradient(circle at top, #7f1d1d 0%, #450a0a 55%, #180404 100%) !important; }
+    body.mode-theme-trivia .glass { background: rgba(69, 10, 10, 0.88); border: 2px solid #ef4444; box-shadow: 0 0 45px rgba(239, 68, 68, 0.45); }
+
+    body.mode-theme-sopa { background: radial-gradient(circle at top, #1d4ed8 0%, #172554 55%, #070d24 100%) !important; }
+    body.mode-theme-sopa .glass { background: rgba(23, 37, 84, 0.9); border: 2px solid #3b82f6; box-shadow: 0 0 45px rgba(59, 130, 246, 0.48); }
+
+    body.mode-theme-vf { background: linear-gradient(135deg, #14532d 0%, #052e16 48%, #450a0a 100%) !important; }
+    body.mode-theme-vf .glass { background: rgba(15, 23, 42, 0.88); border: 2px solid #22c55e; box-shadow: 0 0 42px rgba(34, 197, 94, 0.35), inset 0 0 24px rgba(239, 68, 68, 0.22); }
+
+    body.mode-theme-pasapalabra { background: radial-gradient(circle at top, #047857 0%, #064e3b 55%, #022c22 100%) !important; }
+    body.mode-theme-pasapalabra .glass { background: rgba(6, 78, 59, 0.9); border: 2px solid #10b981; box-shadow: 0 0 45px rgba(16, 185, 129, 0.48); }
+
+    body.mode-theme-ahorcado { background: radial-gradient(circle at top, #6b21a8 0%, #3b0764 55%, #160329 100%) !important; }
+    body.mode-theme-ahorcado .glass { background: rgba(59, 7, 100, 0.88); border: 2px solid #a855f7; box-shadow: 0 0 45px rgba(168, 85, 247, 0.45); }
     .rosco-mini-preview { position: relative; width: 140px; height: 140px; margin: 0 auto; }
     .rosco-mini-dot {
       position: absolute; width: 16px; height: 16px; border-radius: 9999px;
@@ -207,6 +216,24 @@
           </div>
         </div>
         <p class="text-[11px] text-slate-400 mt-2">Al terminar cada vuelta completa, quien hizo más puntos en esa ronda se lleva ⭐ 1 ronda ganada y todos vuelven a 0 pts para la siguiente.</p>
+      </div>
+
+      <!-- Pistas por partida (configurable en pantalla principal) -->
+      <div class="bg-slate-900/60 p-4 rounded-2xl border border-white/10">
+        <div class="flex flex-wrap items-center justify-between gap-2 mb-2">
+          <span class="text-sm font-bold text-slate-200">💡 Pistas por partida (se consumen al usarlas):</span>
+          <span id="hints-badge" class="px-3 py-1 rounded-full bg-cyan-400 text-slate-950 font-bold text-xs">3 pistas c/u</span>
+        </div>
+        <div class="flex flex-wrap items-center gap-2">
+          <button type="button" onclick="setMatchHints(0)" id="hl-0" class="px-4 py-1.5 rounded-xl text-xs font-bold border border-white/15 bg-slate-800">0</button>
+          <button type="button" onclick="setMatchHints(1)" id="hl-1" class="px-4 py-1.5 rounded-xl text-xs font-bold border border-white/15 bg-slate-800">1</button>
+          <button type="button" onclick="setMatchHints(3)" id="hl-3" class="px-4 py-1.5 rounded-xl text-xs font-bold border-2 border-yellow-400 bg-yellow-400/20">3</button>
+          <button type="button" onclick="setMatchHints(5)" id="hl-5" class="px-4 py-1.5 rounded-xl text-xs font-bold border border-white/15 bg-slate-800">5</button>
+          <div class="flex items-center gap-1.5 ml-auto bg-slate-950/60 px-2.5 py-1 rounded-xl border border-white/15">
+            <span class="text-[11px] text-slate-300 font-semibold">Otro:</span>
+            <input id="custom-hints-input" type="number" min="0" max="20" value="3" onchange="setMatchHints(Math.max(0, Math.min(20, parseInt(this.value) || 0)))" class="w-14 px-2 py-1 rounded-lg bg-slate-800 text-yellow-300 text-xs font-bold text-center focus:outline-none focus:ring-1 focus:ring-yellow-400" />
+          </div>
+        </div>
       </div>
 
       <div class="pt-2 flex justify-end">
@@ -369,6 +396,7 @@
       <div class="text-5xl">🎯</div>
       <h2 class="text-2xl sm:text-3xl font-bold">Turno de:</h2>
       <div id="pause-player-name" class="text-4xl sm:text-5xl font-display font-bold text-yellow-400"></div>
+      <div id="pause-banter-msg" class="hidden mx-auto max-w-lg px-4 py-2.5 rounded-2xl bg-amber-400/15 border border-amber-400/40 text-amber-200 text-sm sm:text-base font-semibold"></div>
       <p id="pause-game-label" class="text-sm text-slate-300"></p>
       <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
         <button onclick="beginCurrentTurn()" class="w-full py-4 rounded-2xl bg-gradient-to-r from-green-500 to-emerald-600 hover:from-green-400 hover:to-emerald-500 text-white font-display text-xl font-bold shadow-xl hover:scale-[1.02] transition">
@@ -404,6 +432,7 @@
         <span id="current-mode-badge" class="px-2.5 py-1 rounded-full bg-white/10 text-xs font-semibold"></span>
       </div>
       <div class="flex items-center gap-2 sm:gap-3">
+        <button type="button" onclick="useGameHint()" id="btn-use-hint" class="px-3 py-1.5 rounded-xl bg-amber-400 hover:bg-amber-300 text-slate-950 text-xs font-bold transition">💡 Pista (3)</button>
         <span id="global-timer" class="font-mono font-bold text-xl text-yellow-400">⏱ --s</span>
         <button onclick="openQRModal()" class="px-3 py-1.5 rounded-xl bg-cyan-500/90 hover:bg-cyan-400 text-slate-950 text-xs font-bold transition">📱 QR</button>
         <button onclick="togglePauseGame()" id="btn-pause-game" class="px-3 py-1.5 rounded-xl bg-orange-500/90 hover:bg-orange-400 text-slate-950 text-xs font-bold transition">⏸ Pausa</button>
@@ -568,8 +597,11 @@
         <span id="mc-mode-badge" class="inline-block px-3 py-1 rounded-full bg-cyan-500/20 text-cyan-300 text-xs font-bold mb-1">📱 Control en Vivo</span>
         <h2 id="mc-player-title" class="text-2xl font-bold">Conectando...</h2>
         <p id="mc-status" class="text-xs text-yellow-300 mt-0.5">⏳ Vinculando con la pantalla...</p>
-        <div class="mt-2 inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-slate-900/90 border border-yellow-400/40">
-          <span id="mc-timer" class="font-mono font-bold text-sm text-yellow-400">⏱ --s</span>
+        <div class="mt-2 flex items-center justify-center gap-2">
+          <div class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-slate-900/90 border border-yellow-400/40">
+            <span id="mc-timer" class="font-mono font-bold text-sm text-yellow-400">⏱ --s</span>
+          </div>
+          <button type="button" onclick="mobileSendAction('USE_HINT')" id="mc-btn-hint" class="px-3 py-1 rounded-full bg-amber-400 hover:bg-amber-300 text-slate-950 text-xs font-bold">💡 Pista</button>
         </div>
       </div>
 
@@ -884,6 +916,100 @@
 
 
 
+
+
+    let matchHintsLimit = 3;
+    let lastTurnBanter = '';
+
+    function setMatchHints(n) {
+      n = Math.max(0, Math.min(20, parseInt(n) || 0));
+      matchHintsLimit = n;
+      const badge = document.getElementById('hints-badge');
+      if (badge) badge.innerText = `${n} pistas c/u`;
+      const inp = document.getElementById('custom-hints-input');
+      if (inp && document.activeElement !== inp) inp.value = n;
+      [0, 1, 3, 5].forEach(k => {
+        const el = document.getElementById(`hl-${k}`);
+        if (el) el.className = `px-4 py-1.5 rounded-xl text-xs font-bold ${k === n ? 'border-2 border-yellow-400 bg-yellow-400/20' : 'border border-white/15 bg-slate-800'}`;
+      });
+    }
+
+    function syncHintButtons() {
+      const p = participants[currentIdx];
+      const left = p ? (p.hintsLeft ?? matchHintsLimit) : matchHintsLimit;
+      const btn = document.getElementById('btn-use-hint');
+      if (btn) {
+        btn.innerText = `💡 Pista (${left})`;
+        btn.disabled = left <= 0;
+        btn.classList.toggle('opacity-40', left <= 0);
+      }
+      const mcBtn = document.getElementById('mc-btn-hint');
+      if (mcBtn) {
+        mcBtn.innerText = `💡 Pista (${left})`;
+        mcBtn.disabled = left <= 0;
+        mcBtn.classList.toggle('opacity-40', left <= 0);
+      }
+    }
+
+    function useGameHint() {
+      const p = participants[currentIdx];
+      if (!p) return;
+      if (typeof p.hintsLeft !== 'number') p.hintsLeft = matchHintsLimit;
+      if (p.hintsLeft <= 0) {
+        alert('Sin pistas disponibles para este jugador/equipo.');
+        return;
+      }
+
+      let hintText = '';
+      if (activeGameMode === 'trivia' && curTrivia) {
+        const wrongOpts = curTrivia.opts.map((_, i) => i).filter(i => i !== curTrivia.a);
+        const removeIdx = wrongOpts[0];
+        const btn = document.getElementById(`t-opt-${removeIdx}`);
+        if (btn) { btn.disabled = true; btn.classList.add('opacity-30', 'line-through'); }
+        hintText = `Descartada la opción ${String.fromCharCode(65 + removeIdx)}.`;
+        document.getElementById('trivia-feedback').innerHTML = `<span class="text-amber-300">💡 ${hintText}</span>`;
+      } else if (activeGameMode === 'vf' && curVF) {
+        hintText = `La respuesta es ${curVF.a ? 'VERDADERO' : 'FALSO'}.`;
+        document.getElementById('vf-feedback').innerHTML = `<span class="text-amber-300">💡 ${hintText}</span>`;
+      } else if (activeGameMode === 'pasapalabra' && roscoIdx >= 0 && roscoState[roscoIdx]) {
+        const ans = roscoState[roscoIdx].ans || '';
+        hintText = `Empieza con "${ans.charAt(0).toUpperCase()}" y tiene ${ans.length} letras.`;
+        document.getElementById('rosco-feedback').innerHTML = `<span class="text-amber-300">💡 ${hintText}</span>`;
+      } else if (activeGameMode === 'ahorcado' && hmWord) {
+        const unguessed = hmWord.split('').filter(ch => !hmGuessed.includes(ch));
+        if (unguessed.length > 0) {
+          guessLetter(unguessed[0]);
+          hintText = `Se reveló la letra ${unguessed[0]}.`;
+        }
+      } else if (activeGameMode === 'sopa' && curSopaWords.length) {
+        const missing = curSopaWords.find(w => !sopaFound.includes(w));
+        hintText = missing ? `Busca la palabra "${missing}".` : '¡Ya completaste la sopa!';
+        document.getElementById('sopa-feedback').innerText = `💡 ${hintText}`;
+      }
+
+      p.hintsLeft = Math.max(0, p.hintsLeft - 1);
+      syncHintButtons();
+      if (hostConn && hostConn.open && hintText) {
+        hostConn.send({ type: 'HINT_USED', text: hintText, left: p.hintsLeft });
+      }
+      broadcastGameStateToMobile();
+    }
+
+    function pickTurnBanter(prevPlayer) {
+      const pts = prevPlayer.score || 0;
+      const high = [
+        `🔥 ¡${prevPlayer.name} andaba encendido con ${pts} pts! ¿Quién lo apaga?`,
+        `😎 ${prevPlayer.name} sumó ${pts} pts y ya se cree campeón de la sala.`,
+        `🚀 ¡Qué nivel de ${prevPlayer.name} (${pts} pts)! Le subió la vara al resto.`
+      ];
+      const low = [
+        `😅 ${prevPlayer.name} cerró con ${pts} pts... ¡al menos le pusieron ganas!`,
+        `🍿 ${prevPlayer.name} sumó ${pts} pts; el café estaba más fuerte que las preguntas.`,
+        `😂 ${prevPlayer.name} terminó con ${pts} pts. ¡Tranqui, la revancha es en el próximo turno!`
+      ];
+      const pool = pts >= 20 ? high : low;
+      return pool[Math.floor(Math.random() * pool.length)];
+    }
 
     function showAnswerFullscreenAnim(isCorrect, subText) {
       const modal = document.getElementById('modal-answer-anim');
@@ -1718,7 +1844,7 @@
     function startSelectedMatch() {
       if (selectedGames.length === 0) selectedGames = ['trivia'];
       if (selectedCategories.length === 0) selectedCategories = catsByRegion[region].map(c => c.id);
-      participants.forEach(p => { p.score = 0; p.turns = 0; p.roundsWon = 0; p.activeQueue = []; p.currentMember = ''; if (!p.usedMembers) p.usedMembers = []; });
+      participants.forEach(p => { p.score = 0; p.turns = 0; p.roundsWon = 0; p.hintsLeft = matchHintsLimit; p.activeQueue = []; p.currentMember = ''; if (!p.usedMembers) p.usedMembers = []; });
       currentIdx = 0;
       resetQueues();
       if (selectedGames.length > 1) {
@@ -1732,7 +1858,7 @@
     }
 
     function restartMatch() {
-      participants.forEach(p => { p.score = 0; p.turns = 0; p.roundsWon = 0; p.activeQueue = []; p.currentMember = ''; if (!p.usedMembers) p.usedMembers = []; });
+      participants.forEach(p => { p.score = 0; p.turns = 0; p.roundsWon = 0; p.hintsLeft = matchHintsLimit; p.activeQueue = []; p.currentMember = ''; if (!p.usedMembers) p.usedMembers = []; });
       currentIdx = 0;
       resetQueues();
       if (isRuletaMode) spinRuleta();
@@ -1796,6 +1922,11 @@
         document.getElementById('pause-round-badge').innerText = `Rondas seguidas: ${totalRoundsPerPlayer} turnos`;
         document.getElementById('pause-player-name').innerText = p.name;
         document.getElementById('pause-game-label').innerText = `Próximo reto: ${modeLabels[pendingGameMode]}`;
+      }
+      const banterEl = document.getElementById('pause-banter-msg');
+      if (banterEl) {
+        if (lastTurnBanter) { banterEl.innerText = lastTurnBanter; banterEl.classList.remove('hidden'); }
+        else { banterEl.classList.add('hidden'); }
       }
       document.getElementById('view-pause').classList.remove('hidden');
       if (hostConn && hostConn.open) {
@@ -1889,14 +2020,21 @@
       if (curP.turns < totalRoundsPerPlayer) {
         // If playing in team mode and we just completed a block of 5 rounds, pause to announce the next member
         if (playMode === 'equipo' && curP.turns % 5 === 0) {
-          pendingGameMode = isRuletaMode ? selectedGames[Math.floor(Math.random() * selectedGames.length)] : activeGameMode;
+          if (isRuletaMode) {
+          const pool = [];
+          selectedGames.forEach(m => { const wt = (m === 'sopa') ? 1 : 4; for (let k = 0; k < wt; k++) pool.push(m); });
+          pendingGameMode = pool[Math.floor(Math.random() * pool.length)];
+        } else {
+          pendingGameMode = activeGameMode;
+        }
           showPauseScreen();
           return;
         }
         if (isRuletaMode) spinRuleta();
         else { pendingGameMode = activeGameMode; launchNextConsecutive(); }
       } else {
-        // Move to next player/team and show the pause screen
+        // Move to next player/team and show the pause screen with funny recap
+        lastTurnBanter = pickTurnBanter(curP);
         currentIdx = (currentIdx + 1) % participants.length;
         if (isRuletaMode) spinRuleta();
         else { pendingGameMode = activeGameMode; showPauseScreen(); }
@@ -1978,7 +2116,12 @@
       modal.classList.remove('hidden');
       let ticks = 0;
       const iv = setInterval(() => {
-        const pick = modes[Math.floor(Math.random() * modes.length)];
+        const weightedModes = [];
+        modes.forEach(m => {
+          const weight = (m === 'sopa') ? 1 : 4; // Sopa aparece mucho menos seguido
+          for (let w = 0; w < weight; w++) weightedModes.push(m);
+        });
+        const pick = weightedModes[Math.floor(Math.random() * weightedModes.length)];
         disp.innerText = modeLabels[pick];
         playTone(300 + ticks * 30, 0.06);
         ticks++;
@@ -2019,6 +2162,7 @@
       document.getElementById('current-player-badge').innerText = getActiveMemberLabel(p);
       document.getElementById('current-round-badge').innerText = `Ronda ${p.turns}/${totalRoundsPerPlayer}`;
       document.getElementById('current-mode-badge').innerText = label;
+      syncHintButtons();
     }
 
     function launchMode(mode) {
@@ -2490,6 +2634,8 @@
                 broadcastGameStateToMobile();
               } else if (msg.type === 'SOPANEXT' && activeGameMode === 'sopa') {
                 advanceTurn();
+              } else if (msg.type === 'USE_HINT') {
+                useGameHint();
               } else if (msg.type === 'NEXT_GAME') {
                 advanceTurn();
               } else if (msg.type === 'FINISH_GAME') {
@@ -2548,6 +2694,13 @@
             if (gate) gate.classList.remove('hidden');
           });
           mobileConn.on('data', (msg) => {
+            if (msg && msg.type === 'HINT_USED') {
+              const fb = document.getElementById('mc-feedback');
+              if (fb) fb.innerText = `💡 ${msg.text} (Quedan ${msg.left})`;
+              const btn = document.getElementById('mc-btn-hint');
+              if (btn) { btn.innerText = `💡 Pista (${msg.left})`; btn.disabled = msg.left <= 0; }
+              return;
+            }
             if (msg && msg.type === 'ANSWER_ANIM') {
               const ov = document.getElementById('mc-answer-anim');
               const card = document.getElementById('mc-aa-card');
