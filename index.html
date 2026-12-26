@@ -649,9 +649,12 @@
       </div>
 
       <div id="mc-feedback" class="text-center text-sm font-bold min-h-[22px] text-cyan-300"></div>
-      <div class="pt-2 border-t border-white/10">
-        <div class="w-full py-3 rounded-xl bg-slate-900/80 border border-white/10 text-slate-400 font-bold text-xs text-center">
-          🔒 Control de fin de juego bloqueado (solo en computadora)
+      <div class="pt-2 border-t border-white/10 space-y-2">
+        <button type="button" onclick="mobileSendAction('NEXT_GAME')" class="w-full py-3 rounded-xl bg-yellow-400 hover:bg-yellow-300 text-slate-950 font-display font-bold text-base shadow-lg transition">
+          Siguiente Juego →
+        </button>
+        <div class="w-full py-2 rounded-xl bg-slate-900/80 border border-white/10 text-slate-400 font-bold text-[11px] text-center">
+          🔒 Terminar juego bloqueado (solo en computadora)
         </div>
       </div>
     </section>
@@ -2370,6 +2373,7 @@
               if (!msg) return;
               if (msg.type === 'READY_START') {
                 waitingMobileReady = false;
+                closeQRModal();
                 if (isGamePaused) togglePauseGame();
                 broadcastGameStateToMobile();
                 return;
@@ -2414,6 +2418,9 @@
                 advanceTurn();
               } else if (msg.type === 'NEXT_GAME') {
                 advanceTurn();
+              } else if (msg.type === 'FINISH_GAME') {
+                // Locked on mobile: only allowed from host computer
+                return;
               } else if (msg.type === 'ANSWER' && activeGameMode === 'pasapalabra' && roscoIdx >= 0 && roscoState[roscoIdx]) {
                 const inp = document.getElementById('rosco-answer-input');
                 if (inp) inp.value = msg.value;
